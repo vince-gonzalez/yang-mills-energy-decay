@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -253,6 +254,33 @@ hence a multiple of $\vac$. The trace of $\theta$ minus its mean has no vacuum c
 function is zero. But by \cite{OpenAI} that function, times $r^8(\log r^{-1})^2$, tends to a positive number as the distance $r$ tends to zero.
 \end{proof}
 
+\section{One box}\label{box}
+
+Let $Z(t)=\sum_i\mu_i^t$ with $0<\mu_i\le\mu_0$. This is the partition function of a periodic box of length $t$, where $\mu_i$ are the eigenvalues
+of its transfer matrix. The box test at level $\delta$ is $2\log Z(t)-\log Z(2t)\le\delta$.
+
+\begin{proposition}\label{boxgap}
+If the test holds then $Z(t)\le e^\delta\mu_0^t$, and if $Z(t)\le e^\delta\mu_0^t$ then the test holds at level $2\delta$. If it holds with $\delta=0.058$ on
+a box of physical length at most $\ell$, then every $\mu_i$ with $i\ne0$ has energy at least $2.8/\ell$ above $\mu_0$, whatever the mesh. If
+$\mu_i=\mu_0$ for some $i\ne0$ then $\delta\ge\log2$.
+\end{proposition}
+
+\begin{proof}
+From $\mu_i^{2t}\le\mu_0^t\mu_i^t$ we get $Z(2t)\le\mu_0^tZ(t)$, which is the first claim. The second follows from $Z(2t)\ge\mu_0^{2t}$. Hence
+$\mu_i^t\le(e^\delta-1)\mu_0^t$ for $i\ne0$, and $e^{0.058}-1<e^{-2.8}$. The last claim follows too.
+\end{proof}
+
+This concerns the box itself. That one box controls all larger ones is a theorem of \cite{SYLforge}, and \cite{Silva} derives from it
+the gap and a single vacuum in the continuum. We use neither. What we add is the last step.
+
+\begin{proposition}\label{onevac}
+Assume the hypotheses of Theorem~\ref{lattice}, and that $T$ has one vacuum. Then (i) holds if and only if $T$ has a mass gap.
+\end{proposition}
+
+\begin{proof}
+This is Theorem~\ref{lattice} with Theorem~\ref{main}, since (ii) concerns only the vacuum of $T$.
+\end{proof}
+
 \section{The formal proofs}
 
 The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
@@ -272,6 +300,8 @@ Theorem \ref{lattice}, (i)$\Leftrightarrow$(ii) & \lean{lattice_iff_uniform}\\
 Theorem \ref{lattice}, (iii)$\Leftrightarrow$(ii) & \lean{sparse_iff_uniform}\\
 Theorem \ref{finite} & \lean{mass_finite}\\
 Theorem \ref{lattice}, mass gap & \lean{mass_gap_of_lattice_decay}\\
+Proposition \ref{boxgap} & \lean{vacuum_of_test}, \lean{test_of_vacuum}, \lean{box_gap}, \lean{two_vacua}\\
+Proposition \ref{onevac} & \lean{lattice_decay_iff_gap}\\
 \bottomrule
 \end{tabular}
 \end{center}

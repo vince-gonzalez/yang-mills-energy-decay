@@ -1,4 +1,4 @@
-import YMGap.Sparse
+import YMGap.Box
 import YMGap.FiniteMass
 
 /-! The main theorems and the axioms they use. -/
@@ -21,3 +21,13 @@ import YMGap.FiniteMass
 #print axioms YMGap.Lat.CM.rate_le
 #print axioms YMGap.mass_finite
 #print axioms YMGap.mass_of_energy_decay
+#check @YMGap.Box.vacuum_of_test
+#check @YMGap.Box.test_of_vacuum
+#check @YMGap.Box.box_gap
+#check @YMGap.Box.two_vacua
+#check @YMGap.Lat.lattice_decay_iff_gap
+#print axioms YMGap.Box.vacuum_of_test
+#print axioms YMGap.Box.test_of_vacuum
+#print axioms YMGap.Box.box_gap
+#print axioms YMGap.Box.two_vacua
+#print axioms YMGap.Lat.lattice_decay_iff_gap

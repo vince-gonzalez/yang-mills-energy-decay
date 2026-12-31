@@ -18,6 +18,14 @@ For the four-dimensional Yang–Mills theories built from the Wilson lattice in
 6. **`Lat.CM.rate_le`** Every single time bounds the rate of decay from above, by `log (D(n) / D(n+1))`.
 7. **`mass_finite`** The theory has energy between zero and some finite number, without any assumption of decay. So with the decay the mass is
    positive and finite (`mass_of_energy_decay`).
+8. **`Lat.lattice_decay_iff_gap`** In a theory with one vacuum, the lattice decay of 3 is the mass gap.
+9. **`Box.box_gap`** If a box passes the test `2 log Z(t) - log Z(2t) ≤ 0.058` and has physical length at most `ℓ`, every excited state
+   of that box has energy at least `2.8/ℓ`, whatever the mesh. The test is equivalent, up to a factor 2, to a bound on the weight of the excited
+   states (`Box.vacuum_of_test`, `Box.test_of_vacuum`), and a box with two vacua fails it (`Box.two_vacua`). These are statements about sums
+   of powers of eigenvalues; that the Wilson partition function is such a sum is not proved here.
+
+The step from one box to all larger boxes is SYLforge's, and the step from there to the gap and the single vacuum is José Cláudio da Silva
+Junior's (https://zenodo.org/records/25508176). Neither is part of this package, and we have not compiled them.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -42,6 +50,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 | `Vacua`, `Lattice` | The average over vacua; theorems 3 and 4 |
 | `Sparse` | Infinitely many times are enough; theorems 5 and 6 |
 | `FiniteMass` | Theorem 7 |
+| `Box` | Theorems 8 and 9 |
 | `Check` | The statements and their axioms |
 
 ## Build
