@@ -272,7 +272,7 @@ $\mu_i^t\le(e^\delta-1)\mu_0^t$ for $i\ne0$, and $e^{0.058}-1<e^{-2.8}$. The las
 
 The reformulation by the excited weight, with sharper constants, and the limit $\log2$ are already in the notes to \cite{Silva}; we include
 short formal proofs. This concerns the box itself. That one box controls all larger ones is a theorem of \cite{SYLforge}, and \cite{Silva} derives from it
-the gap and a single vacuum in the continuum. We use neither. What we add is the last step.
+the gap and a single vacuum in the continuum. What we add is the last step.
 
 \begin{proposition}\label{onevac}
 Assume the hypotheses of Theorem~\ref{lattice}, and that $T$ has one vacuum. Then (i) holds if and only if $T$ has a mass gap.
@@ -281,6 +281,20 @@ Assume the hypotheses of Theorem~\ref{lattice}, and that $T$ has one vacuum. The
 \begin{proof}
 This is Theorem~\ref{lattice} with Theorem~\ref{main}, since (ii) concerns only the vacuum of $T$.
 \end{proof}
+
+\begin{theorem}\label{join}
+Suppose there are $\ell>0$ and infinitely many periods such that, for each of them and every sufficiently fine mesh, some box of at least $256$ sites
+and of physical length at most $\ell$ passes the four box tests of \cite{Silva} at level $0.058$. Then along some sequence of periods the continuum
+theory has one vacuum, (i) holds, and its mass is positive and finite.
+\end{theorem}
+
+\begin{proof}
+By \cite{SYLforge} and \cite{Silva} the theory has one vacuum and a mass gap. Proposition~\ref{onevac} gives (i), and Theorem~\ref{finite}
+gives a finite mass.
+\end{proof}
+
+The hypothesis of Theorem~\ref{join} is open at weak coupling. The four tests ask that $2\log Z-\log Z'\le0.058$, where $Z'$ belongs to
+the box with four sides $2L$, and $Z$ to the same box with one of the four sides halved.
 
 \section{The formal proofs}
 
@@ -303,6 +317,7 @@ Theorem \ref{finite} & \lean{mass_finite}\\
 Theorem \ref{lattice}, mass gap & \lean{mass_gap_of_lattice_decay}\\
 Proposition \ref{boxgap} & \lean{vacuum_of_test}, \lean{test_of_vacuum}, \lean{box_gap}, \lean{two_vacua}\\
 Proposition \ref{onevac} & \lean{lattice_decay_iff_gap}\\
+Theorem \ref{join} & \lean{curve_of_box}\\
 \bottomrule
 \end{tabular}
 \end{center}

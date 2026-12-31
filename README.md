@@ -27,14 +27,19 @@ For the four-dimensional Yang–Mills theories built from the Wilson lattice in
 The reformulation in 9 by the excited weight and the limit `log 2` are already in José Cláudio da Silva Junior's notes, with sharper constants;
 only the short Lean proofs are ours.
 
-The step from one box to all larger boxes is SYLforge's, and the step from there to the gap and the single vacuum is José Cláudio da Silva
-Junior's (https://zenodo.org/records/25508176). Neither is part of this package, and we have not compiled them.
+10. **`Join.curve_of_box`** (in `joint/`) Suppose that for infinitely many periods, at every fine mesh, some box of at least 256 sites and of
+   bounded physical length passes the test at `0.058`. Then the continuum theory along some sequence of periods has the lattice decay of 3 and a
+   positive and finite mass.
+
+The step in 10 from one box to all larger boxes is SYLforge's, and the step from there to the gap and the single vacuum is José Cláudio da Silva
+Junior's (https://zenodo.org/records/25508176). His Lean code is in `joint/`, with the changes to 15 files that Lean 4.33.1 needs
+(`joint/patches`). Ours is the last step, to the lattice decay and the finite mass.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
-- The decay itself, for any gauge group. **So the mass gap remains open.**
+- The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10 is not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -60,8 +65,10 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
+    lake env python joint/build.py OUTPUT_DIR     # theorem 10, 210 modules
 
 ## Credit
 
 `YMGap/Definitions.lean` and `YMGap/FiniteVolume.lean` contain text from OpenAI-YM-20261104, Apache License 2.0. Licence and notice are in
+`third_party/`. `joint/src` contains their definition files as they are, and José Cláudio da Silva Junior's bridge, MIT License, also in
 `third_party/`. The existence of the theory is their result. Related work on the gap is cited in the paper.

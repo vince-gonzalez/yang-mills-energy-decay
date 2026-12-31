@@ -1,0 +1,381 @@
+--- a/HB097Pair.lean
++++ b/HB097Pair.lean
+@@ -83,10 +83,9 @@
+   simp only [fJ, wTests, List.get_eq_getElem, Fin.cast_mk, Fin.castAdd_mk, jWord, leftWord,
+     adjWord, List.getElem_append, List.getElem_reverse, List.getElem_map, List.length_reverse,
+     List.length_map]
+-  rw [dif_pos (by rw [hl]; exact hi), dif_neg (by rw [hl]; omega)]
+-  simp only [hl]
+-  have h : m + 1 - 1 - i = m + 1 + (m - i) - (m + 1) := by omega
+-  simp only [h]
++  rw [dif_pos (by rw [hl]; exact hi), dif_neg (by rw [hl]; change ¬ (m + 1 + (m - i) < m + 1); omega)]
++  exact congrArg (fun t : T.labels.carrier × YangMills.TestFunction => conjugateTest t.2)
++    (getElem_congr_idx (by change u.length - 1 - i = m + 1 + (m - i) - u.length; omega))
+ 
+ end P2
+ 
+--- a/HB097Smear.lean
++++ b/HB097Smear.lean
+@@ -132,7 +132,7 @@
+       (YangMillsMassGap.R5.transferOpG (toUGroup g) (S := ![(lw 1 m).val, (lw 1 m).val,
+         (lw 1 m).val]) hβ) ^ (m + 1) := by
+     rw [← slabOpC_one hβ m]
+-    exact slabOpC_congr hβ rfl _ _ _ _
++    all_goals exact slabOpC_congr hβ rfl _ _ _ _
+   rw [hop] at h
+   have hZ : ((∫ V, ((fun _ => (1 : ℂ)) V).re * Real.exp (-β * YangMills.wilsonEnergy V)
+         ∂(Measure.pi fun _ : YangMills.Site (lw 1 m) × YangMills.Axis => C.haar) : ℝ) : ℂ) +
+--- a/HB097Split.lean
++++ b/HB097Split.lean
+@@ -133,7 +133,9 @@
+             (lw r (m₁ + ((m₀ + (m₂ + 1)) + 1))).val]) hβ) ^ (m₀ + 1)).comp
+           (slabOpC hβ (measurable_obsAt g _ hmR (r + (m₁ + 1 + (m₀ + 1))) (m := m₂))
+             (fun _ => hKR _))) := by
+-    rw [← slabOpC_one hβ m₀, slabOpC_comp, slabOpC_comp]
++    rw [← slabOpC_one hβ m₀]
++    refine Eq.trans ?_ (congrArg (ContinuousLinearMap.comp _) (slabOpC_comp hβ _ _ _ _)).symm
++    refine Eq.trans ?_ (slabOpC_comp hβ _ _ _ _).symm
+     exact slabOpC_congr hβ hfac _ _ _ _
+   rw [hop] at htr
+   exact htr
+--- a/HB106Ref.lean
++++ b/HB106Ref.lean
+@@ -87,8 +87,9 @@
+     have e2 := Slab.HB104.hat_word3 (μ₀ := 1) (hβ := hβ) hFL hFJ (fun _ => hK _) (fun _ => hJK _) m₀
+     have e3 := Slab.HB104.hat_adjoint (μ₀ := 1) (hβ := hβ) hFL (fun _ => hK _)
+     rw [← e1, ← e2, ← e3]
+-    simp only [hat_one_eq]
+-    rw [hadj]
++    have e4 := (congrArg ContinuousLinearMap.adjoint (hat_one_eq hβ hFL (fun _ => hK _))).trans
++      (hadj.trans (hat_one_eq hβ hFJ (fun _ => hJK _)).symm)
++    exact congrArg (fun X => Slab.HB104.hat 1 hβ hFL (fun _ => hK _) * Slab.Kop 1 hβ ^ (m₀ + 1) * X) e4
+   rw [wilsonMoment_eq_of_hat_eq hβ hM (by omega) _ _ _ _ hop C]
+   exact corr_smear C hreg st hst hr₀ N p hβ hl labL _ wL _ c₀ 0 hsL hsJ hK hJK
+ 
+--- a/HB106Smear.lean
++++ b/HB106Smear.lean
+@@ -71,8 +71,8 @@
+     (r + (m₁ + 1 + (m₀ + 1))) (m := m₂)
+   have h2 := Slab.HB104.trace_hat b hM (Slab.HB104.measurable_word3 hFL m₀ hFR)
+     (Slab.HB104.norm_word3_le (fun _ => hKL _) m₀ (fun _ => hKR _)) hZT
+-  rw [← Slab.HB104.hat_word3 hFL hFR (fun _ => hKL _) (fun _ => hKR _) m₀, hat_one_eq, hat_one_eq,
+-    Kop_one] at h2
++  rw [← Slab.HB104.hat_word3 hFL hFR (fun _ => hKL _) (fun _ => hKR _) m₀] at h2
++  erw [hat_one_eq hβ hFL (fun _ => hKL _), hat_one_eq hβ hFR (fun _ => hKR _), Kop_one hβ] at h2
+   have h3 := h2.unique h1
+   have hZ0 : (Zpub g (C.period p * C.denominator N) C (C.beta N p) : ℂ) ≠ 0 := by
+     exact_mod_cast (Zpub_pos g _ C hβ).ne'
+--- a/HB108Thermal.lean
++++ b/HB108Thermal.lean
+@@ -58,8 +58,9 @@
+   have hFR := HB097.measurable_obsAt g l hmR (r + (m₁ + 1 + (m₀ + 1))) (m := m₂)
+   have h2 := Slab.HB104.trace_hat b hM (Slab.HB104.measurable_word3 hFL m₀ hFR)
+     (Slab.HB104.norm_word3_le (fun _ => hKL _) m₀ (fun _ => hKR _)) hZT
+-  rw [← Slab.HB104.hat_word3 hFL hFR (fun _ => hKL _) (fun _ => hKR _) m₀, HB106.hat_one_eq,
+-    HB106.hat_one_eq, HB106.Kop_one] at h2
++  rw [← Slab.HB104.hat_word3 hFL hFR (fun _ => hKL _) (fun _ => hKR _) m₀] at h2
++  erw [HB106.hat_one_eq hβ hFL (fun _ => hKL _), HB106.hat_one_eq hβ hFR (fun _ => hKR _),
++    HB106.Kop_one hβ] at h2
+   exact h2.unique h1
+ 
+ set_option maxHeartbeats 1000000 in
+--- a/HB108Word.lean
++++ b/HB108Word.lean
+@@ -31,7 +31,7 @@
+   apply hI
+   rintro ⟨s, i⟩ hs1 hs2
+   apply (imageEquiv g).injective
+-  rw [toPublic_apply, toPublic_apply]
++  refine Eq.trans (toPublic_apply ..) (Eq.trans ?_ (toPublic_apply ..).symm)
+   apply h _ (hs s hs1).1 (hs s hs1).2
+   intro h0
+   have h0' : axisPerm.symm i = 0 := h0
+--- a/PonteHb095Base.lean
++++ b/PonteHb095Base.lean
+@@ -3072,16 +3072,19 @@
+ def cBase {L : FieldLabels} (J : CWord L) : Fin J.length → TestFunction := fun p => (J.get p).2.2
+ def cPts {L : FieldLabels} (J : CWord L) : Points J.length := WithLp.toLp 2 (cCen J)
+ 
++theorem get_map_cast {α β : Type*} (f : α → β) (l : List α) (p : Fin (l.map f).length) :
++    (l.map f).get p = f (l.get (Fin.cast (List.length_map f) p)) := by simp
++
+ theorem wLabels_conW (ε : ℝ) (J : CWord T.labels) :
+     wLabels (conW ε J) = fun p => cLab J (Fin.cast (length_conW ε J) p) := by
+   funext p
+-  simp [wLabels, cLab, conW]
++  exact congrArg Prod.fst (get_map_cast _ J p)
+ 
+ theorem wTests_conW (ε : ℝ) (J : CWord T.labels) :
+     wTests (conW ε J) = fun p => conc ε (cCen J (Fin.cast (length_conW ε J) p))
+       (cBase J (Fin.cast (length_conW ε J) p)) := by
+   funext p
+-  simp [wTests, cCen, cBase, conW]
++  exact congrArg Prod.snd (get_map_cast _ J p)
+ 
+ theorem integral_cast {n n' : ℕ} (h : n = n') (l : List (ℕ × ℂ))
+     (v : Fin n' → T.labels.carrier) (k : Fin n' → TestFunction) :
+@@ -3248,9 +3251,13 @@
+     ∫ y, tensorTest (cBase (adjC A (unitW w) ++ unitW w')) y = 1 := by
+   refine integral_tensorTest_one _ fun p => ?_
+   have : cBase (adjC A (unitW w) ++ unitW w') p = unitTest := by
+-    simp only [cBase, adjC, unitW, List.get_eq_getElem, List.getElem_append, List.getElem_reverse,
+-      List.getElem_map, List.length_reverse, List.length_map]
+-    split_ifs <;> simp [conjugateTest_unitTest]
++    have key : ∀ t ∈ adjC A (unitW w) ++ unitW w', t.2.2 = unitTest := by
++      intro t ht
++      simp only [adjC, unitW, List.mem_append, List.mem_reverse, List.mem_map] at ht
++      rcases ht with ⟨q, ⟨r, hr, rfl⟩, rfl⟩ | ⟨r, hr, rfl⟩
++      · exact conjugateTest_unitTest
++      · rfl
++    exact key _ (List.get_mem _ _)
+   rw [this, integral_unitTest]
+ 
+ /-- **R1, pointwise form.** For words of base test `unitTest`, the public `wave` at the
+@@ -3840,7 +3847,7 @@
+   simp only [wTests, List.get_eq_getElem, Fin.cast_mk, jWord, leftWord, adjWord,
+     List.getElem_append, List.getElem_reverse, List.getElem_map, List.length_reverse,
+     List.length_map]
+-  split_ifs <;> rfl
++  split_ifs <;> first | rfl | (exact absurd (by assumption : i < u.length) (by assumption : ¬ i < u.length))
+ 
+ /-- The phase-independent joint test. -/
+ def Fj : Points (m + 1 + (m + 1)) → ℂ := Fc u hl T.theory
+@@ -4173,7 +4180,7 @@
+   change _ = T.toLabel (tagOf hR _).1 (tagOf hR _).2
+   rw [toLabel_tagOf]
+   obtain ⟨i, hi⟩ := k
+-  simp [wLabels, jWord, leftWord, adjWord, labU]
++  simp [wLabels, jWord, leftWord, adjWord, labU] <;> rfl
+ 
+ theorem tgc1_tgV (A : WightmanTheory H T.labels) : tgc1 u hl A (tgV hR u hl A) = tg1 hR u hl := by
+   funext j; simp [tgc1, tgV]
+@@ -6832,13 +6839,13 @@
+       slabOp hβ (Complex.measurable_re.comp hF₁) (abs_re_le_of hC₁) +
+         slabOp hβ (Complex.measurable_re.comp hF₂) (abs_re_le_of hC₂) := by
+     rw [← slabOp_add]
+-    exact slabOp_congrF hβ (funext fun x => by simp) _ _ _ _
++    all_goals exact slabOp_congrF hβ (funext fun x => by simp) _ _ _ _
+   have him : slabOp hβ (Complex.measurable_im.comp (hF₁.add hF₂))
+       (abs_im_le_of (norm_add_le_of hC₁ hC₂)) =
+       slabOp hβ (Complex.measurable_im.comp hF₁) (abs_im_le_of hC₁) +
+         slabOp hβ (Complex.measurable_im.comp hF₂) (abs_im_le_of hC₂) := by
+     rw [← slabOp_add]
+-    exact slabOp_congrF hβ (funext fun x => by simp) _ _ _ _
++    all_goals exact slabOp_congrF hβ (funext fun x => by simp) _ _ _ _
+   rw [hre, him, smul_add]
+   abel
+ 
+@@ -8388,9 +8395,13 @@
+     (x : Fin n → Site (C.period p * C.denominator N)) :
+     ts (plx C N p (x + shS C N p r)) = t0 (plx C N p x) := by
+   have hm : ∀ i, (x + shS C N p r) i timeAxis = x i timeAxis + ((r i : ℤ) : ZMod _) := by
+-    intro i; simp [shS]
++    intro i
++    change x i timeAxis + (Pi.single timeAxis ((r i : ℤ) : ZMod _) : Site (C.period p * C.denominator N)) timeAxis = _
++    rw [Pi.single_eq_same]
+   have hoff : ∀ i a, a ≠ timeAxis → (x + shS C N p r) i a = x i a := by
+-    intro i a ha; simp [shS, ha]; exact add_zero (x i a)
++    intro i a ha
++    change x i a + (Pi.single timeAxis ((r i : ℤ) : ZMod _) : Site (C.period p * C.denominator N)) a = _
++    rw [Pi.single_eq_of_ne ha, add_zero]
+   have htv : ∀ (y : Points n) i a, (y - tv (fun i => C.mesh N * r i)) i a =
+       y i a - if a = timeAxis then C.mesh N * r i else 0 := by
+     intro y i a
+@@ -9111,8 +9122,7 @@
+   set tg' : Fin (jWord [] u' (A := A)).length → T.Tag := fun k => tg (Fin.cast hlen k) with htg'def
+   have htg' : wLabels (jWord [] u' (A := A)) = fun k => T.toLabel (tg' k).1 (tg' k).2 := by
+     funext k
+-    simp [wLabels, hu', jWord, leftWord, adjWord, tagL]
+-    rfl
++    exact congrArg Prod.fst (List.get_ofFn (fun k => (tagL (tg k), f k)) k)
+   have key := corr_translate₂ S hTL [] u' [] b rfl hb (by simp) hbpos hs hc tg' htg'
+   rw [integral_corr_cast hlen, integral_corr_cast hlen] at key
+   beta_reduce at key
+@@ -9121,7 +9131,8 @@
+       [] b s (Fin.cast hlen.symm j) = B j := by
+     intro j; rw [List.length_nil, hcov]; simp
+   have e4 : (fun j => wTests (jWord [] u' (A := A)) (Fin.cast hlen.symm j)) = f := by
+-    funext j; simp [wTests, hu', jWord, leftWord, adjWord]
++    funext j
++    exact congrArg Prod.snd (List.get_ofFn (fun k => (tagL (tg k), f k)) (Fin.cast hlen.symm j))
+   simp only [e1, e3, e4] at key
+   exact key
+ 
+@@ -9955,7 +9966,7 @@
+   apply hI
+   rintro ⟨s, i⟩ hs1 hs2
+   apply (imageEquiv g).injective
+-  rw [toPublic_apply, toPublic_apply]
++  refine Eq.trans (toPublic_apply ..) (Eq.trans ?_ (toPublic_apply ..).symm)
+   apply h
+   refine ⟨(hs s hs1).1, (hs s hs1).2, fun h0 => ?_⟩
+   have h0' : axisPerm.symm i = 0 := h0
+@@ -9990,7 +10001,7 @@
+   apply hI
+   rintro ⟨s, i⟩ hs1 hs2
+   apply (imageEquiv g).injective
+-  rw [toPublic_apply, toPublic_apply]
++  refine Eq.trans (toPublic_apply ..) (Eq.trans ?_ (toPublic_apply ..).symm)
+   apply h
+   refine ⟨hs s hs1, fun h0 => ?_⟩
+   have h0' : axisPerm.symm i = 0 := h0
+--- a/SPLat.lean
++++ b/SPLat.lean
+@@ -113,9 +113,9 @@
+   simp only [fJ, f1, wTests, List.get_eq_getElem, Fin.cast_mk, Fin.natAdd_mk, jWord, leftWord,
+     adjWord, List.getElem_append, List.getElem_reverse, List.getElem_map, List.length_reverse,
+     List.length_map]
+-  rw [dif_neg (by rw [hl]; omega)]
+-  congr 2
+-  omega
++  rw [dif_neg (by rw [hl]; change ¬ (m + 1 + j < m + 1); omega)]
++  exact congrArg (fun t : T.labels.carrier × TestFunction => t.2)
++    (getElem_congr_idx (by change m + 1 + j - w.length = j; omega))
+ 
+ theorem tmFun_eq_psiR (w : List (T.labels.carrier × TestFunction)) (hl : w.length = m + 1)
+     (G : (Fin (m + 1) → ℝ) → ℂ) (z : Fin (m + 1) → Spacetime) :
+--- a/MassGapBridge/InsertionPublic.lean
++++ b/MassGapBridge/InsertionPublic.lean
+@@ -69,7 +69,7 @@
+   induction μ using Fin.cases with
+   | zero =>
+     simp only [rshift, Fin.cases_zero]
+-    fin_cases ν <;> simp [siteE, qshift, axisPerm]
++    fin_cases ν <;> simp [siteE, qshift, axisPerm] <;> exact (add_zero (M := ZMod n) _).symm
+   | succ k =>
+     simp only [rshift, Fin.cases_succ]
+     fin_cases k <;> fin_cases ν <;> simp [siteE, sshift, qshift, axisPerm] <;>
+@@ -182,7 +182,7 @@
+   apply hI
+   rintro ⟨s, i⟩ hs1 hs2
+   apply (imageEquiv g).injective
+-  rw [toPublic_apply, toPublic_apply]
++  refine Eq.trans (toPublic_apply ..) (Eq.trans ?_ (toPublic_apply ..).symm)
+   apply h
+   refine ⟨(hs s hs1).1, fun h0 => ?_⟩
+   have h0' : axisPerm.symm i = 0 := h0
+@@ -386,7 +386,8 @@
+       (hIm.comp (toPublic g (lw r m)).measurable) (fun _ => hK _))
+   show J (toPublic g (lw r m) (Slab.fillConfig r m y)) =
+     star (I (toPublic g (lw r m) (Slab.reflLinks (Slab.windowCentre r m) (Slab.fillConfig r m y))))
+-  rw [hJ, toPublic_reflLinks]
++  rw [hJ]
++  exact congrArg (fun V => star (I V)) (toPublic_reflLinks ..).symm
+ 
+ /-- The public reflection and translation laws give the form used above:
+ `insertion (starToken v) (timeMirror (x + b)) V = conj (insertion v x (τ_b (timeMirrorLinks V)))`,
+--- a/MassGapBridge/InsertionReflection.lean
++++ b/MassGapBridge/InsertionReflection.lean
+@@ -115,7 +115,9 @@
+   convert h using 1
+   funext z
+   funext j
+-  simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft, Equiv.piCongrLeft', Fin.revPerm]
++  have e := Equiv.piCongrLeft_apply_apply (fun _ : Fin k => X) Fin.revPerm z (Fin.rev j)
++  rw [Fin.revPerm_apply, Fin.rev_rev] at e
++  exact e.symm
+ 
+ theorem measurePreserving_thetaW (m : ℕ) :
+     MeasurePreserving (thetaW (G := G) (S := S) (m := m))
+--- a/MassGapBridge/OSSharp.lean
++++ b/MassGapBridge/OSSharp.lean
+@@ -381,12 +381,12 @@
+     simp only [Function.comp, wLabels, List.get_eq_getElem, Fin.val_cast, leftWord, adjWord,
+       List.getElem_append, scW, List.getElem_map, List.length_map, List.getElem_reverse,
+       List.length_reverse]
+-    split_ifs <;> rfl
++    split_ifs <;> first | rfl | (exact absurd (by assumption : (j : ℕ) < u.length) (by assumption : ¬ (j : ℕ) < u.length))
+   · funext j
+     simp only [Function.comp, wTests, List.get_eq_getElem, Fin.val_cast, leftWord, adjWord,
+       List.getElem_append, scW, List.getElem_map, List.length_map, List.getElem_reverse,
+       List.length_reverse, wt]
+-    split_ifs <;> simp [conjugateTest_rsc]
++    split_ifs <;> first | (exact absurd (by assumption : (j : ℕ) < u.length) (by assumption : ¬ (j : ℕ) < u.length)) | (simp [conjugateTest_rsc]; done) | (simp [conjugateTest_rsc]; rfl) | rfl
+   · funext j
+     exact gapOff_cast _ _ j
+ 
+@@ -591,11 +591,14 @@
+     (hu' : ∀ p ∈ u', p.1 = T.toLabel 4 T.stressTrace) :
+     wLabels (jWord u u' (A := A)) = fun _ => T.toLabel 4 T.stressTrace := by
+   funext j
+-  simp only [wLabels, List.get_eq_getElem, jWord, leftWord, adjWord, List.getElem_append,
+-    List.getElem_reverse, List.getElem_map, List.length_reverse, List.length_map]
+-  split_ifs
+-  · rw [hu _ (List.getElem_mem _), S.traceAdjoint]
+-  · exact hu' _ (List.getElem_mem _)
++  have key : ∀ p ∈ jWord u u' (A := A), p.1 = T.toLabel 4 T.stressTrace := by
++    intro p hp
++    simp only [jWord, leftWord, adjWord, List.mem_append, List.mem_reverse, List.mem_map] at hp
++    rcases hp with ⟨q, hq, rfl⟩ | hp
++    · change A.adjointLabel q.1 = _
++      rw [hu q hq, S.traceAdjoint]
++    · exact hu' p hp
++  exact key _ (List.get_mem _ _)
+ 
+ include S in
+ /-- **Concrete instance (stress-trace words).** For words of stress-trace fields
+--- a/MassGapBridge/OSShift.lean
++++ b/MassGapBridge/OSShift.lean
+@@ -109,12 +109,12 @@
+     simp only [Function.comp, wLabels, List.get_eq_getElem, Fin.val_cast, leftWord, adjWord,
+       List.getElem_append, scW, List.getElem_map, List.length_map, List.getElem_reverse,
+       List.length_reverse]
+-    split_ifs <;> rfl
++    split_ifs <;> first | rfl | (exact absurd (by assumption : (j : ℕ) < u.length) (by assumption : ¬ (j : ℕ) < u.length))
+   · funext j
+     simp only [Function.comp, wTests, List.get_eq_getElem, Fin.val_cast, leftWord, adjWord,
+       List.getElem_append, scW, List.getElem_map, List.length_map, List.getElem_reverse,
+       List.length_reverse, wt]
+-    split_ifs <;> simp [conjugateTest_rsc]
++    split_ifs <;> first | (exact absurd (by assumption : (j : ℕ) < u.length) (by assumption : ¬ (j : ℕ) < u.length)) | (simp [conjugateTest_rsc]; done) | (simp [conjugateTest_rsc]; rfl) | rfl
+ 
+ end Rescaled
+ 
+--- a/MassGapBridge/RectangularWilson.lean
++++ b/MassGapBridge/RectangularWilson.lean
+@@ -107,7 +107,7 @@
+ 
+ theorem seedBox_eq_comp (L : ℕ+) : seedBox L = seedBoxTime L ∘ Equiv.swap 0 timeAxis := by
+   funext i
+-  fin_cases i <;> simp [seedBox, seedBoxTime, cube, Function.update, Equiv.swap_apply_def] <;> decide
++  fin_cases i <;> rfl
+ 
+ /-- The axis-0 seed defect of the contract equals the time-axis seed defect. -/
+ theorem rectDefect_time (C : WilsonFamily g) (N p : ℕ) (L : ℕ+) :
+--- a/YangMillsMassGap/R5_Wilson.lean
++++ b/YangMillsMassGap/R5_Wilson.lean
+@@ -74,9 +74,9 @@
+   congr 1
+   by_cases h : π ν = μ
+   · have h' : ν = π.symm μ := by rw [← h]; simp
+-    (simp [h']; rfl)
++    first | (simp [h']; done) | (simp [h']; rfl)
+   · have h' : ν ≠ π.symm μ := by intro e; apply h; rw [e]; simp
+-    (simp [h, h']; rfl)
++    first | (simp [h, h']; done) | (simp [h, h']; rfl)
+ 
+ variable (G) in
+ /-- Partition function of `QTorus N` (`1` if some side vanishes). -/
+@@ -120,7 +120,7 @@
+   invFun q := (q 0, fun k => q k.succ)
+   left_inv x := by
+     obtain ⟨t, y⟩ := x
+-    simp only [Fin.cons_zero, Fin.cons_succ]
++    rfl
+   right_inv q := by
+     funext μ
+     induction μ using Fin.cases with
+@@ -142,11 +142,13 @@
+     | succ j =>
+       simp only [rq, rshift, qshift, Equiv.coe_fn_mk, Fin.cases_zero, Fin.cons_succ,
+         Fin.succ_ne_zero j, if_false, add_zero]
++      try rfl
+   | succ k =>
+     induction ν using Fin.cases with
+     | zero =>
+       simp only [rq, rshift, qshift, Equiv.coe_fn_mk, Fin.cases_succ, Fin.cons_zero,
+         (Fin.succ_ne_zero k).symm, if_false, add_zero]
++      try rfl
+     | succ j =>
+       simp only [rq, rshift, qshift, sshift, Equiv.coe_fn_mk, Fin.cases_succ, Fin.cons_succ,
+         Fin.succ_inj]
