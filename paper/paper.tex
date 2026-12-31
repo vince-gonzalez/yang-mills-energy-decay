@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vac}{\Omega}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\supp}{supp}
+\title{The mass gap of four-dimensional Yang--Mills theory\\ is the decay of one function}
+\author{Vince Gonzalez\\ \small F-Keys Creative\\ \small\texttt{vincegonzalez@me.com}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the four-dimensional quantum Yang--Mills theories built from the Wilson lattice for every compact simple gauge
+group in \cite{OpenAI}. We prove that such a theory has a mass gap if and only if one function of one real variable decays
+exponentially to a constant: the correlation of the Euclidean energy density with itself at two points which have the same position
+in space and differ only in Euclidean time. No decay is assumed in space, for other components of the stress tensor, or for other
+fields. We then carry the criterion to the Wilson lattice: exponential decay of one lattice two-point function, uniform in the
+cutoffs and in physical units, holds exactly when all vacua of the limit decay at one rate, and it implies the mass gap. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
+of a mass gap remains open.
+\end{abstract}
+
+\section{Introduction}
+
+The Yang--Mills problem \cite{JaffeWitten} asks for a quantum Yang--Mills theory on $\R^4$ for every compact simple gauge
+group, and for a proof that it has a mass gap. The first part concerns existence and is addressed in \cite{OpenAI}. That work states
+plainly that it does not prove a mass gap. This paper is about the second part.
+
+Let $T$ be a theory of \cite{OpenAI}: a Wightman theory with Hilbert space $H$, vacuum $\vac$ and energy--momentum spectral
+measure $E$, whose local fields have Euclidean correlation functions. Let $\theta_{ab}$, $0\le a,b\le 3$, be its stress tensor, where
+the axis $3$ is Euclidean time. We say that $T$ has a \emph{mass gap} if there is $\Delta>0$ such that
+\[
+  E\bigl(\{p : 0<p_3<\Delta\}\bigr)=0 .
+\]
+Write $S(\tau)=\langle \theta_{33}(0,0)\,\theta_{33}(0,\tau)\rangle$ for $\tau>0$, where the first entry of each point is its
+position in space.
+
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item[(a)] $T$ has a mass gap.
+\item[(b)] There is $\kappa>0$ such that for all $a,b$ there are $m\in\C$, $A\ge 0$, $K\in\mathbb N$ with
+\[
+|\langle\theta_{ab}(x)\theta_{ab}(y)\rangle-m|\le A(1+|(x,y)|)^K e^{-\kappa y_3}\qquad\text{when } x_3=0,\ y_3\ge 1 .
+\]
+\item[(c)] There are $\kappa>0$, $m\in\C$ and $B$ with $|S(\tau)-m|\le B\,e^{-\kappa\tau}$ for all $\tau\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+The implication (c)$\Rightarrow$(a) is the point: a statement about one number at each time controls the spectrum of the whole
+Hilbert space. It has three steps.
+\begin{enumerate}
+\item Decay of $S$ on one line removes low energy from the vectors which the field $\theta_{33}$ makes from the vacuum
+(Section~\ref{line}). This holds for any field of any Wightman theory.
+\item Lorentz boosts carry this from the energy density to every component of the stress tensor (Section~\ref{boosts}).
+\item A gap for the stress tensor gives a gap on all of $H$, because the stress tensor generates the translations
+(Section~\ref{full}).
+\end{enumerate}
+
+On the lattice the statement is about Wilson expectations. Let $v$ be a lattice field of \cite{OpenAI} which converges to $\theta_{33}$;
+one exists. Let $G_{N,L}(n)$ be the Wilson expectation of $v$ at the origin times $v$ at physical time $n$, on the periodic box with mesh
+index $N$ and volume index $L$. In \cite{OpenAI} the mesh goes to zero first, along a prescribed sequence of couplings, and then the box
+grows. The limit is an average over vacua, and $T$ is one of them.
+
+\begin{theorem}\label{lattice}
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] There are $\kappa>0$, $B$ and numbers $c_{N,L}$ such that for each $n\ge1$, for all large $L$ and then all large $N$,
+$|G_{N,L}(n)-c_{N,L}|\le Be^{-\kappa n}$.
+\item[(ii)] There are $\kappa>0$ and $B$ such that in every vacuum $\chi$ of the limit there is $m_\chi$ with
+$|S_\chi(\tau)-m_\chi|\le Be^{-\kappa\tau}$ for all $\tau\ge1$.
+\end{enumerate}
+Each of them implies that $T$ has a mass gap.
+\end{theorem}
+
+\begin{remark}
+Three things are \emph{not} claimed. We do not prove (c) or (i) for any gauge group. We do not prove that the spectrum contains a state of
+finite positive energy. We do not re-prove the existence theorem of \cite{OpenAI}; Theorem~\ref{main} is stated for a theory with the
+properties listed in Section~\ref{setting}.
+\end{remark}
+
+\section{Setting}\label{setting}
+
+All definitions are those of \cite{OpenAI}, used without change. We need four properties of $T$, which are fields of the
+structure \lean{ContinuumLimit} there.
+\begin{enumerate}
+\item[(P1)] \lean{Reconstructed}: the Wightman axioms hold, and the Euclidean correlations are the values of the analytic
+continuation of the vacuum expectations at imaginary times. The vacuum is the only translation invariant vector, up to a scalar.
+\item[(P2)] \lean{StressWardLaws}: $\theta$ is symmetric and satisfies the translation Ward identities.
+\item[(P3)] \lean{TraceTest}: correlations are linear in each field, and there is a unit field.
+\item[(P4)] \lean{Phases}: $T$ is a selected vacuum sector, whose continued stress tensor is Lorentz covariant, with power
+bounds on the continued correlations.
+\end{enumerate}
+For a vector $v\in H$ let $\mu_v$ be the measure $\langle v,E(\cdot)v\rangle$. By the spectrum condition it lives on the closed
+forward cone, so $p_3\ge|(p_0,p_1,p_2)|\ge 0$ almost everywhere. For a field $\phi$ and a test function $f$ write $\phi(f)$ for the
+smeared field.
+
+\section{Decay on one line}\label{line}
+
+\begin{theorem}\label{ray}
+Let $\phi$ be a field of a Wightman theory whose label is fixed by translations, and let $W(z,X)$ be the analytic continuation of
+$\langle\vac,\phi^*(x)\phi(y)\vac\rangle$ in the time difference $z$, with $X$ the difference in space. Suppose
+$|W(i\tau,0)-m|\le Be^{-\kappa\tau}$ for all $\tau\ge1$, with $\kappa>0$. Then for every test function $f$ of compact support
+\[ E(\{0<p_3<\kappa\})\,\phi(f)\vac=0 .\]
+\end{theorem}
+
+\begin{proof}
+For $\delta>0$ and points $x,y\in\R^4$ put
+\[ k_\delta(x,y)=W\bigl(y_3-x_3+i\delta,\ \vec y-\vec x\bigr)-W\bigl(y_3-x_3+2i\delta,\ \vec y-\vec x\bigr). \]
+\emph{The kernel is positive.} For a test function $h$ of compact support and $\mu=\mu_{\phi(h)\vac}$,
+\begin{equation}\label{pos}
+\iint k_\delta(x,y)\,\overline{h(x)}\,h(y)\,dx\,dy=\int\bigl(e^{-\delta p_3}-e^{-2\delta p_3}\bigr)\,d\mu\ \ge 0 .
+\end{equation}
+\emph{It is largest on the diagonal.} Let $h$ in \eqref{pos} tend to $\delta_p+u\,\delta_q$ with $u\in\C$. Then
+\[ k_\delta(p,p)+u\,k_\delta(p,q)+\bar u\,k_\delta(q,p)+|u|^2k_\delta(q,q)\ge 0 . \]
+The two diagonal values are equal, since $k_\delta$ depends only on $y-x$. Taking $u=0,1,i$ gives
+$k_\delta(q,p)=\overline{k_\delta(p,q)}$, and taking $u=-\overline{k_\delta(p,q)}/|k_\delta(p,q)|$ gives
+$|k_\delta(p,q)|\le k_\delta(p,p)$.
+
+\emph{The diagonal is on the line.} For $\delta\ge1$ we have
+\[ k_\delta(p,p)=W(i\delta,0)-W(2i\delta,0)\le 2Be^{-\kappa\delta}, \]
+so $|k_\delta|\le 2Be^{-\kappa\delta}$ everywhere.
+
+\emph{No low energy.} Put $h=f$ in \eqref{pos}. With $c=\|f\|_1^2$ and $\mu=\mu_{\phi(f)\vac}$,
+\[ \int\bigl(e^{-\delta p_3}-e^{-2\delta p_3}\bigr)\,d\mu\le 2Bc\,e^{-\kappa\delta}. \]
+For $0<\alpha<\beta<\kappa$ the integrand is at least $e^{-\delta\beta}(1-e^{-\delta\alpha})$ on $\{\alpha\le p_3\le\beta\}$, hence
+\[ \mu(\{\alpha\le p_3\le\beta\})\le \frac{2Bc\,e^{-(\kappa-\beta)\delta}}{1-e^{-\delta\alpha}}\longrightarrow0 \qquad(\delta\to\infty).\]
+The set $\{0<p_3<\kappa\}$ is a countable union of such sets.
+\end{proof}
+
+\begin{remark}
+Taking the difference of the times $\delta$ and $2\delta$ removes the constant $m$, and it is what lets decay at one place control
+all places: only a positive kernel is bounded by its diagonal.
+\end{remark}
+
+\section{From the energy density to the stress tensor}\label{boosts}
+
+\begin{lemma}\label{gapspace}
+The labels $\ell$ for which some $c>0$ satisfies $E(\{0<p_3<c\})\,\phi_\ell(f)\vac=0$ for all $f$ form a linear subspace $N$. Every
+Poincar\'e transformation maps $N$ to itself.
+\end{lemma}
+\begin{proof}
+For a sum take the smaller of the two numbers $c$. Let $U$ represent a transformation with Lorentz part $\Lambda$. By covariance,
+$\phi_{\Lambda\ell}(f)\vac=U\phi_\ell(f')\vac$ for a test function $f'$. Remove the vacuum part of $\phi_\ell(f')\vac$; the vacuum is
+fixed by $U$ and has no energy. What is left has energy at least $c$, and $\Lambda$ multiplies the energy of a point of the forward
+cone by at least a number $r(\Lambda)>0$. So $rc$ serves for $\Lambda\ell$.
+\end{proof}
+
+\begin{lemma}\label{span}
+Let $M_{ab}$ be a symmetric tensor with values in a complex vector space, and $N$ a subspace which contains $M_{33}$ and is kept by
+the boosts along the three space axes. Then $N$ contains every $M_{ab}$.
+\end{lemma}
+\begin{proof}
+Write $c=\cosh t$, $s=\sinh t$. The boost along the axis $i$ sends $M_{33}$ to $c^2M_{33}+2cs\,M_{3i}+s^2M_{ii}$. The difference of
+the values at $t=1$ and $t=-1$ is a nonzero multiple of $M_{3i}$, so $M_{3i}\in N$, and then $M_{ii}\in N$. For $j\ne i$ the boost along
+$j$ sends $M_{3i}$ to $c\,M_{3i}+s\,M_{ji}$, so $M_{ji}\in N$.
+\end{proof}
+
+Suppose (c). Since $\theta_{33}^*$ is a multiple of $\theta_{33}$, Theorem~\ref{ray} applies to $\theta_{33}$, and density of the test
+functions of compact support extends it to all test functions. So $\theta_{33}\in N$. The Minkowski stress tensor has components
+$M_{ab}=w_{ab}\theta_{ab}$ with $w_{ab}\neq0$, it is symmetric, and it transforms as a tensor. By Lemmas~\ref{gapspace}
+and~\ref{span}, every $\theta_{ab}$ is in $N$, and as there are finitely many components, one $c>0$ serves for all.
+
+\section{From the stress tensor to the whole theory}\label{full}
+
+\begin{theorem}\label{dim}
+If one $c>0$ satisfies $E(\{0<p_3<c\})\,\theta_{ab}(f)\vac=0$ for all $a,b,f$, then $T$ has a mass gap.
+\end{theorem}
+\begin{proof}[Outline of the proof]
+\emph{Means.} Apply the Ward identity to the vacuum expectation of one field. The gap makes the flux of the centred stress tensor
+through the boundary of a large window vanish in the limit, so every vacuum mean is constant. Subtract multiples of the
+unit field; now $\theta$ has mean zero, and the same Ward identity and gap.
+
+\emph{Charge.} Carry the Ward identity from Euclidean to real time. The gap makes the correlations with $\theta$ decay, which justifies
+the limits. The current $\theta_{a0}$ is conserved, and its charge generates the translations along a space axis: the commutator of
+$-\theta_{30}$, smeared over a large region, with a product of local fields is the derivative of that product.
+
+\emph{Spatial decay.} Let $u$ be a product of smeared fields with compact supports applied to $\vac$. Locality, the charge and its
+gap $b$ give a number $A$ with
+\[ \bigl|\langle u,U(Re_0)u\rangle-|\langle\vac,u\rangle|^2\bigr|\le A\,e^{-b|R|/32}\qquad(R\in\R). \]
+The rate does not depend on the number or the type of the fields. This uses that a local field which kills the vacuum is zero on all
+such vectors.
+
+\emph{Energy.} The same bound holds along every boosted axis. For a vector with this property the energy band $(0,\delta)$ is empty
+as soon as $\delta<b/128$. The vectors $u$ span a dense subspace, so $E(\{0<p_3<\delta\})=0$.
+\end{proof}
+
+This proves (c)$\Rightarrow$(a), and with Theorem~\ref{dim} and the same argument, (b)$\Rightarrow$(a).
+
+\section{The converse}
+
+Suppose $E(\{0<p_3<c\})=0$. Subtract from each $\theta_{ab}$ its mean times the unit field. Between the centred field and the
+rest, only energies at least $c$ occur, and the continued two-point function gains the factor $e^{-c\tau/2}$ in the time difference
+$\tau$, with a power of the coordinates in front. The unit field contributes the constant $m$, because vacuum means are constant. This
+is (b) with $\kappa=c/2$. Restrict (b) to the line and absorb the power into half of the exponent to obtain (c). \qed
+
+\section{The lattice}
+
+\begin{lemma}\label{average}
+Let $X$ be a compact space with a probability measure $\mu$ which is positive on nonempty open sets. For $\chi\in X$ let
+$f_\chi(\tau)$, $\tau>0$, be a function such that $\sum c_if_\chi(\delta_i)\ge0$ whenever $\sum c_ie^{-\delta_iE}\ge0$ for all $E\ge0$, and
+let $\chi\mapsto f_\chi(n)$ be continuous for whole $n\ge 1$. If $F=\int f_\chi\,d\mu$ satisfies $|F(n)-F(n+1)|\le Be^{-\kappa n}$ for all
+$n\ge1$, then there are $B'$ and $m_\chi$ with $|f_\chi(\tau)-m_\chi|\le B'e^{-\kappa\tau}$ for all $\chi$ and all $\tau\ge1$.
+\end{lemma}
+\begin{proof}
+The steps $D_\chi(n)=f_\chi(n)-f_\chi(n+1)$ are nonnegative and satisfy $D_\chi(n+1)^2\le D_\chi(n)D_\chi(n+2)$. So if
+$D_\chi(n+1)>qD_\chi(n)$ for some $\chi$, $n$ and $q>e^{-\kappa}$, the ratios stay above $q$ afterwards. By continuity this holds with the same
+$q$ on a neighbourhood of $\chi$, which has positive measure, and then $\int D_\chi(n)\,d\mu$ is at least a positive multiple of $q^n$. That
+contradicts the hypothesis. Hence $D_\chi(n+1)\le e^{-\kappa}D_\chi(n)$ for all $\chi$ and $n\ge 1$. Now $D_\chi(1)$ is bounded, since $X$ is compact.
+Sum the geometric series, and use that $f_\chi$ is decreasing for the times between whole numbers.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lattice}]
+By the pointwise convergence in \cite{OpenAI}, $G_{N,L}(n)$ tends to the average $F(n)$ of $S_\chi(n)$ over the vacua. Assume (i). The difference of
+the bounds at $n$ and $n+1$ removes $c_{N,L}$, and the limit gives $|F(n)-F(n+1)|\le 2Be^{-\kappa n}$. In each vacuum $S_\chi$ satisfies the
+positivity in Lemma~\ref{average}, by \eqref{pos} with more general combinations of times and test functions near one point. The measure on the vacua
+has full support and correlations are continuous in $\chi$. So Lemma~\ref{average} gives (ii). Assume (ii). Then $F$ converges exponentially to
+a number $c$, and (i) holds with $c_{N,L}=c$ and a larger constant. Finally (ii) for the vacuum of $T$ is (c) of
+Theorem~\ref{main}.
+\end{proof}
+
+\section{The formal proofs}
+
+The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
+theorems depend on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Statement & Lean name\\ \midrule
+Theorem \ref{main}, (a)$\Leftrightarrow$(b) & \lean{mass_gap_iff_stress_decay}\\
+Theorem \ref{main}, (a)$\Leftrightarrow$(c) & \lean{mass_gap_iff_energy_decay}\\
+Theorem \ref{ray} & \lean{ray_gap}\\
+Lemma \ref{gapspace} & \lean{gap_sub}\\
+Lemma \ref{span} & \lean{tensor_span}\\
+Theorem \ref{dim} & \lean{dim_gap}\\
+Lemma \ref{average} & \lean{all_decay}\\
+Theorem \ref{lattice}, (i)$\Leftrightarrow$(ii) & \lean{lattice_iff_uniform}\\
+Theorem \ref{lattice}, mass gap & \lean{mass_gap_of_lattice_decay}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Related work}
+
+The definitions and the existence theorem are from \cite{OpenAI}. The link between the stress tensor and the
+energy--momentum operators of a theory which is assumed to have a mass gap is the subject of \cite{Lopuszanski}. Two-point functions of
+local operators, the stress tensor among them, are studied in \cite{Karateev}. We found no earlier statement of Theorem~\ref{main}. 
+
+Another line of work reduces the gap to an inequality between partition functions on finite boxes. Spectral tests of this kind
+are in \cite{SYLforge}; reductions of the continuum gap to such a test are in \cite{Silva}, \cite{Canli} and \cite{Bhatt}, with formal proofs
+in the first two. As far as their authors state, these works are not refereed, and the inequality is open at the couplings which matter. The
+passage from an average over vacua to each vacuum also appears in \cite{Silva}, for all products of fields; Lemma~\ref{average} is a version for one
+two-point function. Our criterion asks for less information, one two-point function on one line, but like the box inequality it is not
+proved here.
+
+\begin{thebibliography}{99}
+\bibitem{JaffeWitten} A.~Jaffe and E.~Witten, \emph{Quantum Yang--Mills theory}, Clay Mathematics Institute problem description.
+\bibitem{OpenAI} OpenAI, \emph{Wilson Yang--Mills comparators}, Lean project OpenAI-YM-20261104, Apache License 2.0,
+\url{https://github.com/yang-mills-group/OpenAI-YM-20261104}.
+\bibitem{Lopuszanski} J.~Lopuszanski, \emph{The connection between the energy-momentum tensor and the tensor field in presence of
+a mass gap}, Commun.\ Math.\ Phys.\ \textbf{38} (1974), 317--330.
+\bibitem{Karateev} D.~Karateev, \emph{Two-point functions and bootstrap applications in quantum field theories}, arXiv:2012.08538.
+\bibitem{Silva} J.~C.~da Silva Junior, \emph{Yang--Mills mass gap: a Lean 4 reduction to one finite-volume inequality}, 2026, \url{https://zenodo.org/records/25508176}.
+\bibitem{Canli} A.~\c{C}anl\i, \url{https://github.com/arhancanli/yang-mills-mass-gap}.
+\bibitem{Bhatt} Bhattacharjee et al., \url{https://www.preprints.org/manuscript/202611.1282}.
+\bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.
+\end{thebibliography}
+\end{document}
