@@ -25,7 +25,9 @@ group in \cite{OpenAI}. We prove that such a theory has a mass gap if and only i
 exponentially to a constant: the correlation of the Euclidean energy density with itself at two points which have the same position
 in space and differ only in Euclidean time. No decay is assumed in space, for other components of the stress tensor, or for other
 fields. We then carry the criterion to the Wilson lattice: exponential decay of one lattice two-point function, uniform in the
-cutoffs and in physical units, holds exactly when all vacua of the limit decay at one rate, and it implies the mass gap. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
+cutoffs and in physical units, holds exactly when all vacua of the limit decay at one rate, and it implies the mass gap. We show that the mass is finite. We also join the
+criterion to the known reduction of the gap to partition functions on one finite box, and show that the gap follows if doubling the box lowers
+one number without a fixed point. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
 of a mass gap remains open.
 \end{abstract}
 
@@ -292,7 +294,8 @@ Then along some sequence of periods the continuum theory has one vacuum, (i) hol
 \end{theorem}
 
 \begin{proof}
-If this holds at every fine mesh, the theory has one vacuum and a mass gap by \cite{SYLforge} and \cite{Silva}. That proof uses the box at one
+If this holds at every fine mesh, the theory has one vacuum and a mass gap by \cite{SYLforge} and \cite{Silva}. That infinitely many meshes are
+enough is in \cite{Canli}, for a list of assumed properties of the limit. For the theories of \cite{OpenAI} it follows from the proof in \cite{Silva}, which uses the box at one
 period and one mesh at a time. It gives inequalities between smeared correlations at that mesh, with an error that tends to zero,
 and then takes the limit in the mesh with the period fixed. The correlations converge along all meshes, and a closed inequality that holds at infinitely many
 of them holds in the limit. So infinitely many meshes are enough, and they may depend on the period. Proposition~\ref{onevac} gives (i), and
@@ -300,6 +303,51 @@ Theorem~\ref{finite} gives a finite mass.
 \end{proof}
 
 The hypothesis of Theorem~\ref{join} is open at weak coupling.
+
+\section{Doubling the box}\label{doubling}
+
+Write $\Phi_\beta(L)=2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)$ for the box number. It is not negative, and it is small when one state
+dominates.
+
+\begin{theorem}\label{step}
+Let $\ell>0$, $K$ be numbers and $\sigma$ a continuous function on $[0.058,K]$ with $\sigma(u)<u$. Suppose that for infinitely many
+periods and, for each of them, infinitely many meshes $a$ there is $L\ge256$ with $aL\le\ell$ and $\Phi_\beta(L)\le K$, such that for every
+$L'=2^jL$, $j\ge0$,
+\[ 0.058<\Phi_\beta(L')\le K\quad\text{implies}\quad\Phi_\beta(2L')\le\sigma(\Phi_\beta(L')). \]
+Then the conclusion of Theorem~\ref{join} holds.
+\end{theorem}
+
+\begin{proof}
+By compactness $u-\sigma(u)\ge c$ on $[0.058,K]$ for some $c>0$. So while $\Phi_\beta$ is above $0.058$ each doubling lowers it by at least $c$.
+After at most $n$ doublings it is at most $0.058$, where $n>(K-0.058)/c$ depends only on $\sigma$ and $K$. That box has physical size at most $2^n\ell$.
+Now use Theorem~\ref{join}.
+\end{proof}
+
+The function $\sigma$ has the role of the step scaling function of a running coupling \cite{LWW}, and the hypothesis says that it has no fixed point
+between $0.058$ and $K$. A related condition, in which the coupling changes with the box, is in \cite{Canli}. The hypothesis must fail for the
+group $U(1)$ at weak coupling, where the photon is massless. There one expects $\Phi_\beta(L)=\tfrac32\log\beta+O(1)$ for fixed $L$, because the
+box with $V$ sites has $3V-3$ Gaussian modes, and $\Phi_\beta(L)$ does not tend to zero when $L$ grows. So a proof of the
+hypothesis has to use that the group is not abelian.
+
+\begin{remark}\label{numbers}
+A Monte Carlo test on small boxes agrees with this picture. It is not evidence about the continuum: the boxes are far smaller than
+$L=256$. The box number was found by integrating the mean action in $\beta$, starting from a value of $\beta$ where the box number was taken to be
+$0$; for $L=4$ this start is $\beta=1.95$ for $SU(2)$ and $\beta=0.7$ for $U(1)$. The errors are statistical, and those in one row are correlated.
+\begin{center}
+\begin{tabular}{lcccc}
+$SU(2)$, $\beta$ & $2.2$ & $2.3$ & $2.4$ & $2.6$\\\hline
+$\Phi_\beta(2)$ & $12.8\pm0.1$ & $14.6\pm0.2$ & $15.5\pm0.2$ & $16.4\pm0.2$\\
+$\Phi_\beta(4)$ & $-0.1\pm0.5$ & $1.4\pm0.6$ & $5.8\pm0.6$ & $9.3\pm0.7$
+\end{tabular}
+\qquad
+\begin{tabular}{lccc}
+$U(1)$, $\beta$ & $1.1$ & $1.3$ & $1.5$\\\hline
+$\Phi_\beta(2)$ & $11.0\pm0.3$ & $11.1\pm0.3$ & $11.3\pm0.3$\\
+$\Phi_\beta(4)$ & $9.0\pm2.0$ & $9.6\pm2.0$ & $10.0\pm2.0$
+\end{tabular}
+\end{center}
+For $SU(2)$ the doubled box has a smaller box number at each of these $\beta$. For $U(1)$ above its transition the two agree within the errors.
+\end{remark}
 
 \section{The formal proofs}
 
@@ -323,6 +371,7 @@ Theorem \ref{lattice}, mass gap & \lean{mass_gap_of_lattice_decay}\\
 Proposition \ref{boxgap} & \lean{vacuum_of_test}, \lean{test_of_vacuum}, \lean{box_gap}, \lean{two_vacua}\\
 Proposition \ref{onevac} & \lean{lattice_decay_iff_gap}\\
 Theorem \ref{join} & \lean{curve_of_often}\\
+Theorem \ref{step} & \lean{curve_of_step}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -349,8 +398,10 @@ proved here.
 a mass gap}, Commun.\ Math.\ Phys.\ \textbf{38} (1974), 317--330.
 \bibitem{Karateev} D.~Karateev, \emph{Two-point functions and bootstrap applications in quantum field theories}, arXiv:2012.08538.
 \bibitem{Silva} J.~C.~da Silva Junior, \emph{Yang--Mills mass gap: a Lean 4 reduction to one finite-volume inequality}, 2026, \url{https://zenodo.org/records/25508176}.
-\bibitem{Canli} A.~\c{C}anl\i, \url{https://github.com/arhancanli/yang-mills-mass-gap}.
+\bibitem{Canli} A.~\c{C}anl\i, \emph{Four-dimensional Yang--Mills: the mass gap}, 23 December 2026, \url{https://github.com/arhancanli/yang-mills-mass-gap}.
 \bibitem{Bhatt} Bhattacharjee et al., \url{https://www.preprints.org/manuscript/202611.1282}.
+\bibitem{LWW} M.~L\"uscher, P.~Weisz and U.~Wolff, \emph{A numerical method to compute the running coupling in asymptotically free theories},
+Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.
 \end{thebibliography}
 \end{document}

@@ -9,6 +9,8 @@ import YMGap.FiniteMass
 José Cláudio da Silva Junior's bridge (MIT licence) from the box test to the mass gap and to one vacuum asks for a good box at every
 sufficiently fine mesh. Every use of the box is followed by the limit in the mesh for one fixed period, and a limit satisfies a closed
 inequality that holds infinitely often. So a good box at infinitely many meshes is enough, and the meshes may depend on the period.
+That infinitely many meshes are enough is already in A. Çanlı's paper and Lean package of 23 December 2026, for a list of assumed properties of
+the limit. Here it is for OpenAI's construction.
 Sections 1 to 5 are his proofs with this change. -/
 
 set_option autoImplicit false

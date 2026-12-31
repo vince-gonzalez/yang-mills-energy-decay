@@ -34,14 +34,19 @@ only the short Lean proofs are ours.
 
 The step in 10 from one box to all larger boxes is SYLforge's, and the step from there to the gap and the single vacuum is José Cláudio da Silva
 Junior's (https://zenodo.org/records/25508176). His Lean code is in `joint/`, with the changes to 15 files that Lean 4.33.1 needs
-(`joint/patches`). His theorem asks for the box at every fine mesh. Ours is that infinitely many meshes are
-enough, which his proofs give after a change in the limits, and the last step to the lattice decay and the finite mass.
+(`joint/patches`). His theorem asks for the box at every fine mesh. That infinitely many meshes are enough is in Arhan Çanlı's paper and
+Lean package (https://github.com/arhancanli/yang-mills-mass-gap, 23 December 2026), for a list of assumed properties of the limit; the
+proof here is for OpenAI's construction. Ours is the last step, to the lattice decay and the finite mass.
+
+11. **`Join.curve_of_step`** (in `joint/`) If the box number is bounded at one physical size, and each doubling of the box lowers it by a
+   continuous function without a fixed point above `0.058`, the conclusion of 10 holds. Çanlı has a related doubling condition, in which the
+   coupling changes with the box.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
-- The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10 is not proved at weak coupling.
+- The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10 and the step in 11 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -67,7 +72,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorem 10, 211 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 and 11, 212 modules
 
 ## Credit
 
