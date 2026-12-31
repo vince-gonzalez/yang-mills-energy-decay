@@ -77,13 +77,20 @@ The following are equivalent.
 $|G_{N,L}(n)-c_{N,L}|\le Be^{-\kappa n}$.
 \item[(ii)] There are $\kappa>0$ and $B$ such that in every vacuum $\chi$ of the limit there is $m_\chi$ with
 $|S_\chi(\tau)-m_\chi|\le Be^{-\kappa\tau}$ for all $\tau\ge1$.
+\item[(iii)] There is $\kappa>0$ such that for infinitely many $n$, infinitely many $L$ and infinitely many $N$,
+$|G_{N,L}(n)-G_{N,L}(n+1)|\le e^{-\kappa n}$.
 \end{enumerate}
 Each of them implies that $T$ has a mass gap.
 \end{theorem}
 
+The mass is also finite, with no assumption of decay.
+
+\begin{theorem}\label{finite}
+There is $M>0$ with $E(\{0<p_3<M\})\ne0$.
+\end{theorem}
+
 \begin{remark}
-Three things are \emph{not} claimed. We do not prove (c) or (i) for any gauge group. We do not prove that the spectrum contains a state of
-finite positive energy. We do not re-prove the existence theorem of \cite{OpenAI}; Theorem~\ref{main} is stated for a theory with the
+Two things are \emph{not} claimed. We do not prove (c), (i) or (iii) for any gauge group. We do not re-prove the existence theorem of \cite{OpenAI}; Theorem~\ref{main} is stated for a theory with the
 properties listed in Section~\ref{setting}.
 \end{remark}
 
@@ -225,6 +232,25 @@ positivity in Lemma~\ref{average}, by \eqref{pos} with more general combinations
 has full support and correlations are continuous in $\chi$. So Lemma~\ref{average} gives (ii). Assume (ii). Then $F$ converges exponentially to
 a number $c$, and (i) holds with $c_{N,L}=c$ and a larger constant. Finally (ii) for the vacuum of $T$ is (c) of
 Theorem~\ref{main}.
+
+Clearly (i) gives (iii) with a smaller $\kappa$. Assume (iii). In the limit $D(n)=F(n)-F(n+1)\le e^{-\kappa n}$ for infinitely many $n$. The
+average $F$ has the positivity of Lemma~\ref{average}, so $D(n+1)/D(n)$ does not decrease in $n$. If it were above $q>e^{-\kappa}$ at
+one $n$, then $D$ would be at least a multiple of $q^n$ from there on, against the bound at infinitely many times. So
+$D(n+1)\le e^{-\kappa}D(n)$ for all $n\ge1$, and Lemma~\ref{average} gives (ii).
+\end{proof}
+
+\begin{remark}
+The same argument shows where the difficulty is. If $S$ decays at the rate $\kappa$, then $\kappa\le\log(D(n)/D(n+1))$ for every $n$. So what is known
+at short times bounds the rate from above, and never from below. The free Maxwell field is a Wightman theory with a stress tensor and no gap,
+so (c) cannot follow from the general axioms alone.
+\end{remark}
+
+\section{The mass is finite}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Otherwise $p_3=0$ almost everywhere for every $\mu_v$, and on the forward cone this means $p=0$. Then every vector is translation invariant,
+hence a multiple of $\vac$. The trace of $\theta$ minus its mean has no vacuum component, so it kills $\vac$ and its two-point
+function is zero. But by \cite{OpenAI} that function, times $r^8(\log r^{-1})^2$, tends to a positive number as the distance $r$ tends to zero.
 \end{proof}
 
 \section{The formal proofs}
@@ -243,6 +269,8 @@ Lemma \ref{span} & \lean{tensor_span}\\
 Theorem \ref{dim} & \lean{dim_gap}\\
 Lemma \ref{average} & \lean{all_decay}\\
 Theorem \ref{lattice}, (i)$\Leftrightarrow$(ii) & \lean{lattice_iff_uniform}\\
+Theorem \ref{lattice}, (iii)$\Leftrightarrow$(ii) & \lean{sparse_iff_uniform}\\
+Theorem \ref{finite} & \lean{mass_finite}\\
 Theorem \ref{lattice}, mass gap & \lean{mass_gap_of_lattice_decay}\\
 \bottomrule
 \end{tabular}

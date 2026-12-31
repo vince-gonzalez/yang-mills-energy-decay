@@ -13,13 +13,17 @@ For the four-dimensional Yang–Mills theories built from the Wilson lattice in
 3. **`Lat.lattice_iff_uniform`** Exponential decay of one two-point function on the Wilson lattice, uniform in the cutoffs and in physical
    units, holds if and only if all vacua of the limit have the decay in 1 at one rate.
 4. **`Lat.mass_gap_of_lattice_decay`** That lattice decay implies the mass gap.
+5. **`Lat.sparse_iff_uniform`, `Lat.mass_gap_of_sparse_decay`** Less is enough, and it is equivalent to 3: for infinitely many times `n`, on
+   infinitely many boxes and for infinitely many meshes, `|G(n) - G(n+1)| ≤ exp(-κ n)`. No constant in front, nothing subtracted.
+6. **`Lat.CM.rate_le`** Every single time bounds the rate of decay from above, by `log (D(n) / D(n+1))`.
+7. **`mass_finite`** The theory has energy between zero and some finite number, without any assumption of decay. So with the decay the mass is
+   positive and finite (`mass_of_energy_decay`).
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.**
-- That the spectrum contains a state of finite positive energy.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -36,6 +40,8 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 | `TwoPoint`, `StressDecay`, `Converse` | The gap and the decay of the stress tensor |
 | `Line`, `Energy` | One field on one line; Lorentz boosts of the energy density; theorem 1 |
 | `Vacua`, `Lattice` | The average over vacua; theorems 3 and 4 |
+| `Sparse` | Infinitely many times are enough; theorems 5 and 6 |
+| `FiniteMass` | Theorem 7 |
 | `Check` | The statements and their axioms |
 
 ## Build
