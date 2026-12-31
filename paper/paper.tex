@@ -283,18 +283,23 @@ This is Theorem~\ref{lattice} with Theorem~\ref{main}, since (ii) concerns only 
 \end{proof}
 
 \begin{theorem}\label{join}
-Suppose there are $\ell>0$ and infinitely many periods such that, for each of them and every sufficiently fine mesh, some box of at least $256$ sites
-and of physical length at most $\ell$ passes the four box tests of \cite{Silva} at level $0.058$. Then along some sequence of periods the continuum
-theory has one vacuum, (i) holds, and its mass is positive and finite.
+Let $Z_\beta(a,b,c,d)$ be the partition function of the periodic lattice with these sides. Suppose there are $\ell>0$ and infinitely many
+periods such that, for each of them, infinitely many meshes $a$ have a box with
+\[
+ L\ge256,\qquad aL\le\ell,\qquad 2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)\le0.058 .
+\]
+Then along some sequence of periods the continuum theory has one vacuum, (i) holds, and its mass is positive and finite.
 \end{theorem}
 
 \begin{proof}
-By \cite{SYLforge} and \cite{Silva} the theory has one vacuum and a mass gap. Proposition~\ref{onevac} gives (i), and Theorem~\ref{finite}
-gives a finite mass.
+If this holds at every fine mesh, the theory has one vacuum and a mass gap by \cite{SYLforge} and \cite{Silva}. That proof uses the box at one
+period and one mesh at a time. It gives inequalities between smeared correlations at that mesh, with an error that tends to zero,
+and then takes the limit in the mesh with the period fixed. The correlations converge along all meshes, and a closed inequality that holds at infinitely many
+of them holds in the limit. So infinitely many meshes are enough, and they may depend on the period. Proposition~\ref{onevac} gives (i), and
+Theorem~\ref{finite} gives a finite mass.
 \end{proof}
 
-The hypothesis of Theorem~\ref{join} is open at weak coupling. The four tests ask that $2\log Z-\log Z'\le0.058$, where $Z'$ belongs to
-the box with four sides $2L$, and $Z$ to the same box with one of the four sides halved.
+The hypothesis of Theorem~\ref{join} is open at weak coupling.
 
 \section{The formal proofs}
 
@@ -317,7 +322,7 @@ Theorem \ref{finite} & \lean{mass_finite}\\
 Theorem \ref{lattice}, mass gap & \lean{mass_gap_of_lattice_decay}\\
 Proposition \ref{boxgap} & \lean{vacuum_of_test}, \lean{test_of_vacuum}, \lean{box_gap}, \lean{two_vacua}\\
 Proposition \ref{onevac} & \lean{lattice_decay_iff_gap}\\
-Theorem \ref{join} & \lean{curve_of_box}\\
+Theorem \ref{join} & \lean{curve_of_often}\\
 \bottomrule
 \end{tabular}
 \end{center}

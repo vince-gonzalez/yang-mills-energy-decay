@@ -27,13 +27,15 @@ For the four-dimensional Yang–Mills theories built from the Wilson lattice in
 The reformulation in 9 by the excited weight and the limit `log 2` are already in José Cláudio da Silva Junior's notes, with sharper constants;
 only the short Lean proofs are ours.
 
-10. **`Join.curve_of_box`** (in `joint/`) Suppose that for infinitely many periods, at every fine mesh, some box of at least 256 sites and of
-   bounded physical length passes the test at `0.058`. Then the continuum theory along some sequence of periods has the lattice decay of 3 and a
-   positive and finite mass.
+10. **`Join.curve_of_often`** (in `joint/`) Suppose that for infinitely many periods and, for each of them, infinitely many meshes, one box
+   of at least 256 sites and of bounded physical length passes the test `2 log Z(L × (2L)³) - log Z((2L)⁴) ≤ 0.058`. Then along some sequence
+   of periods the continuum theory has one vacuum, the lattice decay of 3 and a positive and finite mass. `Join.curve_of_box` is the version
+   for every fine mesh.
 
 The step in 10 from one box to all larger boxes is SYLforge's, and the step from there to the gap and the single vacuum is José Cláudio da Silva
 Junior's (https://zenodo.org/records/25508176). His Lean code is in `joint/`, with the changes to 15 files that Lean 4.33.1 needs
-(`joint/patches`). Ours is the last step, to the lattice decay and the finite mass.
+(`joint/patches`). His theorem asks for the box at every fine mesh. Ours is that infinitely many meshes are
+enough, which his proofs give after a change in the limits, and the last step to the lattice decay and the finite mass.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -65,7 +67,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorem 10, 210 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorem 10, 211 modules
 
 ## Credit
 

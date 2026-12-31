@@ -2,10 +2,10 @@
 
     lake env python joint/build.py OUTPUT_DIR [JOBS]
 
-It copies the package and joint/src to OUTPUT_DIR/src and compiles every module that YMGap.Join needs."""
+It copies the package and joint/src to OUTPUT_DIR/src and compiles every module that the joined theorems need."""
 import subprocess,re,os,sys,time,shutil,concurrent.futures as cf
 H=os.path.dirname(os.path.abspath(__file__)); O=os.path.abspath(sys.argv[1]).replace('\\','/'); J=int(sys.argv[2]) if len(sys.argv)>2 else 3
-R=O+'/src'; B=O+'/lib'; goal=['YMGap.Join']; os.makedirs(B,exist_ok=True)
+R=O+'/src'; B=O+'/lib'; goal=['YMGap.Join','YMGap.Often']; os.makedirs(B,exist_ok=True)
 for a,b in ((H+'/../YMGap',R+'/YMGap'),(H+'/src',R)): shutil.copytree(a,b,dirs_exist_ok=True)
 L='lean'; env=dict(os.environ,LEAN_PATH=os.environ['LEAN_PATH']+os.pathsep+B)
 sp=lambda m:f"{R}/{m.replace('.','/')}.lean"; op=lambda m:f"{B}/{m.replace('.','/')}.olean"
@@ -41,5 +41,5 @@ with cf.ThreadPoolExecutor(J) as ex:
         for f in cf.wait(fut,timeout=20,return_when=cf.FIRST_COMPLETED)[0]:
             m,c,t=f.result();del fut[f];(bad if c else done).add(m);print(m,'exit',c,f'{t}s',len(done),flush=True)
 print('built',len(done),'of',len(dep),'failed',sorted(bad),flush=True)
-if not bad: print(open(f'{B}/YMGap.Join.txt',encoding='utf-8').read())
+if not bad: [print(l,end='') for m in goal for l in open(f'{B}/{m}.txt',encoding='utf-8') if 'axioms' in l]
 sys.exit(bool(bad))
