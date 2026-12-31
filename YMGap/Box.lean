@@ -5,7 +5,8 @@ import YMGap.Energy
 
 First part: what the box test says about the box itself. The partition function of a box of length `t` is
 `Z t = ∑ i, μ i ^ t`, over the eigenvalues of the transfer matrix. The test bounds `2 log (Z t) - log (Z (2 t))`.
-It is the same, up to constants, as a bound on the total weight of the excited states.
+It is the same, up to constants, as a bound on the total weight of the excited states. This is already in the notes
+of José Cláudio da Silva Junior's project, with sharper constants.
 
 Second part: a gap in a theory with one vacuum gives the decay of the energy density on the lattice. The step
 from one box to the gap and the single vacuum is not proved here. -/

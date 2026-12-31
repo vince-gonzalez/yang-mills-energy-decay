@@ -24,6 +24,9 @@ For the four-dimensional Yang–Mills theories built from the Wilson lattice in
    states (`Box.vacuum_of_test`, `Box.test_of_vacuum`), and a box with two vacua fails it (`Box.two_vacua`). These are statements about sums
    of powers of eigenvalues; that the Wilson partition function is such a sum is not proved here.
 
+The reformulation in 9 by the excited weight and the limit `log 2` are already in José Cláudio da Silva Junior's notes, with sharper constants;
+only the short Lean proofs are ours.
+
 The step from one box to all larger boxes is SYLforge's, and the step from there to the gap and the single vacuum is José Cláudio da Silva
 Junior's (https://zenodo.org/records/25508176). Neither is part of this package, and we have not compiled them.
 
