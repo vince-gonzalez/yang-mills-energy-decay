@@ -121,13 +121,15 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     needs `c ≤ 4.4` with `r = d log(1/a)/dβ` (`numerics/climb.py`).
 37. **`SpeedLock.speed_lock`** (in `joint/`) The rate in 36 is forced. Let `b` be the one-loop coefficient in OpenAI's existence theorem. If the theory exists, the bound for the jump is false when `r` is eventually below `1/(2b)` by a fixed amount (`no_slow_jump`), and the condition on the lattice spacing is false when `r` is
     eventually above `1/(2b)` by a fixed amount (`no_fast_spacing`). So if both conditions in 36 hold and `r` has a limit, the limit is `1/(2b)`.
+38. **`Handoff.handoff`, `Handoff.handoff_one_loop`, `Handoff.clay_of_handoff`** (in `joint/`) The condition on the lattice spacing in 36 can be replaced by a comparison of meshes at a fixed physical size `y ≥ 1`: for every fine enough mesh `a`, at infinitely many periods and infinitely many finer meshes, the box test number at the finer mesh is at most the number at mesh `a`
+    plus `K a^κ y^q`. If the rate `r` in the bound for the jump tends to `1/(2b)`, any `κ > 0` and any `q` are enough, and with existence this gives the Clay problem. The comparison concerns short distances, the bound for the jump concerns the lattice theory. Both are open.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36 and the comparison of meshes in 38 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -153,7 +155,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 37, 281 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 38, 283 modules
 
 ## Credit
 

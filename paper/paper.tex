@@ -784,6 +784,22 @@ Let a theory as in \cite{OpenAI} exist for $G$, with one-loop coefficient $b$. L
 In \cite{OpenAI} $\beta/\log(1/a)\to2b$, uniformly in the period. In (1) $a\,e^{R(\beta)}\to0$. By Theorem~\ref{truescale} a box of physical size tending to $0$ passes the test, and Theorem~\ref{small} excludes this. In (2) $a\,e^{R(\beta)}\to\infty$. (3) follows from (1) and (2).
 \end{proof}
 
+The condition on the spacing can be replaced. Write $A_a(y)$ for the box test number at spacing $a$, at the coupling that the theory has there, in a box of physical size $y=aL$.
+
+\begin{theorem}[Handoff Theorem]\label{handoff}
+Let a theory as in \cite{OpenAI} exist for $G$. Let $b_0,c,r,R$ be as in Theorem~\ref{truescale}, with (\ref{jump}), and let $r\le\rho$ from some $\beta$ on, where $2b\rho\ge1$. Let $K,q\ge0$ and $\kappa>q(2b\rho-1)$. Suppose that for every small enough spacing $a$ of the theory there are infinitely many periods and, for each of them,
+infinitely many spacings $a'<a$ such that
+\begin{equation}\label{compare}A_{a'}(y)\le A_a(y)+K\,a^{\kappa}\,y^{q}\qquad\text{for all }y\ge1,\ y\in a\mathbb Z,\ y\ge256a .\end{equation}
+Then a box of bounded physical size passes the test, as in Theorem~\ref{join}. If $r\to\frac1{2b}$, every $\kappa>0$ is enough.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{truescale} and $\beta/\log(1/a)\to2b$ there is a passing box at spacing $a$ with $y\le Ma^{-(2b\rho-1)-\varepsilon}$, the same for all periods. In a box 1000 times larger $A_a\le2e^{-10}$. The error in (\ref{compare}) is at most $K'a^{\kappa-q(2b\rho-1)-q\varepsilon}$, which is below $0.05$ for one small $a$. Fix this $a$. Then $y$ is fixed and
+$A_{a'}(y)\le0.058$.
+\end{proof}
+
+So no relation between $a$ and $\beta$ beyond the one-loop law is needed. The bound (\ref{jump}) concerns the lattice theory at each coupling, and (\ref{compare}) concerns lattice errors at a fixed physical size. Lattice errors are expected to be of order $a^2$ up to logarithms. The theorem in \cite{OpenAI} does not contain (\ref{compare}), and we have not proved it.
+
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
 allows only a constant factor, so at the expected rate it does not follow. The laws for the stress tensor in \cite{OpenAI} hold in the limit theory and say nothing about $J$ at finite spacing. In physical terms (\ref{jump}) bounds the change of the mean action between the vacuum and the light states by their mass, as the trace anomaly does.
 
@@ -906,6 +922,7 @@ Theorem \ref{climb} & \lean{num_deriv}, \lean{step}, \lean{climb}, \lean{climb_r
 Proposition \ref{drop} & \lean{drop}\\
 Theorem \ref{truescale} & \lean{true_scale}, \lean{bounded_size}, \lean{clay_of_jump}\\
 Theorem \ref{speedlock} & \lean{no_slow_jump}, \lean{no_fast_spacing}, \lean{speed_lock}\\
+Theorem \ref{handoff} & \lean{handoff}, \lean{handoff_one_loop}, \lean{clay_of_handoff}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

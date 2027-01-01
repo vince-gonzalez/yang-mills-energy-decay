@@ -159,6 +159,14 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **Is it circular?** The bound is a hypothesis about `β`-derivatives at points where the test holds. It does not assume that the test holds anywhere but at the start. But it is not weaker than the gap in any way that we can show.
 28. **The rate is forced** (`SpeedLock.no_slow_jump`, `SpeedLock.no_fast_spacing`, `SpeedLock.speed_lock`). Uses `WilsonData.running`, 27 and `Small.small_boxes_fail`. If `r ≤ ρ < 1/(2b)` from some `β` on, the climb gives a passing box whose physical size tends to 0, which `small_boxes_fail` excludes. If `r ≥ ρ > 1/(2b)`, then `mesh · exp(R(β))` is unbounded.
    This is a test of consistency for 27. It proves neither condition. The case `r → 1/(2b)`, which is the expected one, stays open: there the running law leaves a factor that is smaller than every power of the mesh, and the condition needs a constant.
+29. **From one mesh to all finer meshes** (`Handoff.size`, `Handoff.handoff`, `Handoff.handoff_one_loop`, `Handoff.clay_of_handoff`). This removes the condition on the mesh from 27 and puts a comparison of meshes in its place.
+   **Where it comes from.** In OpenAI's proof (source as in 27) one step from a fine to a coarse lattice is a probability kernel (`StepData.IsKernel.total` in `lean/YM/RG/Block.lean`), so the partition function is the same at every level, without any counterterm (`History.partition_eq`). At unit length the coupling is a fixed number. Can the box test be done there? The number is the same at every level, because the partition functions are.
+   So going to unit length alone proves nothing. What it suggests is to compare different meshes at one physical size.
+   **The box shape.** In the source the lattices have four equal sides (`Site n`, one side `n`). The block map uses only the neighbourhood of each coarse site. So it makes sense for unequal sides that are multiples of the (odd) block size. We did not prove this, and the estimates in the source are for equal sides. The bare coupling there may also depend on the period, and it is tuned for each period separately. In the box test both boxes must have the same coupling.
+   **The theorem.** Let `r ≤ ρ` from some `β` on, with `2bρ ≥ 1`. At mesh `a` the climb gives a passing box of physical size `y` at most of the order `a^(-(2bρ-1)-ε)`, at all periods at once. At a finer mesh and the same `y` the number grows by at most `K a^κ y^q` (`Handoff.Comparison`). If `q (2bρ - 1) < κ` this is small for one fine mesh `a`. Then `y` is fixed and the box passes at all the finer meshes of the comparison.
+   The one-loop law is enough, because the factor `a^(±ε)` that it leaves is beaten by `a^κ`. By 28 the rate cannot be slower than `1/(2b)`, and for `r → 1/(2b)` every `κ > 0` and every `q` will do.
+   **What is open.** The bound for the jump as in 27, and the comparison. The comparison is expected with `κ` up to 2, the usual size of lattice errors, because the coupling at unit length is held fixed. It is a statement about a box of bounded physical size when the mesh goes to zero, so it is of the kind that the existence proof treats. But the existence theorem says nothing about partition functions or the half box, and we have not derived it.
+   **Is it circular?** For boxes larger than `a^(-κ/q)` the allowed error is larger than `K`. So the comparison asks for little at large distances. It does not assume that any box passes.
 
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
@@ -211,7 +219,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 280 of 281 modules. The first 223 were built from empty; the later 58 were added to the same folder as they were written.
+- the joined proof in `joint/`: 283 of 283 modules. The first 223 were built from empty; the later 60 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 
