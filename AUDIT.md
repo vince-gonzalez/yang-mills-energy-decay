@@ -59,6 +59,22 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
 6. **All or nothing** (`Level.fails_everywhere`, `Level.passing_size`). If the inequality is false, then for every size `b`, at all large periods and
    fine meshes, every box of size up to `b` has a box number above `0.058`. If it is true, there is a size above which all boxes pass, at infinitely many periods and meshes.
 
+7. **The block inequality from patches of bounded size** (`Patches.clay_of_patches`, `Patches.variance_of_patch`, `Patch.knabe`, `Patch.upgrade`). The block
+   inequality asks for functions of ever larger blocks. It follows from an inequality about patches that hold a bounded number of blocks, averaged over the
+   position of the patch, with a margin over the loss at the patch boundaries. The argument is Knabe's for quantum spin chains (J. Stat. Phys. 52, 1988),
+   applied to the block averages of the Wilson measure. The patch inequality is open.
+
+**Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
+inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
+
+Why the average matters: asked of each patch alone, with the links around it frozen, the inequality is probably false at weak coupling. In a line of SU(2) links
+beside frozen links (`numerics/trap.py`) there are two equal minima, and the walls between them cost about 0.75 times the coupling `beta`
+for both lengths tried. So a patch can be trapped by its surroundings for a time that grows exponentially in `beta`. This is a toy model and not a computation in the gauge theory. In the average over patches
+the surroundings of one patch are the inside of others.
+
+The patches are large. For independent links and functions of one link (`numerics/patch_size.py`), the average beats the boundary loss with 320 blocks per side and not
+with 160. This is the easiest case, and only one kind of function.
+
 Calculated, not proved (`numerics/`):
 
 - The argument from one box to larger boxes cannot be pushed far above 0.058. With small steps and the best choice of times it stops at about 0.064;
@@ -82,7 +98,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: every new module compiled; the full build of all 220 modules from empty had not finished when this was written.
+- the joined proof in `joint/`: every new module compiled; the full build of all 223 modules from empty had not finished when this was written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

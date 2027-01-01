@@ -51,13 +51,15 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    holds there is a size above which all boxes pass, at infinitely many periods and meshes; if it fails, it fails at every size.
 15. **`Blocks.clay_of_blocks`** (in `joint/`) A second route: the Clay problem follows from existence and an inequality between variances on blocks of
    bounded physical size.
+16. **`Patches.clay_of_patches`** (in `joint/`) The block inequality follows from an inequality about patches with a bounded number of blocks, averaged over the
+   position of the patch (Knabe's argument for spin chains, applied to block averages). So no condition on large blocks is left.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15 are not proved at weak coupling.
+  block inequality in 15 and the patch inequality in 16 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -83,7 +85,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 15, 220 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 16, 223 modules
 
 ## Credit
 
