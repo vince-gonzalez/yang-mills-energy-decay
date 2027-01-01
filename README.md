@@ -42,11 +42,20 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    continuous function without a fixed point above `0.058`, the conclusion of 10 holds. Çanlı has a related doubling condition, in which the
    coupling changes with the box.
 
+12. **`Clay.YangMillsExistenceAndMassGap`** (in `joint/`) The Clay problem as one Lean statement. **`Clay.clay_iff_curve`**: it is equivalent to
+   existence together with the decay in 1. **`Clay.clay_of_box`**: it follows from existence and the box test of 10. `Clay.trace_sees_gauge_field` and
+   `Clay.lattice_trace_law` show that lattice fields which ignore the gauge field do not meet it. `AUDIT.md` compares it with the Clay text.
+13. **`Small.small_boxes_fail`** (in `joint/`) There is a length `ℓ > 0` such that, at all large periods and all fine meshes, every box of at least 256
+   sites and physical size at most `ℓ` fails the test of 10. No hypothesis about the gap.
+14. **`Blocks.clay_of_blocks`** (in `joint/`) A second route: the Clay problem follows from existence and an inequality between variances on blocks of
+   bounded physical size.
+
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
-- The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10 and the step in 11 are not proved at weak coupling.
+- The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
+  block inequality in 14 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -72,7 +81,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 and 11, 212 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 14, 219 modules
 
 ## Credit
 

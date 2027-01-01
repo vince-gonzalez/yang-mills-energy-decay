@@ -1,0 +1,84 @@
+# Audit against the Clay problem
+
+Vince Gonzalez, F-Keys Creative. 1 January 2027. The source is section 4 of Jaffe and Witten, *Quantum Yang–Mills Theory*.
+
+**Result: the Clay problem is open. Of its two halves, existence is OpenAI's theorem, which we have not rebuilt. The mass gap is not proved, here or
+anywhere we know of. What is proved here is what the gap follows from.**
+
+The target is one Lean statement, `Clay.YangMillsExistenceAndMassGap` in `joint/src/YMGap/Clay.lean`.
+
+## 1. Clause by clause
+
+"OpenAI" means the public Lean project OpenAI-YM-20261104, theorem `jointExistence`. Its statement was read; its proof was not checked by us.
+
+| The Clay text asks | Where it is in the target | Who proves it |
+|---|---|---|
+| Any compact simple gauge group | `∀ g, g.IsSimple`: every closed group of unitary matrices with a simple Lie algebra | OpenAI |
+| A theory on R⁴ with axioms at least as strong as Wightman's | `Reconstructed.axioms`: W0 to W3, Hilbert space, positive energy, Poincaré covariance, locality | OpenAI |
+| A vacuum that is unique up to a phase | `W0.uniqueVacuum` | OpenAI |
+| Non-trivial | `acts`, `faithful`; the trace of the stress tensor has a nonzero two-point function (`TraceTest`) | OpenAI |
+| It is Yang–Mills theory | `WilsonTrajectory`, `ContinuumLimit`: limit of the Wilson lattice, with the coupling running at the one-loop rate | OpenAI |
+| Local fields match the gauge-invariant polynomials in the curvature | `Coordinates`, `MaxwellLimit`: the fields of each dimension match curvature polynomials at short distance | OpenAI, see 4 |
+| Short distances agree with asymptotic freedom | `ultraviolet`, `trace` | OpenAI, see 4 |
+| Stress tensor | `ward` | OpenAI |
+| Operator product expansion | `ope`, `coefficients`, `fusionTrees` | OpenAI |
+| No energy in (0, Δ) for some Δ > 0 | first half of `HasMass` | **open** |
+| The mass is finite | second half of `HasMass` | proved here, `mass_finite` |
+
+## 2. Fakes that the target rejects
+
+A statement can be too weak: a proof of it may have nothing to do with Yang–Mills theory. We tested the target against the ways this happens.
+
+| Fake | Why it fails | Lean |
+|---|---|---|
+| Lattice fields that are constants or ignore the links, with an unrelated theory as the limit | The lattice field of the trace must depend on the links, at infinitely many periods and meshes | `Clay.trace_sees_gauge_field` |
+| A limit whose lattice correlations are trivial while one chosen vacuum is not | The lattice limit itself has the short-distance law of the trace | `Clay.lattice_trace_law` |
+| A theory without energy, where "no energy in (0, Δ)" is empty | There is energy in (0, M) | `mass_finite` |
+| A free field | Its two-point functions are pure powers, without the factor `1/log²` that `TraceTest` asks for | not in Lean |
+
+The first two kinds do satisfy the statement used on lefttosolve.com. That was reported there on 24 December 2026 by another participant (issue 355281), with a
+Lean proof. That statement is not used here.
+
+## 3. What is proved about the gap
+
+All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `Classical.choice` and `Quot.sound` only.
+
+1. **The whole problem is existence and the decay of one function** (`Clay.clay_iff_curve`). This is an equivalence, so nothing is lost.
+2. **First route: partition functions.** Existence and the box inequality give the Clay problem (`Clay.clay_of_box`). The inequality is
+   `2 log Z(L × (2L)³) - log Z((2L)⁴) ≤ 0.058`, for one box of bounded physical size, at infinitely many periods and meshes.
+3. **Second route: one measure.** Existence and the block inequality give the Clay problem (`Blocks.clay_of_blocks`). The block inequality bounds the variance of a function of a
+   large block by the sum of its variances over blocks of bounded physical size, with a constant that does not depend on the mesh, and
+   bounds the energy density seen from outside its block. The one-point functions need no hypothesis (`Blocks.mean_shift`).
+4. **The box cannot be small** (`Small.small_boxes_fail`). There is a length `ℓ > 0` such that at all large periods and all fine meshes every box of at least 256 sites
+   and of physical size at most `ℓ` **fails** the test. This has no hypothesis about the gap. The reason: a box of size `ℓ` that passes gives a gap of at least
+   `c/ℓ` (`Small.gap_of_good`), and the mass is finite. So the inequality is a statement about a definite physical size. It
+   cannot be obtained by going to short distances, where the coupling is small.
+
+Both inequalities are open at the couplings that matter, and we have no proof of either. We think that the second is about as hard as the gap.
+
+## 4. What is not checked
+
+- OpenAI's existence proof. Only its statement is used.
+- The agreement with perturbation theory beyond the statement. The public assessment of 10 November 2026 by the Yang–Mills group lists parts as under review.
+- The lattice fields are not required to be polynomials in the lattice curvature. Only their limits are matched, at short distance.
+- No mathematician has reviewed the work in this repository.
+- Lean checks the proofs, not that the definitions say what the Clay text means. Section 1 is our reading.
+
+## 5. What was rebuilt
+
+On 1 January 2027, from empty folders, with Lean 4.33.1:
+
+- the package `YMGap`: 31 of 31 modules;
+- the joined proof in `joint/`: every new module compiled; the full build of all 219 modules from empty had not finished when this was written.
+
+No `sorry`, no added axiom, no `native_decide`.
+
+## 6. What carries over from Left to Solve
+
+The reduction from the whole theory to the energy density, the lattice limit, the sparse form and the block route were first written for that site's statement.
+They hold for OpenAI's definitions and are in this repository in that form. The free-field constructions made for the existence part of that site do not carry over: they answer a weaker statement.
+
+## 7. Credit
+
+Existence and all definitions: OpenAI. From one box to all larger boxes: SYLforge. From there to the gap and one vacuum: José Cláudio da Silva
+Junior. Infinitely many meshes: also Arhan Çanlı. Details are in the README and in the paper.

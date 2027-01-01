@@ -304,6 +304,22 @@ Theorem~\ref{finite} gives a finite mass.
 
 The hypothesis of Theorem~\ref{join} is open at weak coupling.
 
+\subsection*{The box cannot be small}
+
+\begin{theorem}\label{small}
+For a theory of \cite{OpenAI} there is $\ell_0>0$ such that for all large periods and, at each of them, all fine enough meshes $a$, every box with $L\ge256$ and $aL\le\ell_0$ has
+\[ 2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)>0.058 . \]
+\end{theorem}
+
+\begin{proof}
+Suppose not. Then for every $j$ there are infinitely many periods at which, for infinitely many meshes, a box of size at most $1/j$ passes. Choose an
+increasing sequence of periods, the $j$-th one for the size $1/j$, and take the limit theory along it. A tail of the sequence has the same limit. On the tail
+from $j$ on, boxes of size at most $1/j$ pass, so by \cite{SYLforge} and \cite{Silva} the energy band $(0,cj)$ is empty, with a number $c>0$ that does not depend
+on $j$. This holds for every $j$, against Theorem~\ref{finite}.
+\end{proof}
+
+So the hypothesis of Theorem~\ref{join} concerns a definite physical size. It cannot be reached at short distances, where the running coupling is small.
+
 \section{Doubling the box}\label{doubling}
 
 Write $\Phi_\beta(L)=2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)$ for the box number. It is not negative, and it is small when one state
@@ -372,6 +388,7 @@ Proposition \ref{boxgap} & \lean{vacuum_of_test}, \lean{test_of_vacuum}, \lean{b
 Proposition \ref{onevac} & \lean{lattice_decay_iff_gap}\\
 Theorem \ref{join} & \lean{curve_of_often}\\
 Theorem \ref{step} & \lean{curve_of_step}\\
+Theorem \ref{small} & \lean{small_boxes_fail}\\
 \bottomrule
 \end{tabular}
 \end{center}
