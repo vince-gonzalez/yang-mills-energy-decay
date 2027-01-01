@@ -132,7 +132,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: every new module compiled; the full build of all 223 modules from empty had not finished when this was written.
+- the joined proof in `joint/`: 240 of 240 modules. The first 223 were built from empty; the later 17 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 
