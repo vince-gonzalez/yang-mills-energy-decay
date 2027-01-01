@@ -771,6 +771,19 @@ By the decay used in Theorem~\ref{fullwidth}, $A(b_0,L)\le2e^{-L/(100L_0)}$. Thi
 $L$ times $e^{-R(\beta)}$ is bounded, so a box of bounded physical size passes the test.
 \end{proof}
 
+\begin{theorem}[Speed Lock]\label{speedlock}
+Let a theory as in \cite{OpenAI} exist for $G$, with one-loop coefficient $b$. Let $b_0,c,r,R$ be as in Theorem~\ref{truescale}.
+\begin{enumerate}
+\item If $r\le\rho<\frac1{2b}$ from some $\beta$ on, the bound (\ref{jump}) is false.
+\item If $r\ge\rho>\frac1{2b}$ from some $\beta$ on, the condition on the lattice spacing in Theorem~\ref{truescale} is false.
+\item If both conditions hold and $r$ has a limit, the limit is $\frac1{2b}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In \cite{OpenAI} $\beta/\log(1/a)\to2b$, uniformly in the period. In (1) $a\,e^{R(\beta)}\to0$. By Theorem~\ref{truescale} a box of physical size tending to $0$ passes the test, and Theorem~\ref{small} excludes this. In (2) $a\,e^{R(\beta)}\to\infty$. (3) follows from (1) and (2).
+\end{proof}
+
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
 allows only a constant factor, so at the expected rate it does not follow. The laws for the stress tensor in \cite{OpenAI} hold in the limit theory and say nothing about $J$ at finite spacing. In physical terms (\ref{jump}) bounds the change of the mean action between the vacuum and the light states by their mass, as the trace anomaly does.
 
@@ -892,6 +905,7 @@ Theorem \ref{horizon} & \lean{horizon}, \lean{recede}\\
 Theorem \ref{climb} & \lean{num_deriv}, \lean{step}, \lean{climb}, \lean{climb_rate}\\
 Proposition \ref{drop} & \lean{drop}\\
 Theorem \ref{truescale} & \lean{true_scale}, \lean{bounded_size}, \lean{clay_of_jump}\\
+Theorem \ref{speedlock} & \lean{no_slow_jump}, \lean{no_fast_spacing}, \lean{speed_lock}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

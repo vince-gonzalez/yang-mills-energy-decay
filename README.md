@@ -119,6 +119,8 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 36. **`Scale.true_scale`, `Scale.bounded_size`, `TrueScale.clay_of_jump`** (in `joint/`) The climb at the right rate, and the link to the Clay problem. Let `A` be the box test number and `l = log(1/A)`. Suppose `J ≤ r(β) A (l + c √l)` at all sizes where the test holds, and let `R' = r`. Then the test holds at a size
     `L(β)` with `L(β) exp(-R(β))` bounded. So if the lattice spacing is at most a constant times `exp(-R(β))`, the physical size is bounded, and with existence this gives the Clay problem. Both conditions are open. The factor `l + c √l` is what a gas of particles gives: an estimate for SU(2) in four dimensions
     needs `c ≤ 4.4` with `r = d log(1/a)/dβ` (`numerics/climb.py`).
+37. **`SpeedLock.speed_lock`** (in `joint/`) The rate in 36 is forced. Let `b` be the one-loop coefficient in OpenAI's existence theorem. If the theory exists, the bound for the jump is false when `r` is eventually below `1/(2b)` by a fixed amount (`no_slow_jump`), and the condition on the lattice spacing is false when `r` is
+    eventually above `1/(2b)` by a fixed amount (`no_fast_spacing`). So if both conditions in 36 hold and `r` has a limit, the limit is `1/(2b)`.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -151,7 +153,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 36, 279 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 37, 281 modules
 
 ## Credit
 
