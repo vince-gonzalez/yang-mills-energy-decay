@@ -122,6 +122,13 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **On the proof for SU(2)** (Tomboulis, arXiv:0707.2179). There the twisted and the untwisted box are replaced by coarser ones with parameters, and the last step needs one value of the parameter that serves both. Ito and Seiler (arXiv:0803.3019, section 3.2) show that the existence of
    this value is not proved, and that the same argument would seem to work for U(1). We do not close this gap. The theorem here avoids the step, at the price of the fixed cross-section. Inequalities from reflection positivity for twisted boxes are known, and we do not claim that the squaring is new.
 
+22. **The width does not matter if the box test holds once** (`FullWidth.full_width`). Let `F = log Z - log Z_z` be the cost of the twist and `A` the number of the box test along one side across the plane, `A_z` the same for the twisted box. Then `F(2c) = 2 F(c) + A_z(c) - A(c)`. The twisted box has nonnegative
+   eigenvalues along this side too (`Side.spec_across`: the twist is a positive weight on each slice), so `A_z(c) ≤ 8 (A(c/2) + F(c))²` when the bracket is at most 1. The box test at `L` makes `A` decay like `exp(-c/(100 L))` for all larger shapes whose sides are at most `2c` (this part is da Silva's induction). If the sides
+   across grow like the square of the side of the plane, this is as small as an area law. The recursion is `F → 8 F⁴` for the plane and about `F → 81 F + 5760 η^(4^k)` for the four doublings across (`Thick.Data.core`). The last step covers all multiples of the cross-section, with the factor `m n` and no more.
+   **What separates SU(2) from U(1) here** is only the box test at one size. Ito and Seiler (Theorem 2.2) quote as known, from Fröhlich and Spencer and from Guth, that for U(1) with `z = -1` at weak coupling the cost per area of the cross-section, for a large cross-section, is at least a constant over the area of the plane. They do not name the action. Where this holds, the box test fails at every size `L ≥ 256`. We did not prove it.
+   **What it does not say.** The box test is a hypothesis and is open at weak coupling for every group. The theorem is about the free energy of a twist, which is 't Hooft's criterion. The bound for Wilson loops which is known to follow (Tomboulis and Yaffe) is not formalized. That decay of correlations under all boundary conditions implies confinement
+   for groups with a nontrivial center is a theorem of Chatterjee (arXiv:2006.16229). Here the hypothesis is one inequality between two partition functions, and the conclusion has an explicit rate.
+
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
 
@@ -173,7 +180,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 257 of 257 modules. The first 223 were built from empty; the later 34 were added to the same folder as they were written.
+- the joined proof in `joint/`: 261 of 261 modules. The first 223 were built from empty; the later 38 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

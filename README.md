@@ -102,7 +102,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     does not enter. The constant `a` and the bound on `ρ` are hypotheses. In a free field (`numerics/staircase.py`) averages over cells keep `ρ < 1` on the lattices tried, and values on sublattices do not.
 30. **`Surface.toll_sq`, `Surface.surface`, `Surface.surface_untwisted`** (in `joint/`) Let `z` be an element of the center with `z z = 1`, such as `-1` in SU(2), and `D(t,r)` the cost `Z - Z_z` of a twist in a plane with sides `t`, `r`, for fixed sides across the plane.
     Twice a side squares the cost: `D(2t,r) ≤ D(t,r)²/2` for even `t`. So after `k` doublings of both sides of a square of side `T` the cost relative to the box is at most `2 q^(4^k)`, where `q` is read from boxes with sides `T` and `2T`. This is an
-    area law if `q < 1`. It is enough that `Z(T,T)² Z(2T,T) < 2 Z(2T,2T)`, which needs no twisted box. The sides across the plane are fixed, and nothing is said about how the rate depends on them. This dependence is the open part of confinement.
+    area law if `q < 1`. It is enough that `Z(T,T)² Z(2T,T) < 2 Z(2T,2T)`, which needs no twisted box. The sides across the plane are fixed, and nothing is said here about how the rate depends on them. See 31.
+31. **`FullWidth.full_width`** (in `joint/`) The width does not matter if the box test holds once. Suppose `2 log Z - log Z' ≤ 0.058` at one size `L ≥ 256`, where `Z` has the sides `L, 2L, 2L, 2L` and `Z'` has all sides `2L`. Put `N = 2400 L`. In a plane square of side
+    `T = 2^k N`, `k ≥ 1`, and for every cross-section `m C` by `n C` with `C = 4^k N`, a center twist `z` with `z z = 1` leaves at least the share `exp(-m n 10^(-(T/N)²))` of the partition function. So its cost per area of the cross-section obeys an area law with the
+    rate `log 10 / (2400 L)²`, which does not depend on `m` and `n`. The box test, which gives the mass gap, therefore also gives confinement in this sense. The test itself is not proved at weak coupling.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -135,7 +138,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 30, 257 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 31, 261 modules
 
 ## Credit
 

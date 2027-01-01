@@ -672,6 +672,27 @@ If $q<1$ this is an area law, and finitely many boxes decide it. The sides $c,d$
 $SU(2)$ from $U(1)$. In \cite{Tomboulis} the last step needs one value of a parameter that serves the twisted and the untwisted box. By \cite{ItoSeiler} its existence is not proved, and the argument would seem to work for $U(1)$ too. We do not close this gap. Inequalities for twisted boxes from reflection
 positivity are known, and we do not claim that (1) is new.
 
+The box test supplies such a property.
+
+\begin{theorem}[Full-Width Theorem]\label{fullwidth}
+Let $L\ge256$ and suppose that $2\log Z-\log Z'\le0.058$, where the box of $Z$ has the sides $L,2L,2L,2L$ and the box of $Z'$ has four sides $2L$. Put $N=2400L$, and let $T=2^kN$ and $C=4^kN$ with $k\ge1$. Then for all $m,n\ge1$ the boxes with sides $T,T$ in the plane of the twist and
+$mC,nC$ across it satisfy
+\[\log Z-\log Z_z\le mn\,10^{-(T/N)^2}.\]
+\end{theorem}
+
+\begin{proof}
+Write $F=\log Z-\log Z_z$ as a function of one side $c$ across the plane, $A(c)=2\log Z(c)-\log Z(2c)$, and $A_z$ for the same with $Z_z$. Then $F(2c)=2F(c)+A_z(c)-A(c)$. Take $c$ as the time. The twist is then a positive weight on each slice, so $Z_z(c)=\sum_i\nu_i^c$ with $\nu_i\ge0$. For such sums
+$A_z(2c)\le8A_z(c)^2$ if $A_z(c)\le1$. Also $A_z(c)=A(c)-2F(c)+F(2c)\le A(c)+F(2c)$. Together,
+\[F(4c)\le2F(2c)+8\bigl(A(c)+F(2c)\bigr)^2.\]
+By the induction in \cite{SYLforge} and its formal version the hypothesis gives $A(c)\le\eta^{c/N}$ with $\eta=2e^{-24}$, for $c=2^iN$ and other sides $2^jN$, $j\le i+1$. In the plane Theorem~\ref{surface}(1) gives $F\mapsto2F^2$ for each doubling of a side, as long as the number $A$ in this direction is at most $\frac12$. This follows from the
+case of nearly equal sides, since two doublings across multiply $A$ at most by $4$, up to small terms. So if $F_k$ is the cost in the box $T,T,C,C$, then $F_{k+1}\le648F_k^4+5760\,\eta^{4^k}$. Theorem~\ref{twist} starts the recursion, and $F_k\le\frac1{10}10^{-4^k}$. Finally $Z(mc)\le Z(c)^m$ and
+$Z_z(mc)\ge(Z_z(2c)/Z_z(c))^m$. Used for both sides across the plane, this gives $F\le mn(A+A'+F(2C,2C))$, where $A$ and $A'$ are the numbers along the two sides.
+\end{proof}
+
+So for every width the cost of the twist per area of the cross-section has an area law. The rate is $\log10/(2400L)^2$. This is the criterion of 't Hooft \cite{tHooft}. The box test, which gives the mass gap, gives confinement in this sense too. For $U(1)$ with $z=-1$ at weak coupling it is known that
+this cost, for a large cross-section, is at least a constant times the inverse of the area of the plane; see \cite[Theorem 2.2]{ItoSeiler}, where this is quoted without a proof and without naming the action. Where this holds, the box test fails for every $L\ge256$. So the test at one size is what can separate the groups here. For $SU(2)$ at weak coupling it is not proved. Chatterjee \cite{Chatterjee} proved that decay of correlations under all boundary conditions implies
+confinement if the center is nontrivial. The hypothesis here is one inequality between two partition functions.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -784,6 +805,7 @@ Theorem \ref{twist} & \lean{twist_bound}, \lean{center_free}\\
 Theorem \ref{ladder} & \lean{ladder_sum}, \lean{rows_of_scales}\\
 Theorem \ref{stairs} & \lean{var_sum}, \lean{rows_of_stairs}\\
 Theorem \ref{surface} & \lean{toll_sq}, \lean{surface}, \lean{surface_untwisted}\\
+Theorem \ref{fullwidth} & \lean{full_width}, \lean{spec_across}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
@@ -824,6 +846,7 @@ Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{tHooft} G.~'t~Hooft, \emph{Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus}, Commun.\ Math.\ Phys.\ \textbf{81} (1981), 267--275.
 \bibitem{Tomboulis} E.~T.~Tomboulis, \emph{Confinement for all values of the coupling in four-dimensional SU(2) gauge theory}, arXiv:0707.2179.
 \bibitem{ItoSeiler} K.~R.~Ito and E.~Seiler, \emph{Further discussion of Tomboulis' approach to the confinement problem}, arXiv:0803.3019.
+\bibitem{Chatterjee} S.~Chatterjee, \emph{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
 \bibitem{BB} R.~Bauerschmidt and T.~Bodineau, \emph{Spectral gap critical exponent for Glauber dynamics of hierarchical spin models}, arXiv:1809.02075.
 \bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.
 \end{thebibliography}
