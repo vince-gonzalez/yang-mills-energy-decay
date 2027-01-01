@@ -726,6 +726,24 @@ measure of the set where it is below $\eta/2$. So $W\ge\frac12$ for large $\beta
 
 So if the box test holds at a size $L(\beta)\ge256$ for all large $\beta$, then $L(\beta)\to\infty$. No estimate in a box with a fixed number of sites can supply it. This is not evidence against a mass gap, since the size is expected to grow with the correlation length. It says that a proof has to follow the scale.
 
+One step of this kind can be made. Write $A(\beta,L)=2\log Z-\log Z'$ for the number of the box test. Let $J(\beta,L)$ be the mean of $\sum_p(1-\frac1d\operatorname{Re}\operatorname{tr}U_p)$ in the box of $Z'$ less twice this mean in the box of $Z$.
+
+\begin{theorem}[Climb Theorem]\label{climb}
+\begin{enumerate}
+\item $\partial_\beta A=J$ for $\beta\ge0$, and $A(0,L)=0$.
+\item Let $L\ge256$, $A(\beta_0,L)\le0.058$ and $C(\beta_1-\beta_0)\le0.057$. If $J(\beta,2400L)\le C$ for all $\beta\in[\beta_0,\beta_1]$ with $A(\beta,2400L)\le0.058$, then $A(\beta_1,2400L)\le0.058$.
+\item Suppose that for every $b$ there is a $C$ such that $J(\beta,L)\le C$ whenever $0\le\beta\le b$, $L\ge256$ and $A(\beta,L)\le0.058$. Then for every $\beta\ge0$ the box test holds at some $L\ge256$. If one $C$ serves for all $\beta$, it holds at $L=256\cdot2400^{\lceil C\beta/0.057\rceil}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is differentiation under the integral. For (2), the induction used in Theorem~\ref{fullwidth} gives $A(\beta_0,2400L)\le10^{-10}$. Compare $A(\cdot,2400L)$ with the line $10^{-10}+1.01\,C(\beta-\beta_0)$. It stays below $0.058$, and where the two meet the slope of $A$ is at most $C$, so $A$ cannot cross it. (3) follows by steps of
+length $0.057/C$ from $\beta=0$.
+\end{proof}
+
+The bound on $J$ is not proved at weak coupling. It says that cutting the box in half changes the mean total action by a bounded amount. It fails where the correlation length diverges at a finite $\beta$. In the Ising model in two dimensions, at the coupling where $A=0.058$, $J$ grows like $L$; for $SU(2)$ in two dimensions it stays bounded. Both can be computed
+exactly. For $SU(2)$ in four dimensions we estimate $J$ from the string tensions in \cite{FHK}. The result is between $1.4$ and $2.0$ for $2.2\le\beta\le2.85$. This is not a proof. The theorem would give a mass gap in lattice units for every $\beta$. For the continuum the size in physical units has to stay bounded, and the rate in (3) is too large for this.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -841,6 +859,7 @@ Theorem \ref{surface} & \lean{toll_sq}, \lean{surface}, \lean{surface_untwisted}
 Theorem \ref{fullwidth} & \lean{full_width}, \lean{spec_across}\\
 Theorem \ref{lasso} & \lean{loop_twist}, \lean{lasso}\\
 Theorem \ref{horizon} & \lean{horizon}, \lean{recede}\\
+Theorem \ref{climb} & \lean{num_deriv}, \lean{step}, \lean{climb}, \lean{climb_rate}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
@@ -881,6 +900,7 @@ Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{tHooft} G.~'t~Hooft, \emph{Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus}, Commun.\ Math.\ Phys.\ \textbf{81} (1981), 267--275.
 \bibitem{Tomboulis} E.~T.~Tomboulis, \emph{Confinement for all values of the coupling in four-dimensional SU(2) gauge theory}, arXiv:0707.2179.
 \bibitem{TomboulisYaffe} E.~T.~Tomboulis and L.~G.~Yaffe, \emph{Finite temperature SU(2) lattice gauge theory}, Commun.\ Math.\ Phys.\ \textbf{100} (1985), 313--341.
+\bibitem{FHK} J.~Fingberg, U.~Heller and F.~Karsch, \emph{Scaling and asymptotic scaling in the SU(2) gauge theory}, Nucl.\ Phys.\ B \textbf{392} (1993), 493--517, arXiv:hep-lat/9208012.
 \bibitem{ItoSeiler} K.~R.~Ito and E.~Seiler, \emph{Further discussion of Tomboulis' approach to the confinement problem}, arXiv:0803.3019.
 \bibitem{Chatterjee} S.~Chatterjee, \emph{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
 \bibitem{BB} R.~Bauerschmidt and T.~Bodineau, \emph{Spectral gap critical exponent for Glauber dynamics of hierarchical spin models}, arXiv:1809.02075.

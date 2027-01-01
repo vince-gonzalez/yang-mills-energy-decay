@@ -136,6 +136,12 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    If the test holds, 23 gives `|W| ≤ d^(1/2^d) · 2 · 1/10 < 1/2`. On the other side the configuration space is compact, the loop is 1 on fields where every plaquette is 1, and the weight `exp(-β S)` concentrates near them, so `W ≥ 1/2` for large `β`.
    **What it means.** In the criterion for the mass gap the size `L` may depend on `β`, and it has to: a bound at a fixed number of sites cannot hold for all large `β`. A proof has to follow the scale as `β` grows. `β₀` is not computed, so no rate of growth for `L` is shown. Perturbation theory suggests that `L` grows exponentially in `β`; we did not prove this.
    **What it does not say.** It is not evidence against the mass gap, and it gives no size at which the test holds. It holds for U(1) too. Sizes below 256 are not covered.
+25. **A step in the coupling** (`Climb.num_deriv`, `Climb.step`, `Climb.climb`, `Climb.climb_rate`). Let `A(β,L)` be the number of the box test and `J = ∂A/∂β`, which is the mean of `Σ (1 - Re tr U_p/d)` in the box with sides `2L` less twice that in the box with sides `L, 2L, 2L, 2L`. If `A(β,L) ≤ 0.058` then `A(β,2400 L) ≤ 10^(-10)` (from 22).
+   So `A(·, 2400 L)` has room `0.057` before the test fails, and a bound `J ≤ C` gives the step `0.057/C` in `β`. `A(0,L) = 0` starts the climb. The bound is used only at points where the test holds, so the argument is not circular in the order of the steps.
+   **What is open.** The bound on `J` at weak coupling. Without it only `|J| ≤ const · L⁴` is clear, and then the steps in `β` shrink too fast. At a phase transition with a diverging correlation length the bound must fail, since the conclusion fails. So it has to use what separates SU(2) from U(1).
+   **Evidence, not proof** (`numerics/climb.py`, `numerics/climb_mc.py`). At the coupling where `A = 0.058`: for SU(2) in two dimensions `J` falls from 0.055 at `L = 2` to 0.00006 at `L = 64`; for the Ising model in two dimensions it grows from 1.2 at `L = 4` to 53 at `L = 256`. For SU(2) in four dimensions `J` is estimated as the slope of a
+   dilute gas of glueballs times `d log(1/a)/dβ` from the table of string tensions of Fingberg, Heller and Karsch (hep-lat/9208012), `2.2 ≤ β ≤ 2.85`: 1.4 to 2.0, and 1.6 from asymptotic freedom. A direct simulation gave about 0.2 with an error of 0.2 at `L = 2`; at `L = 3` the noise was as large as the signal, so it decides nothing.
+   **What it does not give.** The conclusion is the box test, and so a mass gap in lattice units, at every `β`. That alone is not the continuum mass gap: there the size `L a(β)` has to stay bounded, and the rate here, about `137 C` in the exponent, is far above the expected `2.7`. A continuum statement needs the error along a line of fixed `L a(β)`, not a crude `C`.
 
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
@@ -188,7 +194,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 274 of 274 modules. The first 223 were built from empty; the later 51 were added to the same folder as they were written.
+- the joined proof in `joint/`: 275 of 275 modules. The first 223 were built from empty; the later 52 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 
