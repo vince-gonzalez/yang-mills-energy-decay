@@ -101,6 +101,14 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    So one should not try to shorten the blocks in 16 by a better bound for all ends: such a bound already passes the box test at the length `2N`, and the box test gives the gap by itself. In a free massive field in a box the mean square tends to a limit when the mesh goes to zero. The
    bound for all ends fails there for every `N`, because the field is unbounded, while the inequality for rows holds. A proof of the inequality for rows in blocks of bounded physical length has to avoid the bound for all ends. No new case of either open inequality is proved here.
 
+18. **Passing the box test makes a center twist almost free** (`Twist.twist_bound`, `Twist.center_free`). Let `k` be the kernel of `2N` steps and `c` a symmetry of the slices that preserves the measure and the kernel. Then `∫ k(x, c x) dx ≥ (2 exp(-A) - 1) Z(2N)`. For the
+   multiplication of the links through a plane by a central element the left side is the partition function closed with a twist. At `A ≤ 0.058` the factor is at least `0.884`. This is a necessary condition, so it can refute the test in a box and cannot prove it. For groups with
+   trivial center it says nothing. That a twist is free at weak coupling in large boxes is the confinement criterion which Tomboulis studied for SU(2); his proof has gaps (Ito and Seiler). So the box test at weak coupling contains that open problem.
+19. **Scales instead of worst ends** (`Ladder.rows_of_scales`). If functions split into scales whose parts have the constants `a` (slowest) and `b > a` (the others), and the relative coupling of scale `j` to the slower ones is `ε_j`, the row inequality holds with the constant `2/a` as soon as
+   `b/(b-a) Σ ε_j² ≤ 1/2`. The number of scales does not enter, and independent scales cost nothing. This avoids the bound for all ends of 16 and 17.
+   **What is missing.** No such splitting is constructed for a gauge field. In a spin model with two scales (`numerics/ladder.py`) `ε` is proportional to the interaction `g`. If this also holds for the running coupling, `ε_j²` is of the order `1/j`, and its sum grows like the logarithm
+   of the number of scales. So the plain splitting would just fail, and one needs scales with a smaller coupling, such as `g_j²`. This estimate is heuristic.
+
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
 
@@ -152,7 +160,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 247 of 247 modules. The first 223 were built from empty; the later 24 were added to the same folder as they were written.
+- the joined proof in `joint/`: 251 of 251 modules. The first 223 were built from empty; the later 28 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

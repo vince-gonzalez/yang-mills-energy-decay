@@ -91,6 +91,13 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     `2 (1 - exp(-A))` with the number `A = 2 log Z(2N) - log Z(4N)` of the box test. The proof of 25 needs the change to be small for all ends at once, and then `A ≤ 0.033`, below the level `0.058`. So that
     way to the inequality for rows is at least as hard as the box test, and the growing block length in 25 is the price of the worst ends. Neither bound is proved at weak coupling.
 
+27. **`Twist.twist_bound`, `Twist.center_free`** (in `joint/`) Close the lattice in time with a symmetry of the slices, for example with all links through a plane multiplied by an element of the center. The partition
+    function changes by a factor of at least `2 exp(-A) - 1`, with the number `A` of the box test. At the level `0.058` at least `0.884` is left. So a box that passes the test is one in which a center twist is almost free. That
+    this happens in SU(2) at weak coupling was claimed by Tomboulis (arXiv:0707.2179); Ito and Seiler (arXiv:0803.3019) describe gaps in the proof. So the box test is at least as hard as this open step.
+28. **`Ladder.ladder_sum`, `Ladder.rows_of_scales`** (in `joint/`) A way to the inequality for rows that does not use the worst ends. If the functions of the field split into scales, with constants `a < b` for the slowest
+    scale and for the others, and with relative couplings `ε_j`, the constant becomes at least `a (1 - b/(b-a) Σ ε_j²)`, for any number of scales. The splitting and the bound on the sum are hypotheses and are not proved for a gauge field.
+    In a small spin model the coupling is proportional to the interaction (`numerics/ladder.py`).
+
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
@@ -122,7 +129,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 26, 247 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 28, 251 modules
 
 ## Credit
 

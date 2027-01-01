@@ -601,6 +601,40 @@ The number $e^{-A}=Z(4N)/Z(2N)^2$ is the purity of the thermal state with $2N$ s
 hypothesis already passes the test $A\le0.058$. So a better bound for all ends cannot be an easier way to (\ref{rowvar}) than the box test. In a free massive field in a box the mean square tends to a limit when the mesh goes to zero. The bound for all ends fails there for every $N$, because the field is unbounded, and (\ref{rowvar}) still holds. A proof of
 (\ref{rowvar}) for blocks of bounded physical length has to avoid the bound for all ends.
 
+The average itself is not easy either. Let $c$ be a map of the slices which preserves the Haar measure and the kernel of one step. An example is the map that multiplies all links through a plane by an element $z$ of the center of $G$. Put
+$Z_c(2N)=\int k_{2N}(x,cx)dx$. In the example this is the partition function closed in time with a twist \cite{tHooft}.
+
+\begin{theorem}[Twist Bound]\label{twist}
+With $A$ as in Theorem~\ref{exchange}, $Z_c(2N)\ge(2e^{-A}-1)Z(2N)$. In particular $A\le0.058$ implies $Z_c(2N)\ge0.884\,Z(2N)$ for every center twist.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi$ be the normalized positive ground state and $l=\mu_0^N$. It is unique, so $\varphi(cx)=\varphi(x)$. Expand
+\[0\le\int\bigl(k_N(x,y)+k_N(cx,y)-2l\varphi(x)\varphi(y)\bigr)^2dy\]
+with $\int k_N(x,y)\varphi(y)dy=l\varphi(x)$ and integrate over $x$. This gives $Z_c(2N)\ge2l^2-Z(2N)$. Also $Z(4N)=\sum_i\mu_i^{4N}\le l^2Z(2N)$, so $l^2\ge e^{-A}Z(2N)$.
+\end{proof}
+
+So a box can pass the test only if a center twist is almost free in it. For $SU(2)$ it was claimed in \cite{Tomboulis} that this happens in large boxes at every coupling. Gaps in that proof are described in \cite{ItoSeiler}. The box test at weak coupling contains this open problem. For groups with
+trivial center the theorem is empty.
+
+\subsection*{One scale at a time}
+For (\ref{rowvar}) there is a way which avoids the worst ends. Let $\mathcal E(f)=\sum_b\|f-E_bf\|^2$, where $E_b$ is the average over row $b$.
+
+\begin{theorem}[Ladder Theorem]\label{ladder}
+Let $V_0\subset V_1\subset\dots\subset V_M$ be sets of functions, where $V_M$ contains all continuous functions, and let $0<a<b$. Suppose that $a\operatorname{Var}f\le\mathcal E(f)$ on $V_0$, and that every $f\in V_{j+1}$ is $u+w$ with $u\in V_j$,
+\[\operatorname{Var}f\le\operatorname{Var}u+\operatorname{Var}w,\qquad b\operatorname{Var}w\le\mathcal E(w),\qquad \mathcal E(u)+\mathcal E(w)-2\varepsilon_j\mathcal E(u)^{1/2}\mathcal E(w)^{1/2}\le\mathcal E(f).\]
+If $\frac b{b-a}\varepsilon_j^2\le1$ for all $j$ and $\frac b{b-a}\sum_j\varepsilon_j^2\le\frac12$, then (\ref{rowvar}) holds with $K=2/a$.
+\end{theorem}
+
+\begin{proof}
+Let $a'\le a$ be a constant for $V_j$ and $s=\frac b{b-a}\varepsilon_j^2$. By the inequality between the means, $2\varepsilon_jp^{1/2}q^{1/2}\le sp+(1-\frac ab)q$. Hence $\mathcal E(f)\ge(1-s)\mathcal E(u)+\frac ab\mathcal E(w)\ge a'(1-s)\operatorname{Var}f$. So $a$ is replaced by
+$a\prod_j(1-s_j)\ge a(1-\sum_js_j)\ge a/2$. An average is the best approximation by a function that does not depend on the row.
+\end{proof}
+
+Independent scales have $\varepsilon_j=0$, which explains the free field. The number of scales does not enter, only the sum of the squares. Recursions of this kind over scales are known for spin systems \cite{BB}. We do not construct the splitting for a gauge field. In a small spin model with two scales
+(\texttt{numerics/ladder.py}) $\varepsilon$ is proportional to the interaction. If this holds with the running coupling, $\varepsilon_j^2$ is of order $1/j$ and the sum grows like the logarithm of the number of scales. So the plain splitting would just fail, and a splitting with $\varepsilon_j$ of the order
+of the square of the coupling would be enough. This is a heuristic estimate.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -709,6 +743,8 @@ Theorem \ref{rowcrit} & \lean{clay_of_rows}\\
 Theorem \ref{maze} & \lean{maze}\\
 Theorem \ref{washout} & \lean{rows_of_gap}, \lean{rows_exist}\\
 Theorem \ref{exchange} & \lean{mean_cost}, \lean{test_of_worst}\\
+Theorem \ref{twist} & \lean{twist_bound}, \lean{center_free}\\
+Theorem \ref{ladder} & \lean{ladder_sum}, \lean{rows_of_scales}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
@@ -746,6 +782,10 @@ Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{GM} D.~Gosset and E.~Mozgunov, \emph{Local gap threshold for frustration-free spin systems}, J.\ Math.\ Phys.\ \textbf{57} (2016), arXiv:1512.00088.
 \bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Phys.\ \textbf{110} (1978), 440--471.
 \bibitem{SZZ} H.~Shen, R.~Zhu and X.~Zhu, \emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851.
+\bibitem{tHooft} G.~'t~Hooft, \emph{Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus}, Commun.\ Math.\ Phys.\ \textbf{81} (1981), 267--275.
+\bibitem{Tomboulis} E.~T.~Tomboulis, \emph{Confinement for all values of the coupling in four-dimensional SU(2) gauge theory}, arXiv:0707.2179.
+\bibitem{ItoSeiler} K.~R.~Ito and E.~Seiler, \emph{Further discussion of Tomboulis' approach to the confinement problem}, arXiv:0803.3019.
+\bibitem{BB} R.~Bauerschmidt and T.~Bodineau, \emph{Spectral gap critical exponent for Glauber dynamics of hierarchical spin models}, arXiv:1809.02075.
 \bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.
 \end{thebibliography}
 \end{document}
