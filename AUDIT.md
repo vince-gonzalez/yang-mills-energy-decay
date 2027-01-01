@@ -96,6 +96,11 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **Limit.** In a box of fixed physical size `E` grows like `β` times the inverse cube of the mesh, so `D` times the mesh is not bounded. The condition in 14 needs blocks of bounded physical length. Whether a gap gives the inequality for such blocks is open,
    and so is the inequality itself. Going from a gap to the inequality and back by 14 loses a factor of order `E`.
 
+17. **The box number is a mean square** (`Exchange.mean_cost`). Let `k` be the kernel of `N` steps. The mean of `(k(x,y)k(x',y') - k(x,y')k(x',y))²` over all ends, divided by `Z(2N)²`, equals `2(1 - exp(-A))` with `A = 2 log Z(2N) - log Z(4N)`, for every
+   box in space. The box test `A ≤ 0.058` asks for a mean square of at most `0.1127`. The proof of 16 asks that the difference is at most a quarter of `k(x,y')k(x',y)` for all ends; then `A ≤ 0.033` (`Exchange.test_of_worst`).
+   So one should not try to shorten the blocks in 16 by a better bound for all ends: such a bound already passes the box test at the length `2N`, and the box test gives the gap by itself. In a free massive field in a box the mean square tends to a limit when the mesh goes to zero. The
+   bound for all ends fails there for every `N`, because the field is unbounded, while the inequality for rows holds. A proof of the inequality for rows in blocks of bounded physical length has to avoid the bound for all ends. No new case of either open inequality is proved here.
+
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
 
@@ -147,7 +152,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 246 of 246 modules. The first 223 were built from empty; the later 23 were added to the same folder as they were written.
+- the joined proof in `joint/`: 247 of 247 modules. The first 223 were built from empty; the later 24 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

@@ -584,6 +584,23 @@ $\mathrm{Re}\langle Q_Af,Q_Bf\rangle\ge-\frac18(\|Q_Af\|^2+\|Q_Bf\|^2)$. For oth
 On each fixed box in space the top eigenvalue is isolated, so (\ref{rowvar}) holds there for some $D$. But $E$ is $\beta$ times a number of plaquettes. In a box of fixed physical size the $D$ of the theorem, times the mesh, is not bounded when the mesh goes to zero, and Theorem~\ref{rowcrit} needs
 blocks of bounded physical length. Whether a gap gives (\ref{rowvar}) for such blocks is open. The factor $E$ counts all modes of the field, while in the free theory only the slowest mode matters.
 
+The factor comes from asking for the worst ends $x,y$. On average over the ends the same quantity is the number of the box test.
+
+\begin{theorem}[Exchange Identity]\label{exchange}
+Let $\beta\ge0$, fix the sides in space, let $Z(t)$ be the partition function with $t$ steps in time, and let $k_N$ be the kernel of $N$ steps. Put $A=2\log Z(2N)-\log Z(4N)$. Then
+\[\frac1{Z(2N)^2}\int\bigl(k_N(x,y)k_N(x',y')-k_N(x,y')k_N(x',y)\bigr)^2dx\,dx'\,dy\,dy'=2\bigl(1-e^{-A}\bigr).\]
+If $|k_N(x,y)k_N(x',y')-k_N(x,y')k_N(x',y)|\le\frac14k_N(x,y')k_N(x',y)$ for all ends, then $A\le0.033$.
+\end{theorem}
+
+\begin{proof}
+Since $k_N$ is symmetric, $\int k_N(x,y)k_N(x',y)dy=k_{2N}(x,x')$. Integrate the square over $y,y'$ to get $2k_{2N}(x,x)k_{2N}(x',x')-2k_{2N}(x,x')^2$. The integral over $x,x'$ is $2Z(2N)^2-2Z(4N)$. Under the
+second hypothesis the left side is at most $1/16$, so $e^{-A}\ge31/32$.
+\end{proof}
+
+The number $e^{-A}=Z(4N)/Z(2N)^2$ is the purity of the thermal state with $2N$ steps, and the identity is the usual expression of a purity by an exchange of two copies. Its use here is a comparison. The proof of Theorem~\ref{washout} needs the second hypothesis, and this
+hypothesis already passes the test $A\le0.058$. So a better bound for all ends cannot be an easier way to (\ref{rowvar}) than the box test. In a free massive field in a box the mean square tends to a limit when the mesh goes to zero. The bound for all ends fails there for every $N$, because the field is unbounded, and (\ref{rowvar}) still holds. A proof of
+(\ref{rowvar}) for blocks of bounded physical length has to avoid the bound for all ends.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -691,6 +708,7 @@ Theorem \ref{rows} & \lean{excited_of_rows}, \lean{gap_of_rows}, \lean{rows_of_b
 Theorem \ref{rowcrit} & \lean{clay_of_rows}\\
 Theorem \ref{maze} & \lean{maze}\\
 Theorem \ref{washout} & \lean{rows_of_gap}, \lean{rows_exist}\\
+Theorem \ref{exchange} & \lean{mean_cost}, \lean{test_of_worst}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

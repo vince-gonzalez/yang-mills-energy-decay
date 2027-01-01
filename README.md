@@ -87,6 +87,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     variance inequality for rows holds with the constant 4 for every block length `D` with `4 E + 4 ≤ κ (D - 2)`. Here `E` is the range of the energy of one time step, `β` times twice the number of its
     plaquettes. So on each fixed box in space it holds for some `D`. This `D` is not bounded in physical units when the mesh goes to zero, so the open problem is not settled.
 
+26. **`Exchange.mean_cost`, `Exchange.test_of_worst`** (in `joint/`) Take two strips of `N` time steps and exchange their right ends. The relative change of the weight, squared and averaged over all ends, is exactly
+    `2 (1 - exp(-A))` with the number `A = 2 log Z(2N) - log Z(4N)` of the box test. The proof of 25 needs the change to be small for all ends at once, and then `A ≤ 0.033`, below the level `0.058`. So that
+    way to the inequality for rows is at least as hard as the box test, and the growing block length in 25 is the price of the worst ends. Neither bound is proved at weak coupling.
+
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
@@ -118,7 +122,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 25, 246 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 26, 247 modules
 
 ## Credit
 
