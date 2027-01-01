@@ -91,6 +91,10 @@ number is; with 14 about 6e3. The physical size of the box may be any fixed leng
 **What two solvable models say** (`numerics/rows_free.py`, calculated, not proved). For free modes the constant in the inequality for rows is set by the slowest mode. It stays bounded when the mesh goes to zero, and fast modes do not
 make it worse. For two states with a barrier it grows when the gap closes. So the inequality for rows has no extra difficulty from short distances in these models, and we expect it to be about as hard as the gap of one box. It is not a way around that question.
 
+**Two small SU(2) gauge models** (`numerics/rows_su2.py`, calculated, not proved): one plaquette, and the periodic box with one site and two directions, both with continuous time. With the block length measured in units of the inverse gap, the constant was within 17 percent
+of that of a free mode in all cases tried, from strong to weak coupling (`g²` from 8 to 0.1 for the plaquette, 8 to 0.7 for the periodic box). On the periodic box all functions were tested only for blocks of one inverse gap and `g²` from 8 to 2, and only sums over times elsewhere. So the constant followed the gap and nothing else. But the gap
+of the periodic box itself falls from 2.9 to 0.08 between `g² = 8` and `g² = 1`. That is the real difficulty, and it is why the box must be large. These models have one site or one plaquette, in 2+1 dimensions, and only functions of gauge-invariant slices were tested. They say nothing about large boxes or the continuum.
+
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
 

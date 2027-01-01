@@ -548,8 +548,8 @@ In Theorem~\ref{longpatch} the boxes may be replaced by rows, $|\log\theta|/(2q)
 For $R=1$ and $\delta\ge1$ we have $\rho\approx6.8\cdot10^{-4}$, so about $6\cdot10^3$ blocks in the length $n$ are needed at least, instead of $1.5\cdot10^{14}$. The patches are now intervals of rows on a circle, as in the setting of Knabe.
 
 The inequality (\ref{rowvar}) is open at weak coupling. In two models it can be computed exactly (\texttt{numerics/rows\_free.py}). For a free mode with frequency $w$ per block and $R=1$, the constant $K$ stays bounded when the steps in time get finer. It is about $2/w^2$ for small $w$ and tends to $1/2$ for large $w$. Many independent modes have
-the largest of their constants. So in the free theory only the slowest mode matters, and the number of fast modes, which grows when the mesh goes to zero, does not. For a chain with two states and a barrier between them, $K$ also grows when the gap closes. In both models the constant did not depend on the length in time. This is a calculation in models and says nothing about the slowest mode of the
-gauge theory, which is the question.
+the largest of their constants. So in the free theory only the slowest mode matters, and the number of fast modes, which grows when the mesh goes to zero, does not. For a chain with two states and a barrier between them, $K$ also grows when the gap closes. In both models the constant did not depend on the length in time. In two small SU(2) gauge models with continuous time, one plaquette and the periodic box with one site and two directions in space (\texttt{numerics/rows\_su2.py}), $K$ was within $17$ percent of the value of a free mode with the same gap in all cases
+tried, when the block length is measured in units of the inverse gap. The gap of that periodic box itself becomes small at weak coupling. These are calculations in models. They suggest that (\ref{rowvar}) is as hard as the gap of one box, and they say nothing about the slowest mode of the gauge theory in a large box, which is the question.
 
 \subsection*{A bound seen from outside a slab}
 
