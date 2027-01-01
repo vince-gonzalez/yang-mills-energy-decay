@@ -83,6 +83,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     eigenvalues other than the top one are at most `ε`, and on every long circle a function for which the variance inequality over windows of length `N` fails with every constant. So a gap alone does not give the
     inequality. The walk is not a gauge theory, and its steps are not strictly positive.
 
+25. **`Wall.rows_of_gap`, `Wall.rows_exist`** (in `joint/`) For lattice gauge fields the converse of 23 holds for long blocks. If every excited eigenvalue of the transfer matrix is at most `exp(-κ)` times the top one, the
+    variance inequality for rows holds with the constant 4 for every block length `D` with `4 E + 4 ≤ κ (D - 2)`. Here `E` is the range of the energy of one time step, `β` times twice the number of its
+    plaquettes. So on each fixed box in space it holds for some `D`. This `D` is not bounded in physical units when the mesh goes to zero, so the open problem is not settled.
+
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
@@ -114,7 +118,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 24, 241 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 25, 246 modules
 
 ## Credit
 

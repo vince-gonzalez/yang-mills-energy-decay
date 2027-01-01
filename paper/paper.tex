@@ -564,8 +564,25 @@ $|\lambda|^s\le s^2/p$ for every other eigenvalue $\lambda$. Let $T_i(x)$ be the
 directions and is zero. There are $s+1$ dependent directions, and they give a closed walk with $T\ne0$. Take for $F$ the indicator of $T_i\ne0$ for a suitable $i$.
 \end{proof}
 
-Mixing in a little of the uniform matrix makes all steps possible. Then the inequality holds on each circle, but by continuity its constant is as large as we like. So a constant for (\ref{rowvar}) cannot come from the gap and the block length alone. The
-inequality may be harder than the gap, and a proof must use more about the gauge theory. Theorem~\ref{rowcrit} uses the other direction and is not affected.
+Mixing in a little of the uniform matrix makes all steps possible. Then the inequality holds on each circle, but by continuity its constant is as large as we like. So a constant for (\ref{rowvar}) cannot come from the gap and the block length alone. Theorem~\ref{rowcrit} uses the other direction and is not affected.
+
+For a gauge field on a lattice there is one more piece of information, the range of the energy. Let $E=\beta(2P+2L)$, where $P$ and $L$ are the numbers of plaquettes and links in one time slice.
+
+\begin{theorem}[Washout Theorem]\label{washout}
+Fix $G$, $\beta\ge0$ and the sides in space, and let $\mu_i\le e^{-\kappa}\mu_0$ for all $i\ne0$, with $\kappa>0$. If $D\ge3$ and $4E+4\le\kappa(D-2)$, then (\ref{rowvar}) holds with $R=2$ and $K=4$ on lattices with infinitely many lengths in time.
+\end{theorem}
+
+\begin{proof}
+The kernel $k$ of one step satisfies $e^{-E}\le k\le1$. Let $k_D$ be the kernel of $D$ steps and $\varphi$ the positive ground state. The expansion in eigenvectors gives $k_D(x,y)=\mu_0^{D-2}(c(x)c(y)+r)$ with $c(x)=\int k(x,z)\varphi(z)dz\ge e^{-2E}$ and
+$|r|\le e^{-\kappa(D-2)}\le e^{-4E}/32$. So
+\[|k_D(x,y)k_D(x',y')-k_D(x,y')k_D(x',y)|\le\tfrac14\,k_D(x,y')k_D(x',y).\]
+Take every third row. Two neighbours $A$, $B$ overlap in $D$ steps, and other pairs do not feel each other. Integrate over the links inside the overlap. What remains is a function of the links outside times $k_D$ of the slices at its ends. Take two configurations which agree outside $A\cup B$ and
+exchange what lies to the right of the overlap. By the inequality the weight changes by a factor close to one. So the averages over $A$ and $B$, minus the average over $A\cup B$, have a small product, and for $Q=1-\mathbb E$ we get
+$\mathrm{Re}\langle Q_Af,Q_Bf\rangle\ge-\frac18(\|Q_Af\|^2+\|Q_Bf\|^2)$. For other pairs the product is not negative. Hence $\|\sum_bQ_bf\|^2\ge\frac12\sum_b\|Q_bf\|^2$, and this gives the variance inequality with the constant $4$, as in Theorem~\ref{variance}.
+\end{proof}
+
+On each fixed box in space the top eigenvalue is isolated, so (\ref{rowvar}) holds there for some $D$. But $E$ is $\beta$ times a number of plaquettes. In a box of fixed physical size the $D$ of the theorem, times the mesh, is not bounded when the mesh goes to zero, and Theorem~\ref{rowcrit} needs
+blocks of bounded physical length. Whether a gap gives (\ref{rowvar}) for such blocks is open. The factor $E$ counts all modes of the field, while in the free theory only the slowest mode matters.
 
 \subsection*{A bound seen from outside a slab}
 
@@ -673,6 +690,7 @@ Lemma \ref{light} & \lean{Damp.lost}\\
 Theorem \ref{rows} & \lean{excited_of_rows}, \lean{gap_of_rows}, \lean{rows_of_boxes}\\
 Theorem \ref{rowcrit} & \lean{clay_of_rows}\\
 Theorem \ref{maze} & \lean{maze}\\
+Theorem \ref{washout} & \lean{rows_of_gap}, \lean{rows_exist}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

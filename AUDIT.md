@@ -90,6 +90,12 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    added up along one direction cannot be changed in any window. By continuity (not in Lean) a walk with strictly positive steps has the inequality only with a constant as large as one likes, for the same bound on the gap. So no
    constant can depend on the gap and the window alone. This is no counterexample for a gauge theory, and it does not touch 13 and 14, which use the other direction. It means that the inequality may be harder than the gap.
 
+16. **For gauge fields a gap gives the inequality for long blocks** (`Wall.rows_of_gap`). If the excited eigenvalues are at most `exp(-κ)` times the top one, the inequality for rows (radius 2, constant 4) holds for all block lengths `D` with
+   `4E + 4 ≤ κ(D - 2)` and for infinitely many lengths in time. `E = 12 β |S|` for a box in space with `|S|` sites. The reason: on a lattice the kernel of one step is at least `exp(-E)` times its upper bound, so after about `4E/κ` steps a window has forgotten
+   both ends, and no maze as in 15 can survive. On each fixed box the inequality therefore holds for some `D` without any assumption (`Wall.rows_exist`).
+   **Limit.** In a box of fixed physical size `E` grows like `β` times the inverse cube of the mesh, so `D` times the mesh is not bounded. The condition in 14 needs blocks of bounded physical length. Whether a gap gives the inequality for such blocks is open,
+   and so is the inequality itself. Going from a gap to the inequality and back by 14 loses a factor of order `E`.
+
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
 
@@ -141,7 +147,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 241 of 241 modules. The first 223 were built from empty; the later 18 were added to the same folder as they were written.
+- the joined proof in `joint/`: 246 of 246 modules. The first 223 were built from empty; the later 23 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 
