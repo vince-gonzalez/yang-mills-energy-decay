@@ -78,6 +78,12 @@ beside frozen links (`numerics/trap.py`) there are two equal minima, and the wal
 for both lengths tried. So a patch can be trapped by its surroundings for a time that grows exponentially in `beta`. This is a toy model and not a computation in the gauge theory. In the average over patches
 the surroundings of one patch are the inside of others.
 
+Two small models, solved exactly (`numerics/average.py`), show what the average can and cannot do. In the first a rare state traps its neighbours: one patch of
+two sites in the worst surroundings has a gap of 0.005, and the average has 0.87. With patches of three sites the average is 0.96, above the 0.67 that is needed.
+In the second the whole system has a slow mode at large `beta`. There the average fails too (0.14 where 0.40 is needed), as it must. So averaging
+removes trapping by the surroundings and not a slow mode of the whole system. Whether the Wilson measure has such a mode at weak coupling is the open question.
+We do not know whether the variance inequality with a constant independent of the period implies the patch inequality for large patches.
+
 The patches are large. For independent links and functions of one link (`numerics/patch_size.py`), the average beats the boundary loss with 320 blocks per side and not
 with 160. This is the easiest case, and only one kind of function.
 

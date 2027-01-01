@@ -27,7 +27,8 @@ in space and differ only in Euclidean time. No decay is assumed in space, for ot
 fields. We then carry the criterion to the Wilson lattice: exponential decay of one lattice two-point function, uniform in the
 cutoffs and in physical units, holds exactly when all vacua of the limit decay at one rate, and it implies the mass gap. We show that the mass is finite. We also join the
 criterion to the known reduction of the gap to partition functions on one finite box, and show that the gap follows if doubling the box lowers
-one number without a fixed point. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
+one number without a fixed point. A second route uses one measure: the gap follows from an inequality for variances, averaged over patches of bounded size, and a bound
+on the energy density seen from outside a slab in time. We prove the first at strong coupling only. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
 of a mass gap remains open.
 \end{abstract}
 
@@ -93,7 +94,7 @@ There is $M>0$ with $E(\{0<p_3<M\})\ne0$.
 \end{theorem}
 
 \begin{remark}
-Two things are \emph{not} claimed. We do not prove (c), (i) or (iii) for any gauge group. We do not re-prove the existence theorem of \cite{OpenAI}; Theorem~\ref{main} is stated for a theory with the
+Two things are \emph{not} claimed. We do not prove (c), (i) or (iii) for any gauge group, nor the box inequality or the inputs of Theorem~\ref{slabs} at weak coupling. We do not re-prove the existence theorem of \cite{OpenAI}; Theorem~\ref{main} is stated for a theory with the
 properties listed in Section~\ref{setting}.
 \end{remark}
 
@@ -376,6 +377,102 @@ $\Phi_\beta(4)$ & $9.0\pm2.0$ & $9.6\pm2.0$ & $10.0\pm2.0$
 For $SU(2)$ the doubled box has a smaller box number at each of these $\beta$. For $U(1)$ above its transition the two agree within the errors.
 \end{remark}
 
+\section{A second route: variances on patches}\label{patches}
+
+This section replaces the partition functions by one measure. Let $\mu$ be the Wilson measure on a periodic lattice whose side is $P$ units of $D$ sites; a unit has a fixed
+physical length. For a position $b$ in $(\mathbb Z/P)^4$ let $B_b$ be the links in the box of half-side $R$ units around $b$, let $E_bf$ be the conditional
+expectation of $f$ given the links outside $B_b$, and let $Q_b=1-E_b$. These are orthogonal projections on $L^2(\mu)$. Call $b\ne v$ \emph{neighbours} if the boxes, enlarged by
+one layer of links, touch. If $b$ and $v$ are not neighbours then $Q_b$ and $Q_v$ commute, because the action is a sum over plaquettes.
+
+Let $A_s$ be finite sets of positions, called \emph{patches}, with at most $S$ elements, such that every $b$ lies in the same number $a$ of patches. Write $n(b,v)$ for the
+number of patches which contain both $b$ and $v$, and let $d$ be a number with $\sum_v (a-n(b,v))\le d$ for every $b$, where the sum is over the neighbours $v$ of $b$. The
+\emph{patch inequality} with margin $\delta>0$ is
+\begin{equation}\label{patch}
+\sum_s\Bigl\|\sum_{b\in A_s}Q_bf\Bigr\|^2\ \ge\ \varepsilon\sum_s\sum_{b\in A_s}\|Q_bf\|^2\quad\text{for all continuous }f,\qquad \varepsilon\ge\frac da+\delta .
+\end{equation}
+
+\begin{theorem}\label{variance}
+Let $R\ge1$. If (\ref{patch}) holds, then for every continuous $F$ and all continuous $F_b$ which do not depend on the links in $B_b$,
+\[ \Bigl\|F-\int F\,d\mu\Bigr\|^2\le\frac{2}{\min(\delta,1)}\sum_b\|F-F_b\|^2 . \]
+\end{theorem}
+
+\begin{proof}
+This is the argument of Knabe \cite{Knabe} for spin chains. Put $H=\sum_bQ_b$. Then
+\[ a\|Hf\|^2-\sum_s\Bigl\|\sum_{b\in A_s}Q_bf\Bigr\|^2=\sum_{b\ne v}(a-n(b,v))\langle Q_bf,Q_vf\rangle . \]
+The weights are not negative. If $b$ and $v$ are not neighbours the term is not negative, because $Q_bQ_v$ is a projection. For neighbours use
+$|\langle Q_bf,Q_vf\rangle|\le\frac12(\|Q_bf\|^2+\|Q_vf\|^2)$. So the right side is at least $-d\sum_b\|Q_bf\|^2$, and with (\ref{patch})
+\[ \|Hf\|^2\ge(\varepsilon-d/a)\sum_b\|Q_bf\|^2\ge\delta\,\langle f,Hf\rangle . \]
+So $H$ has no spectrum between $0$ and $\delta$. Its kernel consists of the functions which do not change when any box is averaged. The boxes cover the lattice and the density
+is positive, so these are the constants. Finally $\|Q_bF\|\le\|F-F_b\|$, because $E_bF$ is the best approximation of $F$ by functions of the links outside $B_b$.
+\end{proof}
+
+The second input concerns the field. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
+from that of $x$ by at most $R$ units.
+
+\begin{theorem}\label{slabs}
+Let a theory as in \cite{OpenAI} exist for every compact simple gauge group. Suppose that for each there are $R,S,K$ and $\delta>0$ such that, for infinitely many periods and, for each of them,
+infinitely many meshes,
+\begin{enumerate}
+\item the patch inequality (\ref{patch}) holds, and
+\item $\bigl|\int vF\,d\mu\bigr|^2\le K\int|F|^2d\mu$ for every position $x$ and all $F$ which do not depend on the links in the slab of half-width $R$ around $x$.
+\end{enumerate}
+Then a theory with a mass gap exists for every compact simple gauge group.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+Let $v$ and $v'$ be the field at two places whose times are far apart. By (2) we may replace $v'$ by its average $f$ over its slab, which has norm at most $\sqrt K$. Sort the boxes into a bounded
+number of classes without neighbours, and let $T$ be the product of the corresponding averages. By Theorem~\ref{variance}, $T$ shrinks the norm of $f-\int f$ by a factor below $1$ which does not depend on the mesh. Each use of
+$T$ moves the support by a bounded number of units. As long as the support stays away from $v$ the average can be inserted in $\int vf\,d\mu$ without a change. So the
+correlation decays exponentially in the time between the two places, and Theorem~\ref{lattice}(iii) applies.
+\end{proof}
+
+Condition (2) says that the field has a bounded norm when it is seen from outside the slab. It is not automatic: the norm of $v$ itself diverges when the mesh goes to
+zero. In one case the norm is a two-point function.
+
+\begin{proposition}\label{mirror}
+Let $\vartheta$ be a map of the configurations which preserves $\mu$. Let $B$ be a set of links and $E$ the average over $B$. Suppose that $\vartheta$ fixes all links on which $Ef$ depends,
+and that $f\circ\vartheta$ does not depend on the links in $B$. Then $\int f\,\overline{f\circ\vartheta}\,d\mu=\|Ef\|^2$.
+\end{proposition}
+
+\begin{proof}
+Since $E(f\circ\vartheta)=f\circ\vartheta$, the left side is $\int Ef\,\overline{f\circ\vartheta}\,d\mu$. Since $Ef=(Ef)\circ\vartheta$ and $\vartheta$ preserves $\mu$, this is $\int Ef\,\overline f\,d\mu=\|Ef\|^2$.
+\end{proof}
+
+A reflection in time fits when $B$ is half of the periodic box. Theorem~\ref{slabs} needs slabs of fixed width while the period grows, and then no
+reflection fixes both faces. So the proposition does not give condition (2), which is open.
+
+\subsection*{Strong coupling}
+
+\begin{theorem}\label{strong}
+For every $R$ there is $S$ such that for every $D$ there is $\beta_0>0$ with the following property. For every gauge group, $|\beta|\le\beta_0$ and every period, the patch inequality (\ref{patch}) holds with
+patches of at most $S$ boxes and margin $\delta=\frac12$.
+\end{theorem}
+
+At $\beta=0$ the $Q_b$ come from a product measure and the inequality is a count of boxes. For small $\beta$ the averages are close to those at $\beta=0$, with an error which
+depends on the number of links in a box. So $\beta_0$ goes to zero when $D$ grows, and the theorem says nothing about the continuum limit, where both $D$ and $\beta$ grow. It shows that the
+inequality can be met. Mass gaps at strong coupling are known \cite{OS,SZZ}.
+
+\subsection*{Why the patches are averaged}
+
+Inequality (\ref{patch}) is weaker than the same inequality for each $s$. The second would hold for a patch in all surroundings, however unlikely, and bad surroundings can trap a patch.
+Two models on a ring, solved by exact diagonalization, show the difference. The boxes are single sites and a patch is $n$ consecutive sites, so $d/a=2/n$. In model A the spins are
+$\pm1$ with coupling $\beta$ and field $\beta$, on $9$ sites. In model B the coupling is $\beta$ and the field is $3\beta$, and a third, rare state cancels the field on its neighbours; the ring has $6$ sites. Let $\gamma$ be
+the smallest positive eigenvalue of $H$, $\gamma_1$ that of one patch in the worst surroundings, and $\varepsilon$ the best constant in (\ref{patch}).
+\begin{center}
+\begin{tabular}{lcccccc}
+ & $\beta$ & $\gamma$ & $n$ & $\gamma_1$ & $\varepsilon$ & $2/n$\\\hline
+A & $1$ & $0.625$ & $5$ & $0.288$ & $0.479$ & $0.400$\\
+A & $3$ & $0.015$ & $5$ & $0.007$ & $0.138$ & $0.400$\\
+B & $3$ & $1.000$ & $2$ & $0.005$ & $0.867$ & $1.000$\\
+B & $3$ & $1.000$ & $3$ & $0.784$ & $0.959$ & $0.667$
+\end{tabular}
+\end{center}
+In model B with $n=2$ one patch is trapped and the average is not. In model A a large domain of the wrong sign is long-lived, so the whole system is slow at large $\beta$, and the average fails as it must by Theorem~\ref{variance}.
+So the average can remove trapping by the surroundings, and it cannot hide a slow mode of the whole system. These are toy models and not evidence about gauge theory.
+
+We do not know whether the conclusion of Theorem~\ref{variance}, for all $F$ and with a constant which does not depend on the period, implies (\ref{patch}) for large patches. If it does, the patch inequality
+loses nothing against the variance inequality. For the Wilson measure at weak coupling both inputs of Theorem~\ref{slabs} are open.
+
 \section{The formal proofs}
 
 The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
@@ -401,6 +498,10 @@ Theorem \ref{join} & \lean{curve_of_often}\\
 Theorem \ref{step} & \lean{curve_of_step}\\
 Theorem \ref{small} & \lean{small_boxes_fail}\\
 Proposition \ref{level} & \lean{level_free}\\
+Theorem \ref{variance} & \lean{variance_of_patch}\\
+Theorem \ref{slabs} & \lean{clay_of_slabs}\\
+Proposition \ref{mirror} & \lean{mirror}\\
+Theorem \ref{strong} & \lean{patch_strong}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -431,6 +532,9 @@ a mass gap}, Commun.\ Math.\ Phys.\ \textbf{38} (1974), 317--330.
 \bibitem{Bhatt} Bhattacharjee et al., \url{https://www.preprints.org/manuscript/202611.1282}.
 \bibitem{LWW} M.~L\"uscher, P.~Weisz and U.~Wolff, \emph{A numerical method to compute the running coupling in asymptotically free theories},
 Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
+\bibitem{Knabe} S.~Knabe, \emph{Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets}, J.\ Stat.\ Phys.\ \textbf{52} (1988), 627--638.
+\bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Phys.\ \textbf{110} (1978), 440--471.
+\bibitem{SZZ} H.~Shen, R.~Zhu and X.~Zhu, \emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851.
 \bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.
 \end{thebibliography}
 \end{document}
