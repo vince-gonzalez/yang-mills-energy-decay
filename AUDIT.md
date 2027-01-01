@@ -82,7 +82,9 @@ the box number `2 log Z(p) - log Z(2p)`, at spatial side `p`, is at most some co
 - The box number bounds `Tr exp(-pH)` by `exp K` (`H` with ground energy 0). So the ground state is at most `exp K` times the periodic state, as a form on functions of positive time.
 - This passes to the limit. The ground state becomes an average over the vacua with a bounded weight, and the vacua with positive weight inherit the decay.
 
-To be checked: the last step for the unbounded fields of OpenAI's construction, and that the theory may be taken in one of these vacua.
+Points that need care, with the repair by hand: the one-point function of the unsmeared field is bounded through a smeared field and translation invariance; the ground states converge along a
+subsequence, because they are dominated by the periodic states; rotation invariance comes from the vacua and not from the ground state. The gap is found in some vacuum. OpenAI's definitions carry a theory for every vacuum and name one
+of them as selected (`Hierarchy.selected`). Whether the selection can be changed inside a construction is not checked. The last step also needs that bounded operators which commute with the fields are functions of the vacuum.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
