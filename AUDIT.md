@@ -69,6 +69,8 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
 9. **A weaker second hypothesis** (`Slab.clay_of_slabs`). The patch route also needs a bound on the energy density seen from outside its block. A bound seen
    from outside a slab in time is enough. For a region that is half of the periodic box such a norm is a two-point function (`Mirror.mirror`). For
    slabs of fixed thickness in a large box, which the theorem needs, the bound is open.
+10. **A weaker first hypothesis** (`Weight.clay_of_weighted`). The blocks of a patch may have weights that fall off towards the boundary. Sharp patches are a special case
+   (`Weight.weighted_of_patch`). The idea is from Gosset and Mozgunov for spin chains (2016). The inequality is open at weak coupling.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
@@ -84,8 +86,9 @@ In the second the whole system has a slow mode at large `beta`. There the averag
 removes trapping by the surroundings and not a slow mode of the whole system. Whether the Wilson measure has such a mode at weak coupling is the open question.
 We do not know whether the variance inequality with a constant independent of the period implies the patch inequality for large patches.
 
-The patches are large. For independent links and functions of one link (`numerics/patch_size.py`), the average beats the boundary loss with 320 blocks per side and not
-with 160. This is the easiest case, and only one kind of function.
+Sharp patches are large. For independent links and functions of one link (`numerics/patch_size.py`), the average beats the boundary loss with 320 blocks per side and not
+with 160. This is the easiest case, and only one kind of function. With weights that follow a sine the same test passes from 38 blocks per side on, and with sharp patches
+from 188 (`numerics/weights.py`). On an Ising ring of 10 sites (`numerics/weights_ring.py`, solved exactly) the margin was larger with sine weights in all 20 cases tried.
 
 Calculated, not proved (`numerics/`):
 

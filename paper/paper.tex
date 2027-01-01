@@ -406,6 +406,17 @@ So $H$ has no spectrum between $0$ and $\delta$. Its kernel consists of the func
 is positive, so these are the constants. Finally $\|Q_bF\|\le\|F-F_b\|$, because $E_bF$ is the best approximation of $F$ by functions of the links outside $B_b$.
 \end{proof}
 
+\begin{remark}\label{weights}
+The boxes of a patch may have weights. Let $c_{s,b}$ be real numbers, not zero for at most $S$ boxes $b$ of each $s$, put $W(b,v)=\sum_sc_{s,b}c_{s,v}$, and suppose that $W(b,b)=a$ for all $b$. Let
+$\sum_v(a-W(b,v))\le d$ over the neighbours $v$ of $b$. If
+\begin{equation}\label{weighted}
+\sum_s\Bigl\|\sum_bc_{s,b}Q_bf\Bigr\|^2\ge\varepsilon\,a\sum_b\|Q_bf\|^2\quad\text{for all continuous }f,\qquad\varepsilon\ge\frac da+\delta,
+\end{equation}
+then the conclusion of Theorem~\ref{variance} holds, with the same proof: $W(b,v)\le a$ by the inequality $2xy\le x^2+y^2$. Weights $0$ and $1$ give (\ref{patch}), so (\ref{weighted}) is a weaker hypothesis. For spin chains
+weights are used in \cite{GM}. With sharp patches of $n$ boxes per side the relative loss $d/a$ is of order $1/n$; with weights that vanish smoothly at the boundary it is of order $1/n^2$. For
+independent links and functions of one link, patches with a product of sines as weights satisfy (\ref{weighted}) from $n=38$ on, and sharp patches from $n=188$ on. This is a calculation for the simplest case and not a bound for other functions.
+\end{remark}
+
 The second input concerns the field. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
 from that of $x$ by at most $R$ units.
 
@@ -413,7 +424,7 @@ from that of $x$ by at most $R$ units.
 Let a theory as in \cite{OpenAI} exist for every compact simple gauge group. Suppose that for each there are $R,S,K$ and $\delta>0$ such that, for infinitely many periods and, for each of them,
 infinitely many meshes,
 \begin{enumerate}
-\item the patch inequality (\ref{patch}) holds, and
+\item the patch inequality (\ref{patch}), or its weighted form (\ref{weighted}), holds, and
 \item $\bigl|\int vF\,d\mu\bigr|^2\le K\int|F|^2d\mu$ for every position $x$ and all $F$ which do not depend on the links in the slab of half-width $R$ around $x$.
 \end{enumerate}
 Then a theory with a mass gap exists for every compact simple gauge group.
@@ -499,7 +510,8 @@ Theorem \ref{step} & \lean{curve_of_step}\\
 Theorem \ref{small} & \lean{small_boxes_fail}\\
 Proposition \ref{level} & \lean{level_free}\\
 Theorem \ref{variance} & \lean{variance_of_patch}\\
-Theorem \ref{slabs} & \lean{clay_of_slabs}\\
+Remark \ref{weights} & \lean{variance_of_weighted}, \lean{weighted_of_patch}\\
+Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
 \bottomrule
@@ -533,6 +545,7 @@ a mass gap}, Commun.\ Math.\ Phys.\ \textbf{38} (1974), 317--330.
 \bibitem{LWW} M.~L\"uscher, P.~Weisz and U.~Wolff, \emph{A numerical method to compute the running coupling in asymptotically free theories},
 Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{Knabe} S.~Knabe, \emph{Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets}, J.\ Stat.\ Phys.\ \textbf{52} (1988), 627--638.
+\bibitem{GM} D.~Gosset and E.~Mozgunov, \emph{Local gap threshold for frustration-free spin systems}, J.\ Math.\ Phys.\ \textbf{57} (2016), 091901.
 \bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Phys.\ \textbf{110} (1978), 440--471.
 \bibitem{SZZ} H.~Shen, R.~Zhu and X.~Zhu, \emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851.
 \bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.

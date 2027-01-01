@@ -252,29 +252,36 @@ def SlabBounds {g : GaugeGroup} (C : WilsonFamily g) [IsProbabilityMeasure C.haa
       ‖∫ U, C.insertion N (order k) v x U * F U ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)‖ ^ 2 ≤
         K * ∫ U, ‖F U‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)
 
+/-- **A variance inequality on boxes and the slab bound**, for one token and one sequence of periods, at infinitely many periods and meshes. -/
+def VarBounds {g : GaugeGroup} (C : WilsonFamily g) [IsProbabilityMeasure C.haar] (v : C.Token) (order : ℕ → ℕ) : Prop :=
+  ∃ (R : ℕ) (K : ℝ), 1 ≤ R ∧ 0 < K ∧ ∃ᶠ k : ℕ in atTop, ∃ᶠ N : ℕ in atTop,
+    (∀ (F : C(Configuration g (C.period (order k) * C.denominator N), ℂ)) (F' : (Axis → ZMod (C.period (order k)).val) → C(Configuration g (C.period (order k) * C.denominator N), ℂ)),
+      (∀ w, Dep (box _ (C.period (order k)) (C.denominator N) R w)ᶜ (F' w)) →
+      ∫ U, ‖F U - ∫ V, F V ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar) ≤
+      K * ∑ w, ∫ U, ‖F U - F' w U‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)) ∧
+    ∀ x (F : C(Configuration g (C.period (order k) * C.denominator N), ℂ)), Dep (slab (C.denominator N) R x)ᶜ F →
+      ‖∫ U, C.insertion N (order k) v x U * F U ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)‖ ^ 2 ≤
+        K * ∫ U, ‖F U‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)
+
+theorem var_of_slabs {g : GaugeGroup} (C : WilsonFamily g) [IsProbabilityMeasure C.haar] (w : C.Token) (order : ℕ → ℕ) (h : SlabBounds C w order) :
+    VarBounds C w order := by
+  obtain ⟨R, S, K₀, δ, hR, hK₀, hδ, h⟩ := h
+  refine ⟨R, max K₀ (2 / min δ 1), hR, lt_max_of_lt_left hK₀, h.mono fun k hk => hk.mono fun N hN => ⟨fun F F' hF' => ?_, fun x F hF => ?_⟩⟩
+  · refine (variance_of_patch C.haar _ rfl hR hδ hN.1 F F' hF').trans ?_
+    exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Finset.sum_nonneg fun w _ => integral_nonneg fun U => sq_nonneg _)
+  · refine (hN.2 x F hF).trans ?_
+    exact mul_le_mul_of_nonneg_right (le_max_left _ _) (integral_nonneg fun U => sq_nonneg _)
+
 open YMGap.Blocks
 
 set_option maxHeartbeats 1000000 in
-/-- **Steps at single sites from patches and slabs.** -/
-theorem sparse_of_slabs {g : GaugeGroup} (C : WilsonFamily g) [IsProbabilityMeasure C.haar] (hr : WilsonRegularity C)
+/-- **Steps at single sites from the variance inequality and slabs.** -/
+theorem sparse_of_var {g : GaugeGroup} (C : WilsonFamily g) [IsProbabilityMeasure C.haar] (hr : WilsonRegularity C)
     (ht : ∀ N p v (x b : Site (C.period p * C.denominator N)) U, C.insertion N p v (x + b) U = C.insertion N p v x (fun e => U (e.1 + b, e.2)))
-    {order : ℕ → ℕ} (ho : StrictMono order) (w : C.Token) (h : SlabBounds C w order) : Lat.SparseDecay C w order := by
+    {order : ℕ → ℕ} (ho : StrictMono order) (w : C.Token) (h : VarBounds C w order) : Lat.SparseDecay C w order := by
   let v : Fin 2 → C.Token := fun _ => w
-  obtain ⟨R, S, K₀, δ, hR, hK₀, hδ, h⟩ := h
-  obtain ⟨K, hK, h⟩ : ∃ K : ℝ, 0 < K ∧ ∃ᶠ _n : ℕ in atTop, ∃ᶠ k : ℕ in atTop, ∃ᶠ N : ℕ in atTop,
-      (∀ (F : C(Configuration g (C.period (order k) * C.denominator N), ℂ)) (F' : (Axis → ZMod (C.period (order k)).val) → C(Configuration g (C.period (order k) * C.denominator N), ℂ)),
-        (∀ w, Dep (box _ (C.period (order k)) (C.denominator N) R w)ᶜ (F' w)) →
-        ∫ U, ‖F U - ∫ V, F V ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar) ≤
-        K * ∑ w, ∫ U, ‖F U - F' w U‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)) ∧
-      ∀ x (F : C(Configuration g (C.period (order k) * C.denominator N), ℂ)), Dep (slab (C.denominator N) R x)ᶜ F →
-        ‖∫ U, C.insertion N (order k) w x U * F U ∂(wilsonLaw g _ (C.beta N (order k)) C.haar)‖ ^ 2 ≤
-          K * ∫ U, ‖F U‖ ^ 2 ∂(wilsonLaw g _ (C.beta N (order k)) C.haar) := by
-    refine ⟨max K₀ (2 / min δ 1), lt_max_of_lt_left hK₀, (Eventually.of_forall fun _ => ?_).frequently⟩
-    refine h.mono fun k hk => hk.mono fun N hN => ⟨fun F F' hF' => ?_, fun x F hF => ?_⟩
-    · refine (variance_of_patch C.haar _ rfl hR hδ hN.1 F F' hF').trans ?_
-      exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Finset.sum_nonneg fun w _ => integral_nonneg fun U => sq_nonneg _)
-    · refine (hN.2 x F hF).trans ?_
-      exact mul_le_mul_of_nonneg_right (le_max_left _ _) (integral_nonneg fun U => sq_nonneg _)
+  obtain ⟨R, K, hR, hK, h⟩ := h
+  replace h := (Eventually.of_forall fun _ : ℕ => h).frequently (f := atTop)
   let κ : ℝ := 1
   have hκ : 0 < κ := one_pos
   obtain ⟨s0, hs0⟩ := ins_dep hr (v 0)
@@ -436,7 +443,13 @@ def SlabInequality {g : GaugeGroup} (run : Construction g) : Prop :=
   ∃ (p : ℕ → ℕ) (hp : StrictMono p) (v : run.family.Token), (run.refine p hp).hierarchy.project v = energy (run.refine p hp).hierarchy ∧
     SlabBounds run.family v (p ∘ (run.refine p hp).indices)
 
-theorem hasMass_of_slabs {g : GaugeGroup} {B : Maxwell.Reference g} {run : Construction g} (hR : run.Realizes B) (h : SlabInequality run) :
+/-- The variance inequality and the slab bound for the energy density along some sequence of periods. -/
+def VarInequality {g : GaugeGroup} (run : Construction g) : Prop :=
+  have := run.family.probability
+  ∃ (p : ℕ → ℕ) (hp : StrictMono p) (v : run.family.Token), (run.refine p hp).hierarchy.project v = energy (run.refine p hp).hierarchy ∧
+    VarBounds run.family v (p ∘ (run.refine p hp).indices)
+
+theorem hasMass_of_var {g : GaugeGroup} {B : Maxwell.Reference g} {run : Construction g} (hR : run.Realizes B) (h : VarInequality run) :
     ∃ (p : ℕ → ℕ) (hp : StrictMono p), Clay.HasMass (run.refine p hp).hierarchy := by
   have := run.family.probability
   obtain ⟨p, hp, v, hv, hb⟩ := h
@@ -445,16 +458,23 @@ theorem hasMass_of_slabs {g : GaugeGroup} {B : Maxwell.Reference g} {run : Const
   have hm := hp.comp (run.refine p hp).increasing
   obtain ⟨W⟩ := L.ward
   obtain ⟨P⟩ := L.vacuumSectors
-  have hs := sparse_of_slabs run.family lattice.regular lattice.translate hm v hb
+  have hs := sparse_of_var run.family lattice.regular lattice.translate hm v hb
   obtain ⟨κ, A, hκ, hu⟩ := (Lat.sparse_iff_uniform _ L.reconstruction P hF hm L.pointwise hv).1 hs
   obtain ⟨m, hmm⟩ := hu (run.refine p hp).hierarchy.selected
   exact ⟨p, hp, (Clay.hasMass_iff L).2 ⟨κ, m, A, hκ, hmm⟩⟩
 
+/-- **Existence, the variance inequality and the slab bound give the Clay problem.** None of them is proved here. -/
+theorem clay_of_var (h : ∀ g : GaugeGroup, g.IsSimple → ∃ (B : Maxwell.Reference g) (run : Construction g),
+    run.Realizes B ∧ VarInequality run) : Clay.YangMillsExistenceAndMassGap := fun g hg => by
+  obtain ⟨B, run, hR, hb⟩ := h g hg
+  exact ⟨B, run, hR, hasMass_of_var hR hb⟩
+
 /-- **Existence, the patch inequality and the slab bound give the Clay problem.** None of them is proved here. -/
 theorem clay_of_slabs (h : ∀ g : GaugeGroup, g.IsSimple → ∃ (B : Maxwell.Reference g) (run : Construction g),
-    run.Realizes B ∧ SlabInequality run) : Clay.YangMillsExistenceAndMassGap := fun g hg => by
-  obtain ⟨B, run, hR, hb⟩ := h g hg
-  exact ⟨B, run, hR, hasMass_of_slabs hR hb⟩
+    run.Realizes B ∧ SlabInequality run) : Clay.YangMillsExistenceAndMassGap := clay_of_var fun g hg => by
+  obtain ⟨B, run, hR, p, hp, v, hv, hb⟩ := h g hg
+  have := run.family.probability
+  exact ⟨B, run, hR, p, hp, v, hv, var_of_slabs _ v _ hb⟩
 
 end YMGap.Slab
 end

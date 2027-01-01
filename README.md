@@ -61,6 +61,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    in time, which tests fewer functions. **`Mirror.mirror`**: if a reflection preserves the measure and fixes all links that the average of `f` over a
    region depends on, the square norm of that average is the correlation of `f` with its mirror image. This is meant for a region that is half of the
    periodic box. It does not give the bound for the thin slabs that the theorem needs, and it is not yet applied to the Wilson measure in Lean.
+19. **`Weight.clay_of_weighted`** (in `joint/`) In 16 and 18 the blocks of a patch may have weights that fall off towards its boundary. Sharp patches are the case of weights 0
+   and 1 (`Weight.weighted_of_patch`), so the hypothesis is weaker. The loss at the boundary is much smaller: for independent links and functions of one link, patches of 38
+   blocks per side are enough instead of 188 (`numerics/weights.py`). For spin chains the use of weights is due to Gosset and Mozgunov (2016). At weak coupling
+   the inequality is open in this form too.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -93,7 +97,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 18, 228 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 19, 230 modules
 
 ## Credit
 
