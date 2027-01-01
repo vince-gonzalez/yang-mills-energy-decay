@@ -72,13 +72,16 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    `A(2n) ≤ 2 exp(-m n) (exp(A(n)) - 1)`. So a gap in physical units on one spatial box, and a bound on the number at half the time that is small against the gap times the time,
    give the Clay statement. The bound need not be below `0.058`. The number at half the time is at most 64 times an ordinary box number (`sixty_four`), and the condition is
    equivalent to the box inequality. It is open at weak coupling.
+22. **`Bridge.gap_of_variance`, `Bridge.clay_of_long`** (in `joint/`) The patch inequality gives a gap. If it holds on lattices with fixed sides in space and infinitely many lengths in time, every
+   excited eigenvalue of the transfer matrix is below the top one by a factor per block that depends only on the block radius and the margin. With a bound on one box number, and existence,
+   this gives the Clay statement, without the slab bound of 18. The patch inequality and the bound on the number are open at weak coupling.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16 and the slab bound in 18 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16 and 22, the slab bound in 18 and the bound on the box number in 22 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -104,7 +107,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 21, 234 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 22, 238 modules
 
 ## Credit
 

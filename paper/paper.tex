@@ -27,8 +27,8 @@ in space and differ only in Euclidean time. No decay is assumed in space, for ot
 fields. We then carry the criterion to the Wilson lattice: exponential decay of one lattice two-point function, uniform in the
 cutoffs and in physical units, holds exactly when all vacua of the limit decay at one rate, and it implies the mass gap. We show that the mass is finite. We also join the
 criterion to the known reduction of the gap to partition functions on one finite box, and show that the gap follows if doubling the box lowers
-one number without a fixed point. A second route uses one measure: the gap follows from an inequality for variances, averaged over patches of bounded size, and a bound
-on the energy density seen from outside a slab in time. We prove the first at strong coupling only. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
+one number without a fixed point. A second route uses one measure: the gap follows from an inequality for variances, averaged over patches of bounded size, together with either a bound
+on one partition function number or a bound on the energy density seen from outside a slab in time. We prove the inequality for patches at strong coupling only. The proofs are formalized in Lean~4 on the definitions of \cite{OpenAI}. We do not prove the decay, so the existence
 of a mass gap remains open.
 \end{abstract}
 
@@ -471,7 +471,46 @@ Scale $f$ so that $\|f\|=\|A\|$. As in the proof of Theorem~\ref{slabs} below, l
 $\|f-\int f\|^2$ by the factor $\theta$, and it moves the support of $f$ by at most $q$ units. So $\int A\,T^kf\,d\mu=\int Af\,d\mu$, and the Cauchy--Schwarz inequality gives the claim.
 \end{proof}
 
-What is missing for the continuum is only the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. This is the second input. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
+\subsection*{From one rate to a gap}
+
+The same argument works on a periodic lattice with four different sides. Let the sides in space be fixed, and let the lattice be long in time. Then the decay in time can be read as a statement about the transfer matrix.
+
+\begin{theorem}[Long-Clock Theorem]\label{longclock}
+Fix $\beta\ge0$ and sides in space that are multiples of $D$. Suppose that the variance inequality of Theorem~\ref{variance} holds with one constant $K>0$ in place of $2/\min(\delta,1)$ on the lattices with these sides in space, for infinitely many lengths
+in time. Let $\mu_0>\mu_1\ge\dots$ be the eigenvalues of the transfer matrix on these sides, and $\theta$, $q$ as in Theorem~\ref{onerate}. Then
+\[ \frac{\mu_i}{\mu_0}\le\theta^{1/(2qD)}\qquad\text{for all }i\ne0 . \]
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal T$ be the transfer matrix, $e_i$ its orthonormal eigenfunctions and $a$ a real continuous function of one time slice, with $|a|\le M$. On the lattice with $T$ steps in time the expectation of $a$ at time $0$ times $a$ at time $t$ is
+$\operatorname{tr}(a\,\mathcal T^{t}a\,\mathcal T^{T-t})/\operatorname{tr}\mathcal T^{T}$. The largest eigenvalue is simple, so for $T\to\infty$ it tends to $\langle ae_0,\mathcal T^{t}ae_0\rangle/\mu_0^{t}$. Likewise the product of the two single expectations tends to
+$\langle e_0,ae_0\rangle^2$. By Theorem~\ref{onerate}, on these lattices, the difference is at most $M^2\theta^{k/2}$ if $t=kqD+1$. It is a sum of terms that are not negative, so
+\[ (\mu_i/\mu_0)^{kqD+1}\,|\langle e_i,ae_0\rangle|^2\le M^2\theta^{k/2}\qquad\text{for all }k . \]
+If $\langle e_i,ae_0\rangle\ne0$ for one $a$, then $k\to\infty$ gives the claim. Such an $a$ exists: $e_0$ is bounded and not zero almost everywhere, so $\bar e_0e_i$ is a function in $L^2$ that is not zero, and the continuous functions are dense.
+\end{proof}
+
+With Theorem~\ref{half} this leads to the continuum without any bound on the energy density.
+
+\begin{theorem}[Long-Clock Criterion]\label{longpatch}
+Let a theory as in \cite{OpenAI} exist for every compact simple gauge group. Suppose that for each there are $\ell,\delta>0$ and $R\ge1$, $S$ such that, for infinitely many periods and, for each of them, infinitely many meshes $a$, there are $n\ge128$ and $D$ with $2an\le\ell$,
+where $D$ divides $4n$, for which
+\begin{enumerate}
+\item the inequality (\ref{weighted}) holds with margin $\delta$ on the lattices with sides $4n$ in space, for infinitely many lengths in time, and
+\item $64\,A_n+4\le\dfrac{n}{D}\cdot\dfrac{|\log\theta|}{2q}$, where $A_n$ is the number at time $n$ with sides $2n$ in space.
+\end{enumerate}
+Then a theory with a mass gap exists for every compact simple gauge group.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{longclock} gives a gap $m=|\log\theta|/(2qD)$ on the sides $4n$. By Proposition~\ref{sixtyfour} the number at time $n$ on these sides is at most $64A_n$. So Theorem~\ref{half} applies, the box of length $2n$ passes, and Theorem~\ref{join} gives the gap.
+\end{proof}
+
+Both conditions are open at weak coupling. In (2) the right side is a fixed number times the number $n/D$ of blocks. That number is very small: about $3\cdot10^{-14}$ for $R=1$ and $\delta\ge1$. So the box must have at least $10^{14}$ blocks in each direction. This is allowed, since
+$\ell$ may be any number that does not depend on the mesh, but we made no attempt at a good constant.
+
+\subsection*{A bound seen from outside a slab}
+
+The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
 from that of $x$ by at most $R$ units.
 
 \begin{theorem}[Slab Criterion]\label{slabs}
@@ -569,6 +608,8 @@ Theorem \ref{half} & \lean{half_time}, \lean{passes}\\
 Proposition \ref{sixtyfour} & \lean{sixty_four}\\
 Theorem \ref{gapbox} & \lean{gap_iff_box}, \lean{clay_of_gap}\\
 Theorem \ref{onerate} & \lean{one_rate}, \lean{rate_of_weighted}\\
+Theorem \ref{longclock} & \lean{excited_of_variance}, \lean{gap_of_variance}\\
+Theorem \ref{longpatch} & \lean{clay_of_long}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

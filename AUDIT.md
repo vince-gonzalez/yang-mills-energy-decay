@@ -78,10 +78,13 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    `A(n) + 4 ≤ κ a n` for the box number at time `n` (`a` is the mesh), give the box inequality and so the Clay statement. `A(n)` is at most 64 times the ordinary number of the box of side `n`.
    The condition is equivalent to the box inequality, so it is a new form of the open problem and not a weaker problem.
 
-**A way around the second hypothesis.** By 12 the bound seen from outside a slab can be replaced by a bound on one box number, which need not be small. What is still argued by hand, not in Lean, is the
-step from the variance inequality to the gap: if the inequality holds with one constant on lattices of spatial side `4n` and every length in time, then by 11 the correlations of functions of one time slice
-decay at a rate that does not depend on the length in time, and in the limit of infinite length this bounds the second eigenvalue of the transfer matrix. The lattices in 11 are cubic, so 11 has to be proved for unequal
-sides first. Two inputs stay open at weak coupling: the variance inequality on these lattices, and the bound on the box number.
+13. **The patch inequality gives a gap** (`Bridge.gap_of_variance`, `Bridge.clay_of_long`). If the variance inequality holds with one constant on lattices with fixed sides in space and infinitely many
+   lengths in time, the transfer matrix on these sides has a gap, at a rate per block that depends only on the block radius and the constant. With 12 this replaces the bound seen from outside a slab by a
+   bound on one box number. The whole step is in Lean, for lattices with four different sides (`Stretch`), the trace formula for two times (`TwoTime`) and the limit of infinite time (`LongTime`).
+
+**What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. And the constant is very small: for block radius 1 and margin 1 the rate is about 3e-14 per block, so the box must
+have at least 1e14 blocks per side, whatever the box number is. The physical size of the box may be any fixed length, so the statement is not empty for that reason, but the constant is useless for a computation. Two inputs stay open at weak
+coupling: the patch inequality on these lattices, and the bound on the box number.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
