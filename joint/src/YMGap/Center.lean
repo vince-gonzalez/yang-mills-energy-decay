@@ -13,8 +13,8 @@ namespace YMGap.Center
 variable {d : ℕ} {G : UGroup d} {S : Fin 3 → ℕ} [∀ k, NeZero (S k)] {β : ℝ}
 
 section Center
-/-- Multiply every link in direction `i` which starts at the plane `y i = 0` by `z`. -/
-def center (i : Fin 3) (z : G.carrier) (V : SConfigG G S) : SConfigG G S := fun e => (if e.2 = i ∧ e.1 e.2 = 0 then z else 1) * V e
+/-- Multiply every link in direction `i` which starts at the last plane `y i = -1` by `z`. -/
+def center (i : Fin 3) (z : G.carrier) (V : SConfigG G S) : SConfigG G S := fun e => (if e.2 = i ∧ e.1 e.2 = -1 then z else 1) * V e
 
 lemma four_cancel {H : Type*} [Group H] {z w : H} (hz : ∀ g, z * g = g * z) (hw : ∀ g, w * g = g * w) (a b c e : H) :
     z * a * (w * b) * (z * c)⁻¹ * (w * e)⁻¹ = a * b * c⁻¹ * e⁻¹ := by
@@ -48,8 +48,8 @@ lemma center_sHol (V : SConfigG G S) (q : SPlaq S) : sHol (center i z V) q = sHo
 include hz in
 lemma center_tTerm (V V' : SConfigG G S) (W : TConfigG G S) (e : SLink S) : tTerm (center i z V) (center i z V') W e = tTerm V V' W e := by
   unfold tTerm center
-  have h := ite_central hz (e.2 = i ∧ e.1 e.2 = 0)
-  set w : G.carrier := if e.2 = i ∧ e.1 e.2 = 0 then z else 1
+  have h := ite_central hz (e.2 = i ∧ e.1 e.2 = -1)
+  set w : G.carrier := if e.2 = i ∧ e.1 e.2 = -1 then z else 1
   have := four_cancel (z := w) (w := 1) h (fun g => by rw [one_mul, mul_one]) (W e.1 * V' e) (W (sshift e.1 e.2))⁻¹ (V e) 1
   have g : W e.1 * (w * V' e) * (W (sshift e.1 e.2))⁻¹ * (w * V e)⁻¹ = W e.1 * V' e * (W (sshift e.1 e.2))⁻¹ * (V e)⁻¹ := by
     have a : W e.1 * (w * V' e) = w * (W e.1 * V' e) := by rw [← mul_assoc, ← h, mul_assoc]

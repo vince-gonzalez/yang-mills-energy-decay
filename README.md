@@ -97,6 +97,12 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 28. **`Ladder.ladder_sum`, `Ladder.rows_of_scales`** (in `joint/`) A way to the inequality for rows that does not use the worst ends. If the functions of the field split into scales, with constants `a < b` for the slowest
     scale and for the others, and with relative couplings `ε_j`, the constant becomes at least `a (1 - b/(b-a) Σ ε_j²)`, for any number of scales. The splitting and the bound on the sum are hypotheses and are not proved for a gauge field.
     In a small spin model the coupling is proportional to the interaction (`numerics/ladder.py`).
+29. **`Stairs.var_sum`, `Stairs.rows_of_stairs`** (in `joint/`) The splitting itself can be built: for any growing chain of sets of links, what each set adds to the last one gives orthogonal parts of a function of the gauge field, and the
+    variances add. If each part has the constant `a` and the matrix of couplings between the parts has a weighted row sum `ρ < 1`, the inequality for rows holds with the constant `1/(a (1 - ρ))`, for any number of scales. The sum of all couplings
+    does not enter. The constant `a` and the bound on `ρ` are hypotheses. In a free field (`numerics/staircase.py`) averages over cells keep `ρ < 1` on the lattices tried, and values on sublattices do not.
+30. **`Surface.toll_sq`, `Surface.surface`, `Surface.surface_untwisted`** (in `joint/`) Let `z` be an element of the center with `z z = 1`, such as `-1` in SU(2), and `D(t,r)` the cost `Z - Z_z` of a twist in a plane with sides `t`, `r`, for fixed sides across the plane.
+    Twice a side squares the cost: `D(2t,r) ≤ D(t,r)²/2` for even `t`. So after `k` doublings of both sides of a square of side `T` the cost relative to the box is at most `2 q^(4^k)`, where `q` is read from boxes with sides `T` and `2T`. This is an
+    area law if `q < 1`. It is enough that `Z(T,T)² Z(2T,T) < 2 Z(2T,2T)`, which needs no twisted box. The sides across the plane are fixed, and nothing is said about how the rate depends on them. This dependence is the open part of confinement.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -129,7 +135,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 28, 251 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 30, 257 modules
 
 ## Credit
 

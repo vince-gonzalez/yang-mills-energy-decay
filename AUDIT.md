@@ -109,6 +109,19 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **What is missing.** No such splitting is constructed for a gauge field. In a spin model with two scales (`numerics/ladder.py`) `ε` is proportional to the interaction `g`. If this also holds for the running coupling, `ε_j²` is of the order `1/j`, and its sum grows like the logarithm
    of the number of scales. So the plain splitting would just fail, and one needs scales with a smaller coupling, such as `g_j²`. This estimate is heuristic.
 
+20. **The splitting can be built** (`Stairs.var_sum`, `Stairs.rows_of_stairs`). Take sets of links `Λ_0 ⊆ … ⊆ Λ_M`, where the last is the whole lattice. The differences of the averages given `Λ_j` are orthogonal, and the variance is the sum over them. If each difference has the constant
+   `a` and `Σ_j ε_ij q_j ≤ ρ q_i` with positive weights `q` and `ρ < 1`, where `ε_ij` is the relative coupling of the energies of two parts, the row inequality holds with `1/(a(1-ρ))`. In 19 the sum of `ε_j²` over all scales had to be small. Here only a row sum matters, so the
+   logarithm in 19 is not an obstacle if the coupling falls off with the distance of the scales.
+   **What is missing.** Neither `a` nor `ρ` is bounded for a gauge field. For a free field (`numerics/staircase.py`, calculated) the values on sublattices, which correspond to sets of links, have row sums above 1. Averages over cells have row sums below 1 up to 128 points in one
+   dimension and 32 in two, but the sums still grow slowly and the couplings do not fall off with the distance. So sets of links are probably the wrong scales, and the theorem would be needed for averages.
+
+21. **Area law at a fixed cross-section** (`Surface.toll_sq`, `Surface.surface`, `Surface.surface_untwisted`). Let `Z(t,r)` be the box with sides `t`, `r` in a plane and `c`, `d ≥ 2` across it, and `D = Z - Z_z` the cost of a twist `z`, central with `z z = 1`. Then `0 ≤ D(t,r) = D(r,t)` and
+   `D(2t,r) ≤ D(t,r)²/2` for even `t`. With `q = D(T,T) Z(2T,T) Z(T,T) / (2 Z(2T,2T))` and `L = 2^k T` it follows that `D(L,L) ≤ 2 q^((L/T)²) Z(L,L)`. Since `D ≤ Z`, `q < 1` follows from `Z(T,T)² Z(2T,T) < 2 Z(2T,2T)`.
+   **What it does not say.** `c` and `d` are fixed. The rate `-log q / T²` may go to zero when they grow. The proof uses only the center element and positivity, so it holds for U(1) with `z = -1` too, where there is no confinement at weak coupling in four dimensions. So a bound
+   that is uniform in the cross-section needs a property that separates SU(2) from U(1).
+   **On the proof for SU(2)** (Tomboulis, arXiv:0707.2179). There the twisted and the untwisted box are replaced by coarser ones with parameters, and the last step needs one value of the parameter that serves both. Ito and Seiler (arXiv:0803.3019, section 3.2) show that the existence of
+   this value is not proved, and that the same argument would seem to work for U(1). We do not close this gap. The theorem here avoids the step, at the price of the fixed cross-section. Inequalities from reflection positivity for twisted boxes are known, and we do not claim that the squaring is new.
+
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
 
@@ -160,7 +173,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 251 of 251 modules. The first 223 were built from empty; the later 28 were added to the same folder as they were written.
+- the joined proof in `joint/`: 257 of 257 modules. The first 223 were built from empty; the later 34 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

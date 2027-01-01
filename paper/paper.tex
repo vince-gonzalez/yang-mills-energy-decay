@@ -635,6 +635,43 @@ Independent scales have $\varepsilon_j=0$, which explains the free field. The nu
 (\texttt{numerics/ladder.py}) $\varepsilon$ is proportional to the interaction. If this holds with the running coupling, $\varepsilon_j^2$ is of order $1/j$ and the sum grows like the logarithm of the number of scales. So the plain splitting would just fail, and a splitting with $\varepsilon_j$ of the order
 of the square of the coupling would be enough. This is a heuristic estimate.
 
+A splitting can be built from sets of links. Let $\Lambda_0\subset\dots\subset\Lambda_M$ be sets of links, where $\Lambda_M$ is the whole lattice, let $P_j$ be the average given the links in $\Lambda_j$, and put $f_0=P_0f$, $f_j=P_jf-P_{j-1}f$. Let $\mathcal E(f,g)$ be the real bilinear form
+with $\mathcal E(f,f)=\mathcal E(f)$.
+
+\begin{theorem}[Staircase Theorem]\label{stairs}
+$\operatorname{Var}f=\sum_j\operatorname{Var}f_j$. Suppose that $a\operatorname{Var}f_j\le\mathcal E(f_j)$ and $-\mathcal E(f_i,f_j)\le\varepsilon_{ij}\mathcal E(f_i)^{1/2}\mathcal E(f_j)^{1/2}$ for all $f$ and $i\ne j$, with a symmetric matrix $\varepsilon_{ij}\ge0$, and that
+$\sum_j\varepsilon_{ij}q_j\le\rho q_i$ for some $q_i>0$ and $\rho<1$. Then (\ref{rowvar}) holds with $K=1/(a(1-\rho))$.
+\end{theorem}
+
+\begin{proof}
+$P_iP_j=P_{\min(i,j)}$, and the $P_j$ are symmetric. So the parts are orthogonal. By the Schur test $\sum_{i\ne j}\varepsilon_{ij}x_ix_j\le\rho\sum_ix_i^2$. With $x_i=\mathcal E(f_i)^{1/2}$ this gives $\mathcal E(f)\ge(1-\rho)\sum_i\mathcal E(f_i)\ge a(1-\rho)\operatorname{Var}f$.
+\end{proof}
+
+Only a row sum has to be small, and not the sum over all scales. The bounds on $a$ and $\rho$ are open. In a free field (\texttt{numerics/staircase.py}) the values on sublattices have $\rho>1$. Averages over cells have $\rho<1$ on the lattices we tried, but $\rho$ still grows slowly there.
+So averages seem to be better scales than sets of links.
+
+\subsection*{The cost of a twist}
+Let $z$ be an element of the center of $G$ with $z^2=1$, such as $-1$ in $SU(2)$. Consider boxes with sides $t,r$ in a plane and fixed sides $c,d\ge2$ across it. Let $Z(t,r)$ be the partition function, $Z_z(t,r)$ the one where each plaquette of this plane with a fixed position in the plane is multiplied
+by $z$, and $D=Z-Z_z$.
+
+\begin{theorem}[Surface Theorem]\label{surface}
+\begin{enumerate}
+\item $0\le D(t,r)=D(r,t)$ and $D(2t,r)\le\frac12D(t,r)^2$ for even $t\ge2$ and $r\ge2$.
+\item Let $T\ge2$ be even, $L=2^kT$ and $q=\dfrac{D(T,T)Z(T,T)Z(2T,T)}{2Z(2T,2T)}$. Then $D(L,L)\le2q^{(L/T)^2}Z(L,L)$.
+\item If $Z(T,T)^2Z(2T,T)\le2\theta Z(2T,2T)$, then $Z_z(L,L)\ge(1-2\theta^{(L/T)^2})Z(L,L)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $c$ be the map of Theorem~\ref{twist} and $o_t(x,y)=\frac12(k_t(x,y)-k_t(cx,y))$ the odd part of the kernel of $t$ steps. Then $D(t,r)=2\int o_t(x,x)dx$, and $\int o_s(x,w)o_s(y,w)dw=o_{2s}(x,y)$. So for even $t$ the kernel $o_t$ is positive, $o_t(x,w)^2\le o_t(x,x)o_t(w,w)$, and
+$\int o_{2t}(x,x)dx=\iint o_t(x,w)^2dw\,dx\le(\int o_t(x,x)dx)^2$. The exchange of the two sides maps the twist to $z^{-1}=z$. For (2) use (1) $k$ times in each direction to get $\frac12D(L,L)\le(\frac12D(T,T))^{(L/T)^2}$. With the top eigenvalue $\mu_0$ of one step,
+$Z(2T,r)\le\mu_0^TZ(T,r)$ and $\mu_0^L\le Z(L,r)\le Z(T,r)^{L/T}$. Used in both directions, this bounds $Z(L,L)$ from below by the power $(L/T)^2$ of $Z(2T,2T)/(Z(2T,T)Z(T,T))$. For (3) use $D\le Z$.
+\end{proof}
+
+If $q<1$ this is an area law, and finitely many boxes decide it. The sides $c,d$ are fixed, and the rate may go to zero when they grow. The proof also applies to $U(1)$ with $z=-1$, which does not confine at weak coupling in four dimensions. So a rate which is uniform in the cross-section needs a property that separates
+$SU(2)$ from $U(1)$. In \cite{Tomboulis} the last step needs one value of a parameter that serves the twisted and the untwisted box. By \cite{ItoSeiler} its existence is not proved, and the argument would seem to work for $U(1)$ too. We do not close this gap. Inequalities for twisted boxes from reflection
+positivity are known, and we do not claim that (1) is new.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -745,6 +782,8 @@ Theorem \ref{washout} & \lean{rows_of_gap}, \lean{rows_exist}\\
 Theorem \ref{exchange} & \lean{mean_cost}, \lean{test_of_worst}\\
 Theorem \ref{twist} & \lean{twist_bound}, \lean{center_free}\\
 Theorem \ref{ladder} & \lean{ladder_sum}, \lean{rows_of_scales}\\
+Theorem \ref{stairs} & \lean{var_sum}, \lean{rows_of_stairs}\\
+Theorem \ref{surface} & \lean{toll_sq}, \lean{surface}, \lean{surface_untwisted}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
