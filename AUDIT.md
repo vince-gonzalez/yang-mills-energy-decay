@@ -71,6 +71,18 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    slabs of fixed thickness in a large box, which the theorem needs, the bound is open.
 10. **A weaker first hypothesis** (`Weight.clay_of_weighted`). The blocks of a patch may have weights that fall off towards the boundary. Sharp patches are a special case
    (`Weight.weighted_of_patch`). The idea is from Gosset and Mozgunov for spin chains (2016). The inequality is open at weak coupling.
+11. **One rate for the whole lattice** (`Rate.one_rate`). The patch inequality alone gives exponential decay of all `L²` functions separated in time, at a rate per unit of length that
+   does not depend on the mesh, the coupling, the period or the group. The second hypothesis is needed only to pass to the continuum.
+
+**A way around the second hypothesis (argued by hand, not in Lean, not refereed).** Suppose that the variance inequality holds with one constant on lattices of spatial side `p` and every length in time, and that
+the box number `2 log Z(p) - log Z(2p)`, at spatial side `p`, is at most some constant `K`, which need not be small. Then some vacuum of the continuum theory should have a mass gap:
+
+- By 11, for a long time direction, the transfer matrix at spatial side `p` has a gap `γ` that does not depend on the mesh.
+- The part of the two-point function of the energy density that comes from the ground state then decays like `exp(-γ n)`, with a constant bounded by the two-point function at one unit of time.
+- The box number bounds `Tr exp(-pH)` by `exp K` (`H` with ground energy 0). So the ground state is at most `exp K` times the periodic state, as a form on functions of positive time.
+- This passes to the limit. The ground state becomes an average over the vacua with a bounded weight, and the vacua with positive weight inherit the decay.
+
+To be checked: the last step for the unbounded fields of OpenAI's construction, and that the theory may be taken in one of these vacua.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.

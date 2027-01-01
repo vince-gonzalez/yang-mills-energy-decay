@@ -47,7 +47,7 @@ the axis $3$ is Euclidean time. We say that $T$ has a \emph{mass gap} if there i
 Write $S(\tau)=\langle \theta_{33}(0,0)\,\theta_{33}(0,\tau)\rangle$ for $\tau>0$, where the first entry of each point is its
 position in space.
 
-\begin{theorem}\label{main}
+\begin{theorem}[One-Clock Theorem]\label{main}
 The following are equivalent.
 \begin{enumerate}
 \item[(a)] $T$ has a mass gap.
@@ -74,7 +74,7 @@ one exists. Let $G_{N,L}(n)$ be the Wilson expectation of $v$ at the origin time
 index $N$ and volume index $L$. In \cite{OpenAI} the mesh goes to zero first, along a prescribed sequence of couplings, and then the box
 grows. The limit is an average over vacua, and $T$ is one of them.
 
-\begin{theorem}\label{lattice}
+\begin{theorem}[One-Clock Theorem on the lattice]\label{lattice}
 The following are equivalent.
 \begin{enumerate}
 \item[(i)] There are $\kappa>0$, $B$ and numbers $c_{N,L}$ such that for each $n\ge1$, for all large $L$ and then all large $N$,
@@ -89,7 +89,7 @@ Each of them implies that $T$ has a mass gap.
 
 The mass is also finite, with no assumption of decay.
 
-\begin{theorem}\label{finite}
+\begin{theorem}[Mass Ceiling]\label{finite}
 There is $M>0$ with $E(\{0<p_3<M\})\ne0$.
 \end{theorem}
 
@@ -307,7 +307,7 @@ The hypothesis of Theorem~\ref{join} is open at weak coupling.
 
 \subsection*{The box cannot be small}
 
-\begin{theorem}\label{small}
+\begin{theorem}[Small Boxes Fail]\label{small}
 For a theory of \cite{OpenAI} there is $\ell_0>0$ such that for all large periods and, at each of them, all fine enough meshes $a$, every box with $L\ge256$ and $aL\le\ell_0$ has
 \[ 2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)>0.058 . \]
 \end{theorem}
@@ -321,7 +321,7 @@ on $j$. This holds for every $j$, against Theorem~\ref{finite}.
 
 So the hypothesis of Theorem~\ref{join} concerns a definite physical size. It cannot be reached at short distances, where the running coupling is small.
 
-\begin{proposition}\label{level}
+\begin{proposition}[Level-Free Principle]\label{level}
 For a theory of \cite{OpenAI} and $0<\delta\le0.058$, the hypothesis of Theorem~\ref{join} with $\delta$ in place of $0.058$ is equivalent to the hypothesis itself.
 \end{proposition}
 
@@ -337,7 +337,7 @@ So the level is not the difficulty. What is missing is any bound below the level
 Write $\Phi_\beta(L)=2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)$ for the box number. It is not negative, and it is small when one state
 dominates.
 
-\begin{theorem}\label{step}
+\begin{theorem}[Doubling Criterion]\label{step}
 Let $\ell>0$, $K$ be numbers and $\sigma$ a continuous function on $[0.058,K]$ with $\sigma(u)<u$. Suppose that for infinitely many
 periods and, for each of them, infinitely many meshes $a$ there is $L\ge256$ with $aL\le\ell$ and $\Phi_\beta(L)\le K$, such that for every
 $L'=2^jL$, $j\ge0$,
@@ -391,7 +391,7 @@ number of patches which contain both $b$ and $v$, and let $d$ be a number with $
 \sum_s\Bigl\|\sum_{b\in A_s}Q_bf\Bigr\|^2\ \ge\ \varepsilon\sum_s\sum_{b\in A_s}\|Q_bf\|^2\quad\text{for all continuous }f,\qquad \varepsilon\ge\frac da+\delta .
 \end{equation}
 
-\begin{theorem}\label{variance}
+\begin{theorem}[Patch Theorem]\label{variance}
 Let $R\ge1$. If (\ref{patch}) holds, then for every continuous $F$ and all continuous $F_b$ which do not depend on the links in $B_b$,
 \[ \Bigl\|F-\int F\,d\mu\Bigr\|^2\le\frac{2}{\min(\delta,1)}\sum_b\|F-F_b\|^2 . \]
 \end{theorem}
@@ -406,8 +406,8 @@ So $H$ has no spectrum between $0$ and $\delta$. Its kernel consists of the func
 is positive, so these are the constants. Finally $\|Q_bF\|\le\|F-F_b\|$, because $E_bF$ is the best approximation of $F$ by functions of the links outside $B_b$.
 \end{proof}
 
-\begin{remark}\label{weights}
-The boxes of a patch may have weights. Let $c_{s,b}$ be real numbers, not zero for at most $S$ boxes $b$ of each $s$, put $W(b,v)=\sum_sc_{s,b}c_{s,v}$, and suppose that $W(b,b)=a$ for all $b$. Let
+\begin{remark}[Feathered patches]\label{weights}
+The boxes of a patch may have weights which fall off towards its edge, like a feather. Let $c_{s,b}$ be real numbers, not zero for at most $S$ boxes $b$ of each $s$, put $W(b,v)=\sum_sc_{s,b}c_{s,v}$, and suppose that $W(b,b)=a$ for all $b$. Let
 $\sum_v(a-W(b,v))\le d$ over the neighbours $v$ of $b$. If
 \begin{equation}\label{weighted}
 \sum_s\Bigl\|\sum_bc_{s,b}Q_bf\Bigr\|^2\ge\varepsilon\,a\sum_b\|Q_bf\|^2\quad\text{for all continuous }f,\qquad\varepsilon\ge\frac da+\delta,
@@ -417,10 +417,26 @@ weights are used in \cite{GM}. With sharp patches of $n$ boxes per side the rela
 independent links and functions of one link, patches with a product of sines as weights satisfy (\ref{weighted}) from $n=38$ on, and sharp patches from $n=188$ on. This is a calculation for the simplest case and not a bound for other functions.
 \end{remark}
 
-The second input concerns the field. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
+The patch inequality alone settles the decay of all lattice observables.
+
+\begin{theorem}[One-Rate Theorem]\label{onerate}
+Let $R\ge1$ and suppose that (\ref{patch}) or (\ref{weighted}) holds on a periodic lattice with margin $\delta$. Put $K=2/\min(\delta,1)$, $G=(4R+7)^4$, $\theta=KG^2/(1+KG^2)<1$ and $q=(G+1)(2R+1)$. Let $f$ depend only on
+links at distance at most $h$ in time from some site, and let $A$ depend only on links at distance more than $h+kq$ units. Then
+\[ \Bigl|\int Af\,d\mu-\int A\,d\mu\int f\,d\mu\Bigr|\le\|A\|\,\|f\|\,\theta^{k/2} . \]
+\end{theorem}
+
+The rate depends on $R$ and $\delta$ only. It does not depend on the mesh, the coupling, the period, the gauge group, or the functions. So with the patch inequality all observables of the lattice theory decay at one
+physical rate, and no other hypothesis is needed for that.
+
+\begin{proof}
+Scale $f$ so that $\|f\|=\|A\|$. As in the proof of Theorem~\ref{slabs} below, let $T$ be the product of the averages over the boxes, sorted into at most $G+1$ classes without neighbours. By Theorem~\ref{variance} it shrinks
+$\|f-\int f\|^2$ by the factor $\theta$, and it moves the support of $f$ by at most $q$ units. So $\int A\,T^kf\,d\mu=\int Af\,d\mu$, and the Cauchy--Schwarz inequality gives the claim.
+\end{proof}
+
+What is missing for the continuum is only the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. This is the second input. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
 from that of $x$ by at most $R$ units.
 
-\begin{theorem}\label{slabs}
+\begin{theorem}[Slab Criterion]\label{slabs}
 Let a theory as in \cite{OpenAI} exist for every compact simple gauge group. Suppose that for each there are $R,S,K$ and $\delta>0$ such that, for infinitely many periods and, for each of them,
 infinitely many meshes,
 \begin{enumerate}
@@ -440,7 +456,7 @@ correlation decays exponentially in the time between the two places, and Theorem
 Condition (2) says that the field has a bounded norm when it is seen from outside the slab. It is not automatic: the norm of $v$ itself diverges when the mesh goes to
 zero. In one case the norm is a two-point function.
 
-\begin{proposition}\label{mirror}
+\begin{proposition}[Mirror Identity]\label{mirror}
 Let $\vartheta$ be a map of the configurations which preserves $\mu$. Let $B$ be a set of links and $E$ the average over $B$. Suppose that $\vartheta$ fixes all links on which $Ef$ depends,
 and that $f\circ\vartheta$ does not depend on the links in $B$. Then $\int f\,\overline{f\circ\vartheta}\,d\mu=\|Ef\|^2$.
 \end{proposition}
@@ -511,6 +527,7 @@ Theorem \ref{small} & \lean{small_boxes_fail}\\
 Proposition \ref{level} & \lean{level_free}\\
 Theorem \ref{variance} & \lean{variance_of_patch}\\
 Remark \ref{weights} & \lean{variance_of_weighted}, \lean{weighted_of_patch}\\
+Theorem \ref{onerate} & \lean{one_rate}, \lean{rate_of_weighted}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

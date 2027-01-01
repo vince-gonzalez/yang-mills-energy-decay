@@ -65,6 +65,9 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    and 1 (`Weight.weighted_of_patch`), so the hypothesis is weaker. The loss at the boundary is much smaller: for independent links and functions of one link, patches of 38
    blocks per side are enough instead of 188 (`numerics/weights.py`). For spin chains the use of weights is due to Gosset and Mozgunov (2016). At weak coupling
    the inequality is open in this form too.
+20. **`Rate.one_rate`, `Rate.rate_of_weighted`** (in `joint/`) The patch inequality alone gives exponential decay for any two functions of the links that are separated in time, in
+   the `L²` norm. The rate per unit of length depends only on the block radius and the margin: not on the mesh, the coupling, the period, the group or the functions. The
+   slab bound of 18 is needed only because the norm of the energy density grows without bound when the mesh goes to zero.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -97,7 +100,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 19, 230 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 20, 231 modules
 
 ## Credit
 
