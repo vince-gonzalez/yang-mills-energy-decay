@@ -85,14 +85,19 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
 14. **Blocks in single file** (`Rows.gap_of_rows`, `Rows.clay_of_rows`). In 13 a block may be a whole slab in time. The open inequality is then about a chain of blocks on a circle. It follows from the inequality for
    boxes with the constant times the number of boxes in a slab (`Rows.rows_of_boxes`), which does not depend on the mesh if the box has a bounded number of blocks.
 
+15. **A gap does not give the inequality in general** (`Maze.maze`). For every window length and every `ε > 0` there is a symmetric positive random walk on a finite set whose eigenvalues other than the top one are at most `ε`,
+   and for which the variance inequality over windows fails with every constant on every long circle. The walk moves in a space with many directions. In a short window the two ends fix the steps, so what a closed walk has
+   added up along one direction cannot be changed in any window. By continuity (not in Lean) a walk with strictly positive steps has the inequality only with a constant as large as one likes, for the same bound on the gap. So no
+   constant can depend on the gap and the window alone. This is no counterexample for a gauge theory, and it does not touch 13 and 14, which use the other direction. It means that the inequality may be harder than the gap.
+
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
 
 **What two solvable models say** (`numerics/rows_free.py`, calculated, not proved). For free modes the constant in the inequality for rows is set by the slowest mode. It stays bounded when the mesh goes to zero, and fast modes do not
-make it worse. For two states with a barrier it grows when the gap closes. So the inequality for rows has no extra difficulty from short distances in these models, and we expect it to be about as hard as the gap of one box. It is not a way around that question.
+make it worse. For two states with a barrier it grows when the gap closes. So the inequality for rows has no extra difficulty from short distances in these models. It is not a way around the gap of one box, and by 15 it may ask for more than that gap.
 
 **Two small SU(2) gauge models** (`numerics/rows_su2.py`, calculated, not proved): one plaquette, and the periodic box with one site and two directions, both with continuous time. With the block length measured in units of the inverse gap, the constant was within 17 percent
-of that of a free mode in all cases tried, from strong to weak coupling (`g²` from 8 to 0.1 for the plaquette, 8 to 0.7 for the periodic box). On the periodic box all functions were tested only for blocks of one inverse gap and `g²` from 8 to 2, and only sums over times elsewhere. So the constant followed the gap and nothing else. But the gap
+of that of a free mode in all cases tried, from strong to weak coupling (`g²` from 8 to 0.1 for the plaquette, 8 to 0.7 for the periodic box). On the periodic box all functions were tested only for blocks of one inverse gap and `g²` from 8 to 2, and only sums over times elsewhere. So in these models the constant followed the gap. By 15 this is not a general fact. But the gap
 of the periodic box itself falls from 2.9 to 0.08 between `g² = 8` and `g² = 1`. That is the real difficulty, and it is why the box must be large. These models have one site or one plaquette, in 2+1 dimensions, and only functions of gauge-invariant slices were tested. They say nothing about large boxes or the continuum.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
@@ -136,7 +141,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 240 of 240 modules. The first 223 were built from empty; the later 17 were added to the same folder as they were written.
+- the joined proof in `joint/`: 241 of 241 modules. The first 223 were built from empty; the later 18 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

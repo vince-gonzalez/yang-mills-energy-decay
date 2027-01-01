@@ -549,7 +549,23 @@ For $R=1$ and $\delta\ge1$ we have $\rho\approx6.8\cdot10^{-4}$, so about $6\cdo
 
 The inequality (\ref{rowvar}) is open at weak coupling. In two models it can be computed exactly (\texttt{numerics/rows\_free.py}). For a free mode with frequency $w$ per block and $R=1$, the constant $K$ stays bounded when the steps in time get finer. It is about $2/w^2$ for small $w$ and tends to $1/2$ for large $w$. Many independent modes have
 the largest of their constants. So in the free theory only the slowest mode matters, and the number of fast modes, which grows when the mesh goes to zero, does not. For a chain with two states and a barrier between them, $K$ also grows when the gap closes. In both models the constant did not depend on the length in time. In two small SU(2) gauge models with continuous time, one plaquette and the periodic box with one site and two directions in space (\texttt{numerics/rows\_su2.py}), $K$ was within $17$ percent of the value of a free mode with the same gap in all cases
-tried, when the block length is measured in units of the inverse gap. The gap of that periodic box itself becomes small at weak coupling. These are calculations in models. They suggest that (\ref{rowvar}) is as hard as the gap of one box, and they say nothing about the slowest mode of the gauge theory in a large box, which is the question.
+tried, when the block length is measured in units of the inverse gap. The gap of that periodic box itself becomes small at weak coupling. These are calculations in models. In them the constant follows the gap of one box. They say nothing about the slowest mode of the gauge theory in a large box, which is the question.
+
+A gap alone does not give (\ref{rowvar}). For a symmetric stochastic matrix $k$ on a finite set $V$ give the closed walks $x\in V^{\mathbb Z/n}$ the weight $\prod_tk(x_t,x_{t+1})$.
+
+\begin{theorem}[Maze Theorem]\label{maze}
+For all $N\ge1$ and $\varepsilon>0$ there is a symmetric, positive semidefinite stochastic matrix $k$ on a finite set $V$, with all eigenvalues except the top one at most $\varepsilon$, such that for every $n>2(N+1)$ there are a function $F$ of the closed walks and
+functions $F_t$ that do not depend on $x_t,\dots,x_{t+N-1}$ with $F=F_t$ on all walks of positive weight, for all $t$, while $F$ is not constant on them. So the variance inequality over windows of length $N$ fails for $F$ with every constant.
+\end{theorem}
+
+\begin{proof}
+Let $s=2(N+1)$, let $p>s$ be a prime and $V=\mathbb F_p^s$. A step adds $a\,(1,i,\dots,i^{s-1})$ with $i,a\in\mathbb F_p$ uniform. Any $s$ of these directions with different $i$ are independent (Vandermonde). If $s$ steps use different $i$, their sum is uniform. This fails with probability at most $s^2/p$, so
+$|\lambda|^s\le s^2/p$ for every other eigenvalue $\lambda$. Let $T_i(x)$ be the sum of the coefficients $a$ of a closed walk in direction $i$. If two closed walks agree outside a window of length $N$, they differ in at most $N+1$ steps, so the difference of their $T$ is a relation between at most $2(N+1)=s$
+directions and is zero. There are $s+1$ dependent directions, and they give a closed walk with $T\ne0$. Take for $F$ the indicator of $T_i\ne0$ for a suitable $i$.
+\end{proof}
+
+Mixing in a little of the uniform matrix makes all steps possible. Then the inequality holds on each circle, but by continuity its constant is as large as we like. So a constant for (\ref{rowvar}) cannot come from the gap and the block length alone. The
+inequality may be harder than the gap, and a proof must use more about the gauge theory. Theorem~\ref{rowcrit} uses the other direction and is not affected.
 
 \subsection*{A bound seen from outside a slab}
 
@@ -656,6 +672,7 @@ Theorem \ref{longpatch} & \lean{clay_of_long}\\
 Lemma \ref{light} & \lean{Damp.lost}\\
 Theorem \ref{rows} & \lean{excited_of_rows}, \lean{gap_of_rows}, \lean{rows_of_boxes}\\
 Theorem \ref{rowcrit} & \lean{clay_of_rows}\\
+Theorem \ref{maze} & \lean{maze}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

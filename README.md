@@ -79,6 +79,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    single file on a circle and not on a four-dimensional grid. The variance inequality for boxes gives the one for these rows, with the constant times the number of boxes in a row (`rows_of_boxes`).
    With averages that are mixed in only partly, the box needs about 6e3 blocks in the length `n` at least, instead of 1.5e14. The inequality for rows is open at weak coupling.
 
+24. **`Maze.maze`** (in `joint/`) The converse of 23 fails for transfer matrices in general. For every window length `N` and every `ε > 0` there is a symmetric positive random walk on a finite set whose
+    eigenvalues other than the top one are at most `ε`, and on every long circle a function for which the variance inequality over windows of length `N` fails with every constant. So a gap alone does not give the
+    inequality. The walk is not a gauge theory, and its steps are not strictly positive.
+
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
@@ -110,7 +114,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 23, 240 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 24, 241 modules
 
 ## Credit
 
