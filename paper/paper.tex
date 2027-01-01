@@ -800,6 +800,29 @@ $A_{a'}(y)\le0.058$.
 
 So no relation between $a$ and $\beta$ beyond the one-loop law is needed. The bound (\ref{jump}) concerns the lattice theory at each coupling, and (\ref{compare}) concerns lattice errors at a fixed physical size. Lattice errors are expected to be of order $a^2$ up to logarithms. The theorem in \cite{OpenAI} does not contain (\ref{compare}), and we have not proved it.
 
+The bound (\ref{jump}) can be replaced too, by one without logarithms and without the constant $c$. For $\beta\ge0$ let
+$A_V(t)=2\log Z(t,V,V,V)-\log Z(2t,V,V,V)$, so that $A(\beta,L)=A_{2L}(L)$.
+
+\begin{theorem}[Erosion Theorem]\label{erosion}
+Let the box test hold at $b_0\ge0$ and $L_0\ge256$. Let $r\ge0$ and $R'=r$ on $[b_0,b_1]$. Suppose that
+\begin{equation}\label{length}\partial_\beta A_{2S}(t+1)\le r(\beta)\,(t+1)\,\bigl(A_{2S}(t)-A_{2S}(t+1)\bigr)\qquad\text{for }256\le t<S,\ \beta\in[b_0,b_1].\end{equation}
+Then the box test holds at $b_1$ at the size $mL_0k$ for all integers $m\ge8e^{R(b_1)-R(b_0)}$ and $k\ge1$ with $(16+9216\,b_1)\,m^3e^{-k/50}\le0.058$.
+
+If a theory as in \cite{OpenAI} exists for every compact simple gauge group such that (\ref{length}) holds on $[b_0,\infty)$ with a start as above and $r\to\frac1{2b}$, and (\ref{compare}) holds with some $K,q\ge0$ and $\kappa>0$, then a theory with a mass gap exists for every compact simple gauge group.
+\end{theorem}
+
+\begin{proof}
+Let $T=2L_0k$ and $S=mL_0k$, so $2S=mT$. The functions $w_t=a+C(1-\frac12e^{-(R(\beta)-R(b_0))})^t$ satisfy $\partial_\beta w_{t+1}=r\,(t+1)(w_t-w_{t+1})$. By induction on $t$, $A_{2S}(t)\le w_t$ for $T\le t\le S$, if this holds at $\beta=b_0$ and at $t=T$. At $b_0$ the spectral representation in each direction gives
+$A_{mT}(t)\le A_{mT}(T)\le8m^3\max A_0$ for $t\ge T$, where $A_0$ runs over the boxes of length $T$ with sides $T$ or $2T$, and $A_0\le2e^{-T/(100L_0)}$ by the decay used in Theorem~\ref{fullwidth}. At $t=T$ the number is at most $24\beta T(mT)^3$, and $C=24b_1T(mT)^32^T$ is enough. At $t=S$ the second term is at most
+$9216\,b_1m^3e^{-T/2}$. The size is of the order $L_0e^{\Delta}(1+\Delta+\log(1+b_1))$ with $\Delta=R(b_1)-R(b_0)$. The logarithm is absorbed by $\kappa>0$ as in Theorem~\ref{handoff}.
+\end{proof}
+
+In (\ref{length}) the change of the coupling is compared with a change of the length. It is true for free massive particles in any dimension, with $r=|d\log m/d\beta|$ if $m$ falls with $\beta$. There $A=\sum_kf(tw_k)$ with $f(x)=-\log\tanh\frac x2$ and $\cosh w_k=1+\frac12(m^2+\hat k^2)$; $f$ is convex and decreasing, and
+$m\,\partial_mw=m^2/\sinh w\le w$. By exact formulas (\texttt{numerics/length.py}) the rate that (\ref{length}) needs in two dimensions stays below $1/\beta$ for $SU(2)$ at the couplings and sizes tried, and is about $1/(K_c-K)$ for the Ising model below its transition. So (\ref{length}) does not exclude a transition: it fails there for every bounded rate. Simulations with the Wilson action find a first-order
+transition at finite $\beta$ for $SU(N)$ with $N\ge5$, see \cite{RRS} and the references there. For these groups $b_0$ must lie above it, and the start at $b_0$ is then a separate condition. We have not proved (\ref{length}) for any non-abelian group in four dimensions.
+
+Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
+
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
 allows only a constant factor, so at the expected rate it does not follow. The laws for the stress tensor in \cite{OpenAI} hold in the limit theory and say nothing about $J$ at finite spacing. In physical terms (\ref{jump}) bounds the change of the mean action between the vacuum and the light states by their mass, as the trace anomaly does.
 
@@ -923,6 +946,7 @@ Proposition \ref{drop} & \lean{drop}\\
 Theorem \ref{truescale} & \lean{true_scale}, \lean{bounded_size}, \lean{clay_of_jump}\\
 Theorem \ref{speedlock} & \lean{no_slow_jump}, \lean{no_fast_spacing}, \lean{speed_lock}\\
 Theorem \ref{handoff} & \lean{handoff}, \lean{handoff_one_loop}, \lean{clay_of_handoff}\\
+Theorem \ref{erosion} & \lean{erosion}, \lean{one_box}, \lean{clay_of_erosion}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
@@ -964,6 +988,7 @@ Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{Tomboulis} E.~T.~Tomboulis, \emph{Confinement for all values of the coupling in four-dimensional SU(2) gauge theory}, arXiv:0707.2179.
 \bibitem{TomboulisYaffe} E.~T.~Tomboulis and L.~G.~Yaffe, \emph{Finite temperature SU(2) lattice gauge theory}, Commun.\ Math.\ Phys.\ \textbf{100} (1985), 313--341.
 \bibitem{FHK} J.~Fingberg, U.~Heller and F.~Karsch, \emph{Scaling and asymptotic scaling in the SU(2) gauge theory}, Nucl.\ Phys.\ B \textbf{392} (1993), 493--517, arXiv:hep-lat/9208012.
+\bibitem{RRS} T.~Rindlisbacher, K.~Rummukainen and A.~Salami, \emph{Bulk-preventing actions for SU(N) gauge theories}, Phys.\ Rev.\ D \textbf{108} (2023), 114511, arXiv:2306.14319.
 \bibitem{ItoSeiler} K.~R.~Ito and E.~Seiler, \emph{Further discussion of Tomboulis' approach to the confinement problem}, arXiv:0803.3019.
 \bibitem{Chatterjee} S.~Chatterjee, \emph{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
 \bibitem{BB} R.~Bauerschmidt and T.~Bodineau, \emph{Spectral gap critical exponent for Glauber dynamics of hierarchical spin models}, arXiv:1809.02075.

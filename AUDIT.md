@@ -167,6 +167,15 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    The one-loop law is enough, because the factor `a^(±ε)` that it leaves is beaten by `a^κ`. By 28 the rate cannot be slower than `1/(2b)`, and for `r → 1/(2b)` every `κ > 0` and every `q` will do.
    **What is open.** The bound for the jump as in 27, and the comparison. The comparison is expected with `κ` up to 2, the usual size of lattice errors, because the coupling at unit length is held fixed. It is a statement about a box of bounded physical size when the mesh goes to zero, so it is of the kind that the existence proof treats. But the existence theorem says nothing about partition functions or the half box, and we have not derived it.
    **Is it circular?** For boxes larger than `a^(-κ/q)` the allowed error is larger than `K`. So the comparison asks for little at large distances. It does not assume that any box passes.
+30. **Coupling against length** (`Thin.thin`, `Tile.long`, `Erosion.erosion`, `Erosion.one_box`, `Erosion.clay_of_erosion`). This replaces the bound for the jump in 27 by `∂A(t+1)/∂β ≤ r (t+1) (A(t) - A(t+1))`, where `A(t)` is the number of the box `t × (2S)³` (`Erosion.LengthBound`).
+   **Where it comes from.** Suppose that `A` depends on `m t` and `m V` only, with a mass `m(β)`, `r = -d log m/dβ`. Then `∂A/∂β = -r (t ∂A/∂t + V ∂A/∂V)`. So the inequality says that a wider box has a larger number, up to the step in `t`. This is a heuristic and it holds only near the continuum.
+   **The proof.** The family `A(t)` is compared with `a + C (1 - e^(-(R(β)-R(b₀)))/2)^t`, which solves the equation with equality. This means that each unit of length is lost at the rate `r`. At the start long boxes have tiny numbers, also if they are wide (`Tile.long`: a box with sides `m T` costs at most `8 m³` times the largest of the boxes with sides `T` and `2T`). Boxes that lose almost all of their length are bounded by the volume, and their share is exponentially small.
+   **The price.** The size has a factor `log` more than in 27. With the comparison of meshes in 29 this does no harm, because every power `κ > 0` beats it.
+   **Is the inequality reasonable?** For free massive particles in any dimension it is true with `r = |d log m/dβ|` if `m` falls with `β`. The number is `Σ f(t w)` with `f(x) = -log tanh(x/2)` and `cosh w = 1 + (m² + k²)/2`. Then `m ∂w/∂m = m²/sinh w ≤ w`, because `w sinh w ≥ 2(cosh w - 1)`, and `f` is convex. We proved this on paper, not in Lean. `numerics/length.py` gives the rate that is needed in three more cases by exact formulas: SU(2) in two dimensions stays below `1/β` at the couplings and sizes tried; the Ising model in two dimensions below its transition needs about `1/(K_c - K)`, which is the rate of its correlation length.
+   So the inequality does not exclude a transition. It fails for every bounded rate there, as it should. For a gauge theory in four dimensions we have no data.
+   **Groups with a bulk transition.** Simulations with the action used here find a first-order transition at a finite `β` for SU(N) with `N ≥ 5` (see the introduction of arXiv:2306.14319 and the references there; not our result). If this is right, two phases coexist at that `β`, the number of large boxes tends to about `log 2 > 0.058`, and the inequalities in 27 and here fail for every bounded rate on an interval that contains it. So for these groups `b₀` has to be above the transition, and the start at `b₀`, which strong coupling gives for small `β`, is then a separate open condition.
+   **One box at one mesh** (`one_box`). In principle a finite condition: one mesh, one size, and a comparison whose constants are known. The constants are not known, and by `Horizon.horizon` the size cannot be small.
+   **Is it circular?** The inequality speaks about derivatives and does not assume that a box passes. We cannot show that it is weaker than the gap.
 
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
@@ -219,7 +228,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 283 of 283 modules. The first 223 were built from empty; the later 60 were added to the same folder as they were written.
+- the joined proof in `joint/`: 288 of 288 modules. The first 223 were built from empty; the later 65 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 
