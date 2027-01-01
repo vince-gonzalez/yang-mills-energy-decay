@@ -66,6 +66,9 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
 8. **The patch inequality holds at strong coupling** (`Strong.patch_strong`), for blocks with a fixed number of links, on every periodic lattice. This shows that the
    inequality is not contradictory. It is not progress towards the continuum: there `β` grows and the blocks get more links, and the proof needs the opposite.
    Gaps at strong coupling are known (Osterwalder and Seiler, 1978).
+9. **A weaker second hypothesis** (`Slab.clay_of_slabs`). The patch route also needs a bound on the energy density seen from outside its block. A bound seen
+   from outside a slab in time is enough. For a region that is half of the periodic box such a norm is a two-point function (`Mirror.mirror`). For
+   slabs of fixed thickness in a large box, which the theorem needs, the bound is open.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
@@ -105,10 +108,10 @@ On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 No `sorry`, no added axiom, no `native_decide`.
 
-## 6. What carries over from Left to Solve
+## 6. Earlier versions
 
-The reduction from the whole theory to the energy density, the lattice limit, the sparse form and the block route were first written for that site's statement.
-They hold for OpenAI's definitions and are in this repository in that form. The free-field constructions made for the existence part of that site do not carry over: they answer a weaker statement.
+The reduction from the whole theory to the energy density, the lattice limit, the sparse form and the block route were first written for the statement used on
+lefttosolve.com. Here they are proved for OpenAI's definitions.
 
 ## 7. Credit
 

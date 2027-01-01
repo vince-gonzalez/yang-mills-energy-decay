@@ -57,13 +57,17 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    links there is a `β₀ > 0` such that it holds for `|β| ≤ β₀` on every periodic lattice, with one patch size and margin `1/2`. So the inequality can be met.
    `β₀` goes to 0 as the blocks get more links, so this says nothing about the continuum limit. Gaps at strong coupling are known: Osterwalder and
    Seiler (Ann. Phys. 110, 1978); Shen, Zhu and Zhu (Comm. Math. Phys. 400, 2023) with explicit constants.
+18. **`Slab.clay_of_slabs`** (in `joint/`) In 16 the energy density, seen from outside a box, has to be bounded. It is enough to bound it seen from outside a slab
+   in time, which tests fewer functions. **`Mirror.mirror`**: if a reflection preserves the measure and fixes all links that the average of `f` over a
+   region depends on, the square norm of that average is the correlation of `f` with its mirror image. This is meant for a region that is half of the
+   periodic box. It does not give the bound for the thin slabs that the theorem needs, and it is not yet applied to the Wilson measure in Lean.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15 and the patch inequality in 16 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16 and the slab bound in 18 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -89,7 +93,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 17, 226 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 18, 228 modules
 
 ## Credit
 
