@@ -693,6 +693,39 @@ So for every width the cost of the twist per area of the cross-section has an ar
 this cost, for a large cross-section, is at least a constant times the inverse of the area of the plane; see \cite[Theorem 2.2]{ItoSeiler}, where this is quoted without a proof and without naming the action. Where this holds, the box test fails for every $L\ge256$. So the test at one size is what can separate the groups here. For $SU(2)$ at weak coupling it is not proved. Chatterjee \cite{Chatterjee} proved that decay of correlations under all boundary conditions implies
 confinement if the center is nontrivial. The hypothesis here is one inequality between two partition functions.
 
+The twist also bounds Wilson loops. For $SU(2)$ an inequality of this type is due to Tomboulis and Yaffe \cite{TomboulisYaffe}, as stated in \cite[(6.4)]{Tomboulis}. We give a proof of the following form, which is the one that is formalized.
+
+\begin{theorem}[Lasso Theorem]\label{lasso}
+Let $G\subset U(d)$ contain $z=-1$, let $\beta\ge0$, and take a box with sides $T,T,p,q$ with $p,q\ge2$. Let $W$ be the mean of $\frac1d\operatorname{Re}\operatorname{tr}$ around a rectangle in the plane of the first two directions with sides $a=T/2^{i+1}$ and $b=T/2^{j+1}$, $i,j\ge0$. Then
+\[|W|^{2^{i+j+2}}\le 2\,d^{\,2^{j+2}}\Bigl(1-\frac{Z_z}{Z}\Bigr).\]
+If $2\log Z-\log Z'\le0.058$ at one size $L\ge256$ as in Theorem~\ref{fullwidth}, then in the boxes $T,T,mC,nC$ of that theorem
+\[|W|\le d^{\,2a/T}(2mn)^{ab/T^2}\,10^{-ab/N^2}.\]
+\end{theorem}
+
+\begin{proof}
+Let $v(a)$ be the mean $W$ for the sides $a,b$, with $a$ in time. Let $u(b)$ be the mean of $d^{-2}\operatorname{Re}(\operatorname{tr}P\,\overline{\operatorname{tr}P'})$ for two lines $P$, $P'$ around the box in time at distance $b$. The Cauchy--Schwarz inequality for the transfer kernel gives
+$v(a)^2\le|v(2a)|$ if $2a\le T/2$. For $a=T/2$ the two halves of the box carry the same links in time up to a product, and Cauchy--Schwarz in this product gives $v(T/2)^2\le d^2u(b)$. Exchange the two axes of the plane. Then $P$ and $P'$ lie in two slices at distance $b$ in time, and as before $u(b)^2\le|u(2b)|$ if $2b\le T/2$.
+Multiply the links of one slice through a plane by $z$. This keeps the kernel and the measure and changes the sign of $\operatorname{tr}P$. So for $b=T/2$ the mean is half the mean with the difference of the kernel and the shifted kernel, and Cauchy--Schwarz gives $u(T/2)^2\le2(1-Z_z/Z)$. Together,
+\[|W|^{2^{i+j+2}}\le\bigl(d^2|u(b)|\bigr)^{2^{j+1}}\le d^{\,2^{j+2}}\,u(T/2)^2.\]
+For the second claim use $1-Z_z/Z\le\log Z-\log Z_z$ and Theorem~\ref{fullwidth}, and take the root of order $2^{i+j+2}=T^2/(ab)$.
+\end{proof}
+
+So for loops of this shape the area law has the rate $\log10/(2400L)^2$, and the rate stays the same when the box grows. The first claim holds for every $\beta$ and also for $U(1)$. Only the box test is missing at weak coupling.
+
+The loop also shows where the box test cannot hold.
+
+\begin{theorem}[Horizon Theorem]\label{horizon}
+Let $G\subset U(d)$ contain $-1$. For every $M$ there is a $\beta_0$ such that for all $\beta\ge\beta_0$ and all $L$ with $256\le L\le M$ the box test of Theorem~\ref{fullwidth} fails, that is, $2\log Z-\log Z'>0.058$.
+\end{theorem}
+
+\begin{proof}
+Fix $L$ and take $N=2400L$, $T=2^{d+1}N$, $C=4^{d+1}N$, $m=n=1$ and $a=b=N$. If the box test holds, Theorem~\ref{lasso} gives $|W|\le d^{\,2^{-d}}\cdot2\cdot\frac1{10}\le\frac4{10}$, because $d\le2^{2^d}$. The torus does not depend on $\beta$. Its space of gauge fields is compact, and a field of action zero has
+$U_p=1$ for every plaquette, so the product around the rectangle is $1$. Hence there is an $\eta>0$ such that the observable is at least $\frac34$ where the sum of $1-\frac1d\operatorname{Re}\operatorname{tr}U_p$ is below $\eta$. The fields where this sum is at least $\eta$ have a share of $Z$ of at most $e^{-\beta\eta/2}/v$, where $v>0$ is the
+measure of the set where it is below $\eta/2$. So $W\ge\frac12$ for large $\beta$, a contradiction. For all $L\le M$ take the largest of the $\beta_0$.
+\end{proof}
+
+So if the box test holds at a size $L(\beta)\ge256$ for all large $\beta$, then $L(\beta)\to\infty$. No estimate in a box with a fixed number of sites can supply it. This is not evidence against a mass gap, since the size is expected to grow with the correlation length. It says that a proof has to follow the scale.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -806,6 +839,8 @@ Theorem \ref{ladder} & \lean{ladder_sum}, \lean{rows_of_scales}\\
 Theorem \ref{stairs} & \lean{var_sum}, \lean{rows_of_stairs}\\
 Theorem \ref{surface} & \lean{toll_sq}, \lean{surface}, \lean{surface_untwisted}\\
 Theorem \ref{fullwidth} & \lean{full_width}, \lean{spec_across}\\
+Theorem \ref{lasso} & \lean{loop_twist}, \lean{lasso}\\
+Theorem \ref{horizon} & \lean{horizon}, \lean{recede}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
@@ -845,6 +880,7 @@ Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{SZZ} H.~Shen, R.~Zhu and X.~Zhu, \emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851.
 \bibitem{tHooft} G.~'t~Hooft, \emph{Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus}, Commun.\ Math.\ Phys.\ \textbf{81} (1981), 267--275.
 \bibitem{Tomboulis} E.~T.~Tomboulis, \emph{Confinement for all values of the coupling in four-dimensional SU(2) gauge theory}, arXiv:0707.2179.
+\bibitem{TomboulisYaffe} E.~T.~Tomboulis and L.~G.~Yaffe, \emph{Finite temperature SU(2) lattice gauge theory}, Commun.\ Math.\ Phys.\ \textbf{100} (1985), 313--341.
 \bibitem{ItoSeiler} K.~R.~Ito and E.~Seiler, \emph{Further discussion of Tomboulis' approach to the confinement problem}, arXiv:0803.3019.
 \bibitem{Chatterjee} S.~Chatterjee, \emph{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
 \bibitem{BB} R.~Bauerschmidt and T.~Bodineau, \emph{Spectral gap critical exponent for Glauber dynamics of hierarchical spin models}, arXiv:1809.02075.

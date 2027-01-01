@@ -106,6 +106,11 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 31. **`FullWidth.full_width`** (in `joint/`) The width does not matter if the box test holds once. Suppose `2 log Z - log Z' ≤ 0.058` at one size `L ≥ 256`, where `Z` has the sides `L, 2L, 2L, 2L` and `Z'` has all sides `2L`. Put `N = 2400 L`. In a plane square of side
     `T = 2^k N`, `k ≥ 1`, and for every cross-section `m C` by `n C` with `C = 4^k N`, a center twist `z` with `z z = 1` leaves at least the share `exp(-m n 10^(-(T/N)²))` of the partition function. So its cost per area of the cross-section obeys an area law with the
     rate `log 10 / (2400 L)²`, which does not depend on `m` and `n`. The box test, which gives the mass gap, therefore also gives confinement in this sense. The test itself is not proved at weak coupling.
+32. **`Lasso.loop_twist`, `Lasso.lasso`** (in `joint/`) The same for Wilson loops. Suppose the gauge group contains `-1`, as SU(2) does. Take a torus with sides `T`, `T` in the plane of the loop and a loop with sides `a = T/2^(i+1)`, `b = T/2^(j+1)`. Let `W` be the mean of the real part of the trace
+    around the loop, divided by the dimension `d`. Then `|W|^(2^(i+j+2)) ≤ d^(2^(j+2)) · 2 (1 - Z_z/Z)` for the twist `z = -1`, at every coupling. An inequality of this form is due to Tomboulis and Yaffe (1985); here it is proved in Lean. With the box test at one size `L ≥ 256` and the boxes of 31 this gives `|W| ≤ d^(2a/T) (2 m n)^(ab/T²) 10^(-ab/N²)`, `N = 2400 L`. So the Wilson loop has an
+    area law with a rate that does not depend on the size of the box. The sides of the loop are the side of the box divided by powers of two, and the box test is a hypothesis.
+33. **`Horizon.horizon`** (in `joint/`) Where the box test can hold. For a gauge group that contains `-1`, and for every bound `M`, the box test fails at all sizes `256 ≤ L ≤ M` once `β` is large. On a fixed torus a field at large `β` is almost flat, so `W` is near 1, and by 32 the box test would make it
+    small. So a size at which the test holds must grow without a bound at weak coupling, and no computation in a box with a fixed number of sites can settle it. This does not speak against the mass gap: the size is expected to grow with the correlation length.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -138,7 +143,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 31, 261 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 33, 274 modules
 
 ## Credit
 
