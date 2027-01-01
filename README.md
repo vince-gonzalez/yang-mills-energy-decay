@@ -53,6 +53,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
    bounded physical size.
 16. **`Patches.clay_of_patches`** (in `joint/`) The block inequality follows from an inequality about patches with a bounded number of blocks, averaged over the
    position of the patch (Knabe's argument for spin chains, applied to block averages). So no condition on large blocks is left.
+17. **`Strong.patch_strong`, `Strong.variance_strong`** (in `joint/`) The patch inequality of 16 holds at strong coupling: for blocks with a fixed number of
+   links there is a `β₀ > 0` such that it holds for `|β| ≤ β₀` on every periodic lattice, with one patch size and margin `1/2`. So the inequality can be met.
+   `β₀` goes to 0 as the blocks get more links, so this says nothing about the continuum limit. Gaps at strong coupling are known: Osterwalder and
+   Seiler (Ann. Phys. 110, 1978); Shen, Zhu and Zhu (Comm. Math. Phys. 400, 2023) with explicit constants.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -85,7 +89,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 16, 223 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 17, 226 modules
 
 ## Credit
 

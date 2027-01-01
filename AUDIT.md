@@ -62,7 +62,10 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
 7. **The block inequality from patches of bounded size** (`Patches.clay_of_patches`, `Patches.variance_of_patch`, `Patch.knabe`, `Patch.upgrade`). The block
    inequality asks for functions of ever larger blocks. It follows from an inequality about patches that hold a bounded number of blocks, averaged over the
    position of the patch, with a margin over the loss at the patch boundaries. The argument is Knabe's for quantum spin chains (J. Stat. Phys. 52, 1988),
-   applied to the block averages of the Wilson measure. The patch inequality is open.
+   applied to the block averages of the Wilson measure. The patch inequality is open at weak coupling.
+8. **The patch inequality holds at strong coupling** (`Strong.patch_strong`), for blocks with a fixed number of links, on every periodic lattice. This shows that the
+   inequality is not contradictory. It is not progress towards the continuum: there `β` grows and the blocks get more links, and the proof needs the opposite.
+   Gaps at strong coupling are known (Osterwalder and Seiler, 1978).
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.
