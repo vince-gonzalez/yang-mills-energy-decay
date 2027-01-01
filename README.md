@@ -68,6 +68,10 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 20. **`Rate.one_rate`, `Rate.rate_of_weighted`** (in `joint/`) The patch inequality alone gives exponential decay for any two functions of the links that are separated in time, in
    the `L²` norm. The rate per unit of length depends only on the block radius and the margin: not on the mesh, the coupling, the period, the group or the functions. The
    slab bound of 18 is needed only because the norm of the energy density grows without bound when the mesh goes to zero.
+21. **`Half.half_time`, `Half.clay_of_gap`, `Half.gap_iff_box`** (in `joint/`) If the transfer matrix on a spatial box has a gap `m`, the box numbers satisfy
+   `A(2n) ≤ 2 exp(-m n) (exp(A(n)) - 1)`. So a gap in physical units on one spatial box, and a bound on the number at half the time that is small against the gap times the time,
+   give the Clay statement. The bound need not be below `0.058`. The number at half the time is at most 64 times an ordinary box number (`sixty_four`), and the condition is
+   equivalent to the box inequality. It is open at weak coupling.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -100,7 +104,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 20, 231 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 21, 234 modules
 
 ## Credit
 

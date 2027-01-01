@@ -74,17 +74,14 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
 11. **One rate for the whole lattice** (`Rate.one_rate`). The patch inequality alone gives exponential decay of all `L²` functions separated in time, at a rate per unit of length that
    does not depend on the mesh, the coupling, the period or the group. The second hypothesis is needed only to pass to the continuum.
 
-**A way around the second hypothesis (argued by hand, not in Lean, not refereed).** Suppose that the variance inequality holds with one constant on lattices of spatial side `p` and every length in time, and that
-the box number `2 log Z(p) - log Z(2p)`, at spatial side `p`, is at most some constant `K`, which need not be small. Then some vacuum of the continuum theory should have a mass gap:
+12. **Half the time** (`Half.half_time`, `Half.clay_of_gap`, `Half.gap_iff_box`). A gap `κ` in physical units for the transfer matrix of one spatial box of side `4n`, and the bound
+   `A(n) + 4 ≤ κ a n` for the box number at time `n` (`a` is the mesh), give the box inequality and so the Clay statement. `A(n)` is at most 64 times the ordinary number of the box of side `n`.
+   The condition is equivalent to the box inequality, so it is a new form of the open problem and not a weaker problem.
 
-- By 11, for a long time direction, the transfer matrix at spatial side `p` has a gap `γ` that does not depend on the mesh.
-- The part of the two-point function of the energy density that comes from the ground state then decays like `exp(-γ n)`, with a constant bounded by the two-point function at one unit of time.
-- The box number bounds `Tr exp(-pH)` by `exp K` (`H` with ground energy 0). So the ground state is at most `exp K` times the periodic state, as a form on functions of positive time.
-- This passes to the limit. The ground state becomes an average over the vacua with a bounded weight, and the vacua with positive weight inherit the decay.
-
-Points that need care, with the repair by hand: the one-point function of the unsmeared field is bounded through a smeared field and translation invariance; the ground states converge along a
-subsequence, because they are dominated by the periodic states; rotation invariance comes from the vacua and not from the ground state. The gap is found in some vacuum. OpenAI's definitions carry a theory for every vacuum and name one
-of them as selected (`Hierarchy.selected`). Whether the selection can be changed inside a construction is not checked. The last step also needs that bounded operators which commute with the fields are functions of the vacuum.
+**A way around the second hypothesis.** By 12 the bound seen from outside a slab can be replaced by a bound on one box number, which need not be small. What is still argued by hand, not in Lean, is the
+step from the variance inequality to the gap: if the inequality holds with one constant on lattices of spatial side `4n` and every length in time, then by 11 the correlations of functions of one time slice
+decay at a rate that does not depend on the length in time, and in the limit of infinite length this bounds the second eigenvalue of the transfer matrix. The lattices in 11 are cubic, so 11 has to be proved for unequal
+sides first. Two inputs stay open at weak coupling: the variance inequality on these lattices, and the bound on the box number.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.

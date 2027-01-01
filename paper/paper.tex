@@ -332,6 +332,44 @@ $\delta$ only, and replace $\ell$ by $k\ell$.
 
 So the level is not the difficulty. What is missing is any bound below the level at a size that stays fixed when the mesh tends to zero.
 
+\subsection*{Half the time}
+
+Write $A(t)=2\log Z(t)-\log Z(2t)$ for the box number at time $t$, with the sides in space fixed.
+
+\begin{theorem}[Half-Time Theorem]\label{half}
+If $\mu_i\le e^{-m}\mu_0$ for all $i\ne0$, then
+\[ A(2n)\le 2e^{-mn}\bigl(e^{A(n)}-1\bigr). \]
+In particular $A(2n)\le0.058$ if $A(n)+4\le mn$.
+\end{theorem}
+
+\begin{proof}
+Put $r_i=\mu_i/\mu_0$ and $S(t)=\sum_i r_i^t$. Then $S(2t)\le S(t)$, so $S(n)\le S(n)^2/S(2n)=e^{A(n)}$. For $i\ne0$ we have $r_i^{2n}\le e^{-mn}r_i^n$, hence
+$S(2n)-1\le e^{-mn}(S(n)-1)$. Finally $A(2n)\le2\log S(2n)\le2(S(2n)-1)$, since $S(4n)\ge1$. The last claim holds because $2e^{-4}<0.058$.
+\end{proof}
+
+The bound on $A(n)$ need not be small. It only has to be small against the gap times the time. It can be read off from an ordinary box.
+
+\begin{proposition}[Sixty-Four]\label{sixtyfour}
+The number at time $n$ with sides $4n$ in space is at most $64$ times the number at time $n$ with sides $2n$.
+\end{proposition}
+
+\begin{proof}
+Double one side $b=2n$ to $4n$ and write $A(t;b)$ for the number. Since $Z$ is symmetric in its four sides, $Z(n;2b)\le Z(n;b)^2$ and $\log Z(2n;2b)=2\log Z(2n;b)-A'$, where $A'$ is the number at time $b=2n$ with the side $2n$ in place of $b$. So
+$A(n;2b)\le2A(n;b)+A'$. Twice the time at most doubles the number, as $A(2n)\le2\log S(2n)\le2\log S(n)\le2A(n)$. Hence $A'\le2A(n;b)$, and each of the three sides costs a factor $4$.
+\end{proof}
+
+\begin{theorem}[One-Box Gap Criterion]\label{gapbox}
+Suppose there are $\ell,\kappa>0$ and infinitely many periods such that, for each of them, infinitely many meshes $a$ have an $n\ge128$ with $2an\le\ell$ for which the transfer matrix with sides $4n$ in space has a gap of at
+least $\kappa a$, and $A(n)+4\le\kappa an$. Then the hypothesis of Theorem~\ref{join} holds. Conversely, that hypothesis implies this one.
+\end{theorem}
+
+\begin{proof}
+The first claim is Theorem~\ref{half} with $L=2n$. For the converse let the box of length $L$ pass, with $aL\le\ell$. By \cite{SYLforge} the number at every $S\ge L$ is at most $2e^{-S/(100L)}$. Take $an$ close to $1600\ell$. The number at
+$2n$ gives a gap of at least $a/(200\ell)$, the number $A(n)$ is at most $64\cdot0.058<4$ by Proposition~\ref{sixtyfour}, and $\kappa an\ge8$ with $\kappa=1/(200\ell)$.
+\end{proof}
+
+So this is a new form of the open hypothesis and not a weaker one. It separates a gap in a finite box, uniform in the mesh, from a bound on the thermal part of the partition function.
+
 \section{Doubling the box}\label{doubling}
 
 Write $\Phi_\beta(L)=2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)$ for the box number. It is not negative, and it is small when one state
@@ -527,6 +565,9 @@ Theorem \ref{small} & \lean{small_boxes_fail}\\
 Proposition \ref{level} & \lean{level_free}\\
 Theorem \ref{variance} & \lean{variance_of_patch}\\
 Remark \ref{weights} & \lean{variance_of_weighted}, \lean{weighted_of_patch}\\
+Theorem \ref{half} & \lean{half_time}, \lean{passes}\\
+Proposition \ref{sixtyfour} & \lean{sixty_four}\\
+Theorem \ref{gapbox} & \lean{gap_iff_box}, \lean{clay_of_gap}\\
 Theorem \ref{onerate} & \lean{one_rate}, \lean{rate_of_weighted}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
