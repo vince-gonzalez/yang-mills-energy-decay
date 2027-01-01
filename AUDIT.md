@@ -54,6 +54,19 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    `c/ℓ` (`Small.gap_of_good`), and the mass is finite. So the inequality is a statement about a definite physical size. It
    cannot be obtained by going to short distances, where the coupling is small.
 
+5. **The level 0.058 is not the difficulty** (`Level.level_free`). The box inequality at `0.058` and at any smaller positive level are equivalent. Once a box
+   passes, every larger box passes, and better (`Level.larger`, SYLforge's theorem).
+6. **All or nothing** (`Level.fails_everywhere`, `Level.passing_size`). If the inequality is false, then for every size `b`, at all large periods and
+   fine meshes, every box of size up to `b` has a box number above `0.058`. If it is true, there is a size above which all boxes pass, at infinitely many periods and meshes.
+
+Calculated, not proved (`numerics/`):
+
+- The argument from one box to larger boxes cannot be pushed far above 0.058. With small steps and the best choice of times it stops at about 0.064;
+  with the times used now it stops at about 0.059. By the notes of da Silva Junior a massless theory has a box number of about 1.95, and two vacua give 0.69. So a better
+  threshold will not prove the inequality.
+- If the spectrum is the one seen in lattice simulations (glueball masses and string energies, rough values), the test should be passed from `L` of about
+  0.9 fm on, in a box of side 1.8 fm. So the inequality is expected to be true at a moderate size. This is an estimate from physics and no evidence of a proof.
+
 Both inequalities are open at the couplings that matter, and we have no proof of either. We think that the second is about as hard as the gap.
 
 ## 4. What is not checked
@@ -69,7 +82,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: every new module compiled; the full build of all 219 modules from empty had not finished when this was written.
+- the joined proof in `joint/`: every new module compiled; the full build of all 220 modules from empty had not finished when this was written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

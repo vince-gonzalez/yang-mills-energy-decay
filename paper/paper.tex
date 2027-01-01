@@ -320,6 +320,17 @@ on $j$. This holds for every $j$, against Theorem~\ref{finite}.
 
 So the hypothesis of Theorem~\ref{join} concerns a definite physical size. It cannot be reached at short distances, where the running coupling is small.
 
+\begin{proposition}\label{level}
+For a theory of \cite{OpenAI} and $0<\delta\le0.058$, the hypothesis of Theorem~\ref{join} with $\delta$ in place of $0.058$ is equivalent to the hypothesis itself.
+\end{proposition}
+
+\begin{proof}
+By \cite{SYLforge}, if the box of length $L$ passes at $0.058$, the box number at every $S\ge L$ is at most $2e^{-S/(100L)}$. Take $S=kL$ with $k$ large, depending on
+$\delta$ only, and replace $\ell$ by $k\ell$.
+\end{proof}
+
+So the level is not the difficulty. What is missing is any bound below the level at a size that stays fixed when the mesh tends to zero.
+
 \section{Doubling the box}\label{doubling}
 
 Write $\Phi_\beta(L)=2\log Z_\beta(L,2L,2L,2L)-\log Z_\beta(2L,2L,2L,2L)$ for the box number. It is not negative, and it is small when one state
@@ -389,6 +400,7 @@ Proposition \ref{onevac} & \lean{lattice_decay_iff_gap}\\
 Theorem \ref{join} & \lean{curve_of_often}\\
 Theorem \ref{step} & \lean{curve_of_step}\\
 Theorem \ref{small} & \lean{small_boxes_fail}\\
+Proposition \ref{level} & \lean{level_free}\\
 \bottomrule
 \end{tabular}
 \end{center}
