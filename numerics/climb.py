@@ -56,3 +56,7 @@ print('4D SU(2) estimate: x =',round(hi,3),' -x dA/dx =',round(g,3))
 T=[(2.2,.469),(2.3,.369),(2.4,.266),(2.5,.1905),(2.6,.136),(2.7,.1015),(2.85,.063)]
 for (b,s),(c,t) in zip(T,T[1:]): r=np.log(s/t)/(c-b); print('  beta %.2f-%.2f  d log(1/a)/d beta = %.2f  slope = %.2f'%(b,c,r,r*g))
 r=3*np.pi**2/11; print('  asymptotic freedom, large beta: %.2f  slope = %.2f'%(r,r*g))
+# 4. the same estimate, for the sharper inequality J <= r A (l + c sqrt l), l = log(1/A), r = d log(1/a)/d beta: the c that is needed.
+print('4D SU(2) estimate: x, A, c needed')
+for x in (1.92,2.1,2.4,3,4,6,8,12):
+    A=phi(x); q=-(phi(x*1.001)-phi(x*.999))/.002/A; l=-np.log(A); print('  %5.2f  %.1e  %.2f'%(x,A,(q-l)/l**.5))

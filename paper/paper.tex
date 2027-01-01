@@ -744,6 +744,36 @@ length $0.057/C$ from $\beta=0$.
 The bound on $J$ is not proved at weak coupling. It says that cutting the box in half changes the mean total action by a bounded amount. It fails where the correlation length diverges at a finite $\beta$. In the Ising model in two dimensions, at the coupling where $A=0.058$, $J$ grows like $L$; for $SU(2)$ in two dimensions it stays bounded. Both can be computed
 exactly. For $SU(2)$ in four dimensions we estimate $J$ from the string tensions in \cite{FHK}. The result is between $1.4$ and $2.0$ for $2.2\le\beta\le2.85$. This is not a proof. The theorem would give a mass gap in lattice units for every $\beta$. For the continuum the size in physical units has to stay bounded, and the rate in (3) is too large for this.
 
+How far do general tools go? Let $E(\beta)$ be the mean of $\sum_p(1-\frac1d\operatorname{Re}\operatorname{tr}U_p)$ in the box of $Z$.
+
+\begin{proposition}[Drop Bound]\label{drop}
+For every $G$, $L\ge2$ and $0<h\le\beta$: $J(\beta,L)\le\frac1hA(\beta,L)+2\bigl(E(\beta-h)-E(\beta)\bigr)$.
+\end{proposition}
+
+\begin{proof}
+$\log Z$ and $\log Z'$ are convex in $\beta$ and lie above their tangents. Use this for $Z'$ at $\beta$ and for $Z$ at $\beta-h$ in $0\le A(\beta-h,L)$.
+\end{proof}
+
+If the specific heat per site is bounded this is of order $L^2$. The proof uses only convexity and positivity. These hold also for models with a phase transition, where $J$ is not bounded. So the bound on $J$ needs a property of the non-abelian group.
+
+The rate can be repaired if $J$ is compared with $A$ itself.
+
+\begin{theorem}[True-Scale Theorem]\label{truescale}
+Let the box test hold at $b_0\ge0$ and some size $L_0\ge256$. Let $c\ge0$, $r\ge0$ and $R'=r$ on $[b_0,\infty)$. Suppose that with $\ell=\log(1/A)$
+\begin{equation}\label{jump}J(\beta,L)\le r(\beta)\,A(\beta,L)\,(\ell+c\sqrt\ell)\end{equation}
+whenever $\beta\ge b_0$, $L\ge256$ and $A(\beta,L)\le0.058$. Then for every $\beta\ge b_0$ the box test holds at all $L\ge100L_0\bigl((1.7+c)^2e^{R(\beta)-R(b_0)}+1\bigr)$.
+
+If a theory as in \cite{OpenAI} exists for every compact simple gauge group such that these conditions hold, and the lattice spacing is at most a constant times $e^{-R(\beta)}$ for infinitely many periods and, for each of them, infinitely many meshes, then a theory with a mass gap exists for every compact simple gauge group.
+\end{theorem}
+
+\begin{proof}
+By the decay used in Theorem~\ref{fullwidth}, $A(b_0,L)\le2e^{-L/(100L_0)}$. This is at most $e^{-u^2}$ with $u^2=L/(100L_0)-1$. By (\ref{jump}) $w=\sqrt\ell$ satisfies $w'\ge-\frac r2(w+c)$ as long as the test holds. So $w+c\ge(u+c)e^{-(R(\beta)-R(b_0))/2}$, and $w\ge1.69$ for the sizes in the theorem, which gives $A\le0.058$. The formal proof uses a barrier with a small extra slope. For the second part, the smallest such
+$L$ times $e^{-R(\beta)}$ is bounded, so a box of bounded physical size passes the test.
+\end{proof}
+
+Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling is fixed by the spacing only up to a factor of two on each side, which is not enough for the
+second condition at the expected rate. In physical terms (\ref{jump}) bounds the change of the mean action between the vacuum and the light states by their mass, as the trace anomaly does.
+
 \subsection*{A bound seen from outside a slab}
 
 The other way to the continuum uses the correlations themselves. What is missing there is the size of the energy density: its norm is not bounded when the mesh goes to zero, so Theorem~\ref{onerate} cannot be used for it directly. Let $v$ be the lattice field of Theorem~\ref{lattice}, placed at $x$. A \emph{slab} of half-width $R$ around $x$ is the set of all links whose time differs
@@ -860,6 +890,8 @@ Theorem \ref{fullwidth} & \lean{full_width}, \lean{spec_across}\\
 Theorem \ref{lasso} & \lean{loop_twist}, \lean{lasso}\\
 Theorem \ref{horizon} & \lean{horizon}, \lean{recede}\\
 Theorem \ref{climb} & \lean{num_deriv}, \lean{step}, \lean{climb}, \lean{climb_rate}\\
+Proposition \ref{drop} & \lean{drop}\\
+Theorem \ref{truescale} & \lean{true_scale}, \lean{bounded_size}, \lean{clay_of_jump}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

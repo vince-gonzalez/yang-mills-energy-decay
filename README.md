@@ -114,13 +114,18 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 34. **`Climb.step`, `Climb.climb`, `Climb.climb_rate`** (in `joint/`) A step from one coupling to the next. Let `J(β, L)` be the mean total action in the box with four sides `2L`, less twice that in its half. This is the derivative of the box test number in `β` (`Climb.num_deriv`). If the test holds at `β₀` and `L`, and `J ≤ C` at the
     size `2400 L` as long as the test holds there, then it holds at this size up to `β₀ + 0.057/C`. At `β = 0` it holds. So if `J` is bounded at all sizes where the test holds, for `β` in each bounded range, the box test holds at some size for **every** `β`. With one `C` for all `β` the size is at most
     `256 · 2400^⌈Cβ/0.057⌉`. The bound on `J` is a hypothesis. In `numerics/climb.py`: in two dimensions `J` stays bounded for SU(2) and grows like `L` for the Ising model at its transition (both exact); for SU(2) in four dimensions an estimate from published string tensions gives `J` between 1.4 and 2.0.
+35. **`Scale.drop`** (in `joint/`) What convexity gives for the jump, for every gauge group and every `β`: `J(β,L) ≤ A(β,L)/h + 2 (E(β-h) - E(β))` for `0 < h ≤ β`, where `E` is the mean total action of the half box. With a bounded specific heat this is of order `L²`, not a constant. Arguments of this kind hold for
+    models with a transition too, so these two properties alone cannot give the bound in 34.
+36. **`Scale.true_scale`, `Scale.bounded_size`, `TrueScale.clay_of_jump`** (in `joint/`) The climb at the right rate, and the link to the Clay problem. Let `A` be the box test number and `l = log(1/A)`. Suppose `J ≤ r(β) A (l + c √l)` at all sizes where the test holds, and let `R' = r`. Then the test holds at a size
+    `L(β)` with `L(β) exp(-R(β))` bounded. So if the lattice spacing is at most a constant times `exp(-R(β))`, the physical size is bounded, and with existence this gives the Clay problem. Both conditions are open. The factor `l + c √l` is what a gas of particles gives: an estimate for SU(2) in four dimensions
+    needs `c ≤ 4.4` with `r = d log(1/a)/dβ` (`numerics/climb.py`).
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bound on the jump in 34 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -146,7 +151,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 34, 275 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 36, 279 modules
 
 ## Credit
 
