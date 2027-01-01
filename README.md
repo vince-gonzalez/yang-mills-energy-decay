@@ -75,13 +75,16 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 22. **`Bridge.gap_of_variance`, `Bridge.clay_of_long`** (in `joint/`) The patch inequality gives a gap. If it holds on lattices with fixed sides in space and infinitely many lengths in time, every
    excited eigenvalue of the transfer matrix is below the top one by a factor per block that depends only on the block radius and the margin. With a bound on one box number, and existence,
    this gives the Clay statement, without the slab bound of 18. The patch inequality and the bound on the number are open at weak coupling.
+23. **`Rows.gap_of_rows`, `Rows.clay_of_rows`, `Damp.lost`** (in `joint/`) In 22 a block may be a whole slab in time, because the box in space has a bounded physical size. Then the blocks stand in
+   single file on a circle and not on a four-dimensional grid. The variance inequality for boxes gives the one for these rows, with the constant times the number of boxes in a row (`rows_of_boxes`).
+   With averages that are mixed in only partly, the box needs about 6e3 blocks in the length `n` at least, instead of 1.5e14. The inequality for rows is open at weak coupling.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16 and 22, the slab bound in 18 and the bound on the box number in 22 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 and the bound on the box number in 22 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -107,7 +110,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 22, 238 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 23, 240 modules
 
 ## Credit
 

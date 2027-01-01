@@ -82,9 +82,14 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    lengths in time, the transfer matrix on these sides has a gap, at a rate per block that depends only on the block radius and the constant. With 12 this replaces the bound seen from outside a slab by a
    bound on one box number. The whole step is in Lean, for lattices with four different sides (`Stretch`), the trace formula for two times (`TwoTime`) and the limit of infinite time (`LongTime`).
 
-**What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. And the constant is very small: for block radius 1 and margin 1 the rate is about 3e-14 per block, so the box must
-have at least 1e14 blocks per side, whatever the box number is. The physical size of the box may be any fixed length, so the statement is not empty for that reason, but the constant is useless for a computation. Two inputs stay open at weak
-coupling: the patch inequality on these lattices, and the bound on the box number.
+14. **Blocks in single file** (`Rows.gap_of_rows`, `Rows.clay_of_rows`). In 13 a block may be a whole slab in time. The open inequality is then about a chain of blocks on a circle. It follows from the inequality for
+   boxes with the constant times the number of boxes in a slab (`Rows.rows_of_boxes`), which does not depend on the mesh if the box has a bounded number of blocks.
+
+**What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
+number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
+
+**What two solvable models say** (`numerics/rows_free.py`, calculated, not proved). For free modes the constant in the inequality for rows is set by the slowest mode. It stays bounded when the mesh goes to zero, and fast modes do not
+make it worse. For two states with a barrier it grows when the gap closes. So the inequality for rows has no extra difficulty from short distances in these models, and we expect it to be about as hard as the gap of one box. It is not a way around that question.
 
 **Conjecture (not proved).** For every compact simple group there are a block size, a patch size and a margin, in physical units, for which the averaged patch
 inequality holds at infinitely many periods and meshes. With the bound on the insertion and existence it gives the Clay statement.

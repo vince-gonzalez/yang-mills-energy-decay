@@ -506,7 +506,50 @@ Theorem~\ref{longclock} gives a gap $m=|\log\theta|/(2qD)$ on the sides $4n$. By
 \end{proof}
 
 Both conditions are open at weak coupling. In (2) the right side is a fixed number times the number $n/D$ of blocks. That number is very small: about $3\cdot10^{-14}$ for $R=1$ and $\delta\ge1$. So the box must have at least $10^{14}$ blocks in each direction. This is allowed, since
-$\ell$ may be any number that does not depend on the mesh, but we made no attempt at a good constant.
+$\ell$ may be any number that does not depend on the mesh. Two changes make the number much better.
+
+\subsection*{Blocks in single file}
+
+First, the averages can be gentle.
+
+\begin{lemma}[Light-Touch Lemma]\label{light}
+Let $E_b$ be averages over boxes as in Theorem~\ref{onerate}, each of which has at most $G$ neighbours, itself included. Let $0<\eta\le1$ and let $T$ be the product of the maps $1-\eta(1-E_b)$ over all boxes in some order. Then
+\[ (2\eta-\eta^2)\sum_b\|(1-E_b)Tf\|^2\le(1+\eta G)^2\bigl(\|f\|^2-\|Tf\|^2\bigr). \]
+\end{lemma}
+
+\begin{proof}
+Let $r_b=\|(1-E_b)f_b\|$, where $f_b$ is the function just before the map of $b$ is applied. That map lowers the square norm by exactly $(2\eta-\eta^2)r_b^2$. A later map of a box $j$ changes $(1-E_b)f$ by at most $\eta r_j$ if $j$ is a neighbour of $b$, and does not raise its norm
+otherwise. So $\|(1-E_b)Tf\|\le r_b+\eta\sum_jr_j$ over the neighbours $j$, and the sum of the squares is at most $(1+\eta G)^2\sum_br_b^2$.
+\end{proof}
+
+With $\eta=1$ the loss is of order $G^2$. With $\eta=1/G$ it is $4G^2/(2G-1)$, which is of order $G$.
+
+Second, the box in space has a bounded physical size. So a block can be a whole slab in time. Let the lattice have $pD$ steps in time. For $t\in\mathbb Z/p$ let the \emph{row} $t$ be the set of all links whose time is at most $RD$ steps from $tD$, and let $E_t$ be the average over it. The blocks now stand in single file on a circle,
+and each has at most $4R+3$ neighbours instead of $(4R+7)^4$.
+
+\begin{theorem}[Single-File Theorem]\label{rows}
+Fix $\beta\ge0$ and the sides in space. Suppose that, for infinitely many lengths in time, every continuous $F$ and all continuous $F_t$ that do not depend on the links in the row $t$ satisfy
+\begin{equation}\label{rowvar} \Bigl\|F-\int F\,d\mu\Bigr\|^2\le K\sum_t\|F-F_t\|^2 \end{equation}
+with one constant $K>0$. Put $c=4K(4R+3)^2/(8R+5)$. Then for all $i\ne0$
+\[ \frac{\mu_i}{\mu_0}\le e^{-\rho/D},\qquad \rho=\frac{\log(1+1/c)}{2(4R+4)(2R+1)} . \]
+\end{theorem}
+
+\begin{proof}
+As for Theorem~\ref{longclock}, with Lemma~\ref{light} for $\eta=1/(4R+3)$.
+\end{proof}
+
+If the variance inequality holds for boxes with the constant $K$, then (\ref{rowvar}) holds with $K$ times the number of boxes in one row, because a function that does not depend on a row does not depend on the boxes inside it. The converse is not claimed. Patches of rows give (\ref{rowvar}) with $K=2/\min(\delta,1)$, by
+the proof of Theorem~\ref{variance}. So we get a second form of the criterion.
+
+\begin{theorem}[Single-File Criterion]\label{rowcrit}
+In Theorem~\ref{longpatch} the boxes may be replaced by rows, $|\log\theta|/(2q)$ by $\rho$, and $D$ need not divide $4n$.
+\end{theorem}
+
+For $R=1$ and $\delta\ge1$ we have $\rho\approx6.8\cdot10^{-4}$, so about $6\cdot10^3$ blocks in the length $n$ are needed at least, instead of $1.5\cdot10^{14}$. The patches are now intervals of rows on a circle, as in the setting of Knabe.
+
+The inequality (\ref{rowvar}) is open at weak coupling. In two models it can be computed exactly (\texttt{numerics/rows\_free.py}). For a free mode with frequency $w$ per block and $R=1$, the constant $K$ stays bounded when the steps in time get finer. It is about $2/w^2$ for small $w$ and tends to $1/2$ for large $w$. Many independent modes have
+the largest of their constants. So in the free theory only the slowest mode matters, and the number of fast modes, which grows when the mesh goes to zero, does not. For a chain with two states and a barrier between them, $K$ also grows when the gap closes. In both models the constant did not depend on the length in time. This is a calculation in models and says nothing about the slowest mode of the
+gauge theory, which is the question.
 
 \subsection*{A bound seen from outside a slab}
 
@@ -610,6 +653,9 @@ Theorem \ref{gapbox} & \lean{gap_iff_box}, \lean{clay_of_gap}\\
 Theorem \ref{onerate} & \lean{one_rate}, \lean{rate_of_weighted}\\
 Theorem \ref{longclock} & \lean{excited_of_variance}, \lean{gap_of_variance}\\
 Theorem \ref{longpatch} & \lean{clay_of_long}\\
+Lemma \ref{light} & \lean{Damp.lost}\\
+Theorem \ref{rows} & \lean{excited_of_rows}, \lean{gap_of_rows}, \lean{rows_of_boxes}\\
+Theorem \ref{rowcrit} & \lean{clay_of_rows}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
