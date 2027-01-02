@@ -244,6 +244,11 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **Size.** The constants are crude. From the bound above `L` is about 4.1e7 for `g = 1` and 3.0e7 for `g = 4`. The calculated Gaussian number is already below 0.058 at 10 coarse sites for `g = 1`.
    **What it is not.** It is the first step, at the coarse field 1, for our rule. It says nothing about the number of the Wilson cubes, and nothing about a mass gap. In a theory without a gap the same argument should work, since the frozen links remove the slow modes of one block only. Of the list in 45, (a) to (d) are still open, and so is the compact interval of `β` between small and large `β`.
    **The interval in the middle** (`Weak.sizes`, `Weak.one_gear`). The number of a fixed box is continuous in `β`, so the couplings that pass at a given size are an open set, and finitely many sizes cover the interval if each coupling has one. The hypothesis of `one_gear` is stated for each `β > 0` separately, with a strict inequality. It asks for no uniformity. It is a hypothesis and we have no proof of it. It would fail at a coupling where the frozen model has a transition with long correlations or two phases.
+47. **The coarse field moves** (`Ball.laplace_family`, `Form.square`, `Form.en_up`, `Form.aloof`, `Deep.flat_field`, `Deep.energy`, `Deep.deep_field`, `Deep.drift`, `Weak.drift_pass`). This is a part of (a) in 45, for SU(2) at weak coupling.
+   **The scale.** The theorems treat coarse fields with `β (1 - Re tr V / 2) ≤ R` on each link, for any fixed `R`. This is the size at which the Gaussian weight of a coarse link is of order one. A large box has links outside this set with high probability, for every `R`. They are not treated.
+   **How.** The fine field follows the coarse field: with a linear term the quadratic form has a minimum `E(v)`, and completing the square gives `exp(-E(v)/2)` times the Gaussian integral at 1. If the field is repeated on a torus of twice the length, the minimiser is repeated too and `E` doubles exactly (`en_up`). So it cancels in the number of a box. The scaled fields with a fixed `R` are a compact set, which gives one `β₀` for all of them (`drift`, by contradiction, so there is no value for `β₀`).
+   **Locality of the energy** (`aloof`). `E` is the exact limit of the effective action on a fixed box. Its cross term for two separated fields is at most `2 √(κ C) ρ^k √(g|v|²) √(g|v'|²)`, with `κ`, `C`, `ρ` from 46. The separation is measured in one coordinate, through any map to a cycle that changes by 0 or 1 per step. Bounds of this kind are known in the work on block averages at weak coupling; we claim the Lean proof and the constants for this rule, not a new idea.
+   **What it is not.** The limit `β → ∞` is taken for a fixed box. For a fixed large `β` and a growing box the corrections to the Gaussian limit are not controlled, and this is the hard part of the problem at weak coupling. The argument uses nothing that an abelian theory lacks. So (a) for large fields, (b), (c) and (d) of 45 are open.
 
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
@@ -296,7 +301,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 315 of 315 modules. The first 223 were built from empty; the later 92 were added to the same folder as they were written.
+- the joined proof in `joint/`: 317 of 317 modules. The first 223 were built from empty; the later 94 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

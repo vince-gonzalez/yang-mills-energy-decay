@@ -98,9 +98,9 @@ theorem act_low {g : ℝ} (g0 : 0 < g) (U : GaugeConfig su2 X) : (kap g)⁻¹ * 
   · exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => by split_ifs; exacts [gap_nonneg _, le_rfl]
 
 /-- **The action near the identity.** -/
-theorem act_lim (g : ℝ) (U : ℝ → GaugeConfig su2 X) (y : Fld X) (h : ∀ l, Tan (fun s => U s l) fun i => y (l, i)) :
-    Tendsto (fun s => (s ^ 2)⁻¹ * act g (U s)) (𝓝[>] 0) (𝓝 (form g y y / 2)) := by
-  have v : ∀ x μ, Tan (fun s => put tree (U s) ⟨x, μ⟩) (cl y x μ) := fun x μ => by
+theorem act_lim (g : ℝ) {α : Type} {m : Filter α} {r : α → ℝ} (hr : Tendsto r m (𝓝[>] 0)) (U : α → GaugeConfig su2 X) (y : Fld X) (h : ∀ l, Tan m r (fun s => U s l) fun i => y (l, i)) :
+    Tendsto (fun s => (r s ^ 2)⁻¹ * act g (U s)) m (𝓝 (form g y y / 2)) := by
+  have v : ∀ x μ, Tan m r (fun s => put tree (U s) ⟨x, μ⟩) (cl y x μ) := fun x μ => by
     by_cases t : tree (⟨x, μ⟩ : Link X)
     · have e1 : (fun s => put tree (U s) ⟨x, μ⟩) = fun _ => 1 := funext fun s => if_pos t
       have e2 : cl y x μ = 0 := funext fun i => if_pos t
@@ -108,24 +108,24 @@ theorem act_lim (g : ℝ) (U : ℝ → GaugeConfig su2 X) (y : Fld X) (h : ∀ l
     · have e1 : (fun s => put tree (U s) ⟨x, μ⟩) = fun s => U s ⟨x, μ⟩ := funext fun s => if_neg t
       have e2 : cl y x μ = fun i => y (⟨x, μ⟩, i) := funext fun i => if_neg t
       rw [e1, e2]; exact h _
-  have p1 : ∀ x μ ν, Tendsto (fun s => (s ^ 2)⁻¹ * if μ < ν then gap (hol (put tree (U s)) x μ ν) else 0) (𝓝[>] 0) (𝓝 (if μ < ν then (∑ i, da y x μ ν i ^ 2) / 2 else 0)) := fun x μ ν => by
+  have p1 : ∀ x μ ν, Tendsto (fun s => (r s ^ 2)⁻¹ * if μ < ν then gap (hol (put tree (U s)) x μ ν) else 0) m (𝓝 (if μ < ν then (∑ i, da y x μ ν i ^ 2) / 2 else 0)) := fun x μ ν => by
     by_cases q : μ < ν
     · simp only [if_pos q]
-      have a := (((v x μ).mul (v (Lattice4D.shift x μ) ν)).mul (v (Lattice4D.shift x ν) μ).inv).mul (v x ν).inv
+      have a := (((v x μ).mul hr (v (Lattice4D.shift x μ) ν)).mul hr ((v (Lattice4D.shift x ν) μ).inv hr)).mul hr ((v x ν).inv hr)
       have e : cl y x μ + cl y (Lattice4D.shift x μ) ν + -cl y (Lattice4D.shift x ν) μ + -cl y x ν = da y x μ ν := by funext i; simp only [Pi.add_apply, Pi.neg_apply]; unfold da; ring
       rw [e] at a; exact a.gap
     · simp only [if_neg q, mul_zero]; exact tendsto_const_nhds
-  have p2 : ∀ x μ, Tendsto (fun s => (s ^ 2)⁻¹ * if corner x then gap (put tree (U s) ⟨x, μ⟩ * put tree (U s) ⟨Lattice4D.shift x μ, μ⟩) else 0) (𝓝[>] 0) (𝓝 (if corner x then (∑ i, pa y x μ i ^ 2) / 2 else 0)) := fun x μ => by
+  have p2 : ∀ x μ, Tendsto (fun s => (r s ^ 2)⁻¹ * if corner x then gap (put tree (U s) ⟨x, μ⟩ * put tree (U s) ⟨Lattice4D.shift x μ, μ⟩) else 0) m (𝓝 (if corner x then (∑ i, pa y x μ i ^ 2) / 2 else 0)) := fun x μ => by
     by_cases q : corner x
-    · simp only [if_pos q]; exact ((v x μ).mul (v (Lattice4D.shift x μ) μ)).gap
+    · simp only [if_pos q]; exact ((v x μ).mul hr (v (Lattice4D.shift x μ) μ)).gap
     · simp only [if_neg q, mul_zero]; exact tendsto_const_nhds
-  have p3 : ∀ x μ, Tendsto (fun s => (s ^ 2)⁻¹ * if tree (⟨x, μ⟩ : Link X) then gap (U s ⟨x, μ⟩) else 0) (𝓝[>] 0) (𝓝 (if tree (⟨x, μ⟩ : Link X) then (∑ i, y (⟨x, μ⟩, i) ^ 2) / 2 else 0)) := fun x μ => by
+  have p3 : ∀ x μ, Tendsto (fun s => (r s ^ 2)⁻¹ * if tree (⟨x, μ⟩ : Link X) then gap (U s ⟨x, μ⟩) else 0) m (𝓝 (if tree (⟨x, μ⟩ : Link X) then (∑ i, y (⟨x, μ⟩, i) ^ 2) / 2 else 0)) := fun x μ => by
     by_cases q : tree (⟨x, μ⟩ : Link X)
     · simp only [if_pos q]; exact (h _).gap
     · simp only [if_neg q, mul_zero]; exact tendsto_const_nhds
   have all := ((tendsto_finsetSum univ fun x _ => tendsto_finsetSum univ fun μ _ => tendsto_finsetSum univ fun ν _ => p1 x μ ν).add
     ((tendsto_finsetSum univ fun x _ => tendsto_finsetSum univ fun μ _ => p2 x μ).const_mul g)).add (tendsto_finsetSum univ fun x _ => tendsto_finsetSum univ fun μ _ => p3 x μ)
-  have lhs : ∀ s, (s ^ 2)⁻¹ * act g (U s) = (∑ x, ∑ μ, ∑ ν, (s ^ 2)⁻¹ * if μ < ν then gap (hol (put tree (U s)) x μ ν) else 0) + g * (∑ x, ∑ μ : Fin 4, (s ^ 2)⁻¹ * if corner x then gap (put tree (U s) ⟨x, μ⟩ * put tree (U s) ⟨Lattice4D.shift x μ, μ⟩) else 0) + ∑ x, ∑ μ : Fin 4, (s ^ 2)⁻¹ * if tree (⟨x, μ⟩ : Link X) then gap (U s ⟨x, μ⟩) else 0 := fun s => by
+  have lhs : ∀ s, (r s ^ 2)⁻¹ * act g (U s) = (∑ x, ∑ μ, ∑ ν, (r s ^ 2)⁻¹ * if μ < ν then gap (hol (put tree (U s)) x μ ν) else 0) + g * (∑ x, ∑ μ : Fin 4, (r s ^ 2)⁻¹ * if corner x then gap (put tree (U s) ⟨x, μ⟩ * put tree (U s) ⟨Lattice4D.shift x μ, μ⟩) else 0) + ∑ x, ∑ μ : Fin 4, (r s ^ 2)⁻¹ * if tree (⟨x, μ⟩ : Link X) then gap (U s ⟨x, μ⟩) else 0 := fun s => by
     rw [act_parts]; simp only [← mul_sum]; ring
   have rhs : form g y y / 2 = (∑ x, ∑ μ, ∑ ν, if μ < ν then (∑ i, da y x μ ν i ^ 2) / 2 else 0) + g * (∑ x, ∑ μ : Fin 4, if corner x then (∑ i, pa y x μ i ^ 2) / 2 else 0) + ∑ x, ∑ μ : Fin 4, if tree (⟨x, μ⟩ : Link X) then (∑ i, y (⟨x, μ⟩, i) ^ 2) / 2 else 0 := by
     have i1 : ∀ (p : Prop) [Decidable p] (f : Fin 3 → ℝ), (if p then (∑ i, f i) / 2 else 0) = (∑ i, if p then f i else 0) / 2 := fun p _ f => by split_ifs <;> simp
@@ -235,7 +235,7 @@ theorem flat {g : ℝ} (g0 : 0 < g) : Tendsto (fun β => one β ^ Fintype.card {
   have hi : Integrable fun w : Fld X => Real.exp (-(form g w w / 2)) := by
     refine Integrable.of_integral_ne_zero ?_
     rw [← gs_flat]; exact (gs_pos g0).ne'
-  have l := laplace (L := Link X) (act_cont g) (inv_pos.2 (kap_pos g0)) (act_low g0) (form_cont g) hi (act_lim g)
+  have l := laplace (L := Link X) (act_cont g) (inv_pos.2 (kap_pos g0)) (act_low g0) (form_cont g) hi (act_lim g tendsto_id)
   rw [← gs_flat] at l
   have t : Tendsto (fun β : ℝ => (√β)⁻¹) atTop (𝓝[>] 0) := tendsto_inv_atTop_nhdsGT_zero.comp Real.tendsto_sqrt_atTop
   refine (l.comp t).congr' ?_
@@ -255,24 +255,32 @@ lemma frz_pos {P : X → Prop} [DecidablePred P] (β γ : ℝ) : 0 < frz su2 β 
   haveI : IsProbabilityMeasure (haarConfigG su2 (Site := X)) := by unfold haarConfigG; infer_instance
   exact integral_exp_pos (ci (Real.continuous_exp.comp c1))
 
+section Up
+variable {Y : Type} [Lattice4D Y] [Chess Y] [Fintype Y] [DecidableEq Y] {m : ℕ} (C : Cover X Y m)
+include C
+lemma card_up : (Fintype.card (Link Y) : ℝ) = 2 * Fintype.card (Link X) := by
+  have h1 : ∀ (Z : Type) [Fintype Z], (Fintype.card (Link Z) : ℝ) = ∑ z : Z, (4 : ℝ) := fun Z _ => by
+    rw [card_link]; simp; ring
+  rw [h1, h1]; exact C.sum fun _ => 4
+
+lemma tree_up : (Fintype.card {l : Link Y // tree l} : ℝ) = 2 * Fintype.card {l : Link X // tree l} := by
+  have h1 : ∀ (Z : Type) [Lattice4D Z] [Chess Z] [Fintype Z] [DecidableEq Z], (Fintype.card {l : Link Z // tree l} : ℝ) = ∑ z : Z, ∑ μ : Fin 4, if tree (⟨z, μ⟩ : Link Z) then (1 : ℝ) else 0 := fun Z _ _ _ _ => by
+    rw [← sum_link (X := Z) fun l => if tree l then (1 : ℝ) else 0, ← sum_filter, sum_const, Fintype.card_subtype]; simp
+  rw [h1, h1]
+  have t : ∀ y μ, tree (⟨C.π y, μ⟩ : Link X) ↔ tree (⟨y, μ⟩ : Link Y) := fun y μ => by unfold tree; simp only [C.πo]
+  have := C.sum fun x => ∑ μ : Fin 4, if tree (⟨x, μ⟩ : Link X) then (1 : ℝ) else 0
+  simp only [t] at this
+  exact this
+end Up
+
 /-- **The Deep Theorem.** Let `Y` be a box of twice the length. When `β → ∞` with `γ = g β`, the number of the frozen box tends to that of the Gaussian form. -/
 theorem deep {Y : Type} [Lattice4D Y] [Chess Y] [Fintype Y] [DecidableEq Y] {m : ℕ} (C : Cover X Y m) {g : ℝ} (g0 : 0 < g) :
     Tendsto (fun β => 2 * Real.log (frz su2 β (g * β) (corner (X := X))) - Real.log (frz su2 β (g * β) (corner (X := Y)))) atTop (𝓝 (2 * Real.log (gs (op (X := X) g)) - Real.log (gs (op (X := Y) g)))) := by
   have a := ((flat (X := X) g0).log (gs_pos g0).ne').const_mul 2
   have b := (flat (X := Y) g0).log (gs_pos g0).ne'
   refine (a.sub b).congr' ?_
-  have c1 : (Fintype.card (Link Y) : ℝ) = 2 * Fintype.card (Link X) := by
-    have h1 : ∀ (Z : Type) [Fintype Z], (Fintype.card (Link Z) : ℝ) = ∑ z : Z, (4 : ℝ) := fun Z _ => by
-      rw [card_link]; simp; ring
-    rw [h1, h1]; exact C.sum fun _ => 4
-  have c2 : (Fintype.card {l : Link Y // tree l} : ℝ) = 2 * Fintype.card {l : Link X // tree l} := by
-    have h1 : ∀ (Z : Type) [Lattice4D Z] [Chess Z] [Fintype Z] [DecidableEq Z], (Fintype.card {l : Link Z // tree l} : ℝ) = ∑ z : Z, ∑ μ : Fin 4, if tree (⟨z, μ⟩ : Link Z) then (1 : ℝ) else 0 := fun Z _ _ _ _ => by
-      rw [← sum_link (X := Z) fun l => if tree l then (1 : ℝ) else 0, ← sum_filter, sum_const, Fintype.card_subtype]; simp
-    rw [h1, h1]
-    have t : ∀ y μ, tree (⟨C.π y, μ⟩ : Link X) ↔ tree (⟨y, μ⟩ : Link Y) := fun y μ => by unfold tree; simp only [C.πo]
-    have := C.sum fun x => ∑ μ : Fin 4, if tree (⟨x, μ⟩ : Link X) then (1 : ℝ) else 0
-    simp only [t] at this
-    exact this
+  have c1 := card_up C
+  have c2 := tree_up C
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with β hβ
   have u : 0 < per β := unit_pos (inv_pos.2 (Real.sqrt_pos.2 hβ))
   have o := one_pos β

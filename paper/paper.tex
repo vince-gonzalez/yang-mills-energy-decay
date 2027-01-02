@@ -1034,8 +1034,25 @@ At $\beta=0$ we have $A=0$, and by Theorem~\ref{weak} one $L$ serves all $\beta\
 
 We do not prove the hypothesis of the corollary for intermediate $\beta$.
 
+The coarse field may also move by its natural amount at weak coupling. For a field $V$ on the coarse links let $Z(V)$ be the integral for $Z^{\rm fr}$ with $(U_1U_2)_\ell V_\ell^{-1}$ in place of $(U_1U_2)_\ell$. Let $V\oplus V$ be $V$ repeated on the torus of twice the length.
+
+\begin{theorem}[Drift]\label{drift}
+Let $G=SU(2)$, $\gamma=g\beta$ and $g>0$.
+\begin{enumerate}
+\item Fix a torus. If $\sqrt\beta\,(V-1)$ tends to $v$, then $Z(V)/Z(1)\to e^{-E(v)/2}$, where $E(v)$ is the minimum over $w$ of $\langle Tw,w\rangle$ with $|(w_1+w_2)_\ell-v_\ell|^2$ in place of $|(w_1+w_2)_\ell|^2$.
+\item There are $c$ and $\rho<1$ which depend on $g$ only such that, if the times of $v$ and $v'$ differ by more than $k+1$, then $|E(v+v')-E(v)-E(v')|\le c\,\rho^k|v||v'|$.
+\item There is an $L\ge256$ such that for every $R$ there is a $\beta_0$: for all $\beta\ge\beta_0$ and all $V$ with $\beta(1-\operatorname{Re}\operatorname{tr}V_\ell/2)\le R$ for each $\ell$, we have $|2\log Z(V)-\log Z(V\oplus V)|\le0.058$ for this $L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) As in Theorem~\ref{weak}; the lower bound for the exponent now holds up to a multiple of $1/\beta$, which costs a constant factor in the dominating function. Completing the square gives the limit. (2) Let $b$ and $b'$ be the linear terms. The cross term is $-2\langle b,T^{-1}b'\rangle$. With $M=1-T/C$ we have $T^{-1}b'=C^{-1}\sum_{j<k}M^jb'+M^kT^{-1}b'$. The terms with $j<k$ do not reach the support of $b$, and $\|M\|\le\rho$. (3) The minimiser for $v\oplus v$ is the repeated minimiser for $v$, so $E(v\oplus v)=2E(v)$, and $2\log Z(V)-\log Z(V\oplus V)$ tends to the Gaussian number, which does not depend on $v$. The set of the scaled fields is compact. If (3) fails for some $R$, a sequence of counterexamples has a convergent subsequence, and this contradicts the limit.
+\end{proof}
+
+Here the torus is fixed when $\beta\to\infty$. For a fixed $\beta$ and a growing torus the corrections are not controlled, and large fields are not treated.
+
 The constants in Theorem~\ref{weak} are crude: the proof gives $L$ of the order $10^7$ for $g=1$, and no value for $\beta_0$. For $\gamma=g\beta$ and $\beta\to\infty$ the Gaussian integral gives $A=4.13$, $0.244$ and $0.056$ at $4$, $8$ and $10$ coarse sites for $g=1$, and $1.23$, $0.0133$ and $0.0013$ for $g=4$ (\texttt{numerics/frozen\_limit.py}, calculated, not proved).
-Simulations of $SU(2)$ on small tori for $\beta$ between $1$ and $40$ agree with a fast fall, which is slowest at the crossover near $\beta=2.2$ (\texttt{numerics/frozen\_mc.py}). Theorems~\ref{frozen} and~\ref{weak} treat the first step and the coarse field $1$ only. Theorem~\ref{frozen} holds for $U(1)$ too, and nothing in the proof of Theorem~\ref{weak} looks special to a theory with a gap. So they say nothing about the fall of the number of the Wilson cubes.
+Simulations of $SU(2)$ on small tori for $\beta$ between $1$ and $40$ agree with a fast fall, which is slowest at the crossover near $\beta=2.2$ (\texttt{numerics/frozen\_mc.py}). Theorems~\ref{frozen} and~\ref{weak} treat the first step at the coarse field $1$, and Theorem~\ref{drift} only small coarse fields. Theorem~\ref{frozen} holds for $U(1)$ too, and nothing in the proofs of Theorems~\ref{weak} and~\ref{drift} looks special to a theory with a gap. So they say nothing about the fall of the number of the Wilson cubes.
 
 \begin{proposition}\label{ratchet}
 Let $\varepsilon>0$. There is a $j\le N(L)/\varepsilon$ with $N(2^{j+1}L)\ge N(2^jL)-\varepsilon$. So if for all $j\le N(L)/\varepsilon$ this inequality implies $N(2^jL)\le0.058$, then a cube with sides at most $2^{N(L)/\varepsilon}L$ passes.
@@ -1187,6 +1204,7 @@ Theorem \ref{seam} & \lean{latch}, \lean{toll}\\
 Theorem \ref{frozen} & \lean{symSpec}, \lean{constant_local}, \lean{idle_local}\\
 Theorem \ref{weak} & \lean{frozen_fixed}, \lean{deep}, \lean{weak_pass}, \lean{weak_local}\\
 Corollary \ref{onegear} & \lean{one_gear}\\
+Theorem \ref{drift} & \lean{energy}, \lean{aloof}, \lean{drift_pass}\\
 Proposition \ref{ratchet} & \lean{flat_passes}, \lean{rigid_iff}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\

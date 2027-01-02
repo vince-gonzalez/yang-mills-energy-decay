@@ -101,42 +101,45 @@ lemma im_neg (y : Fin 3 → ℝ) : im (-y) = -im y := by
   unfold im mat
   ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
 
-/-- `U s` leaves 1 in the direction `y`. -/
-def Tan (U : ℝ → su2.carrier) (y : Fin 3 → ℝ) : Prop := Tendsto (fun s => ((s⁻¹ : ℝ) : ℂ) • ((U s : M2) - 1)) (𝓝[>] 0) (𝓝 (im y))
+section Family
+variable {α : Type} {l : Filter α} {s : α → ℝ}
 
-lemma Tan.lim {U : ℝ → su2.carrier} {y : Fin 3 → ℝ} (h : Tan U y) : Tendsto (fun s => (U s : M2)) (𝓝[>] 0) (𝓝 1) := by
-  have a : Tendsto (fun s : ℝ => ((s : ℝ) : ℂ)) (𝓝[>] 0) (𝓝 0) := by
+/-- `U a` leaves 1 in the direction `y` at the speed `s a`, along the filter `l`. -/
+def Tan (l : Filter α) (s : α → ℝ) (U : α → su2.carrier) (y : Fin 3 → ℝ) : Prop := Tendsto (fun a => (((s a)⁻¹ : ℝ) : ℂ) • ((U a : M2) - 1)) l (𝓝 (im y))
+
+lemma Tan.lim (hs : Tendsto s l (𝓝[>] 0)) {U : α → su2.carrier} {y : Fin 3 → ℝ} (h : Tan l s U y) : Tendsto (fun a => (U a : M2)) l (𝓝 1) := by
+  have a : Tendsto (fun a => ((s a : ℝ) : ℂ)) l (𝓝 0) := by
     have : Tendsto (fun s : ℝ => ((s : ℝ) : ℂ)) (𝓝 0) (𝓝 ((0 : ℝ) : ℂ)) := (Complex.continuous_ofReal).tendsto 0
     rw [Complex.ofReal_zero] at this
-    exact this.mono_left nhdsWithin_le_nhds
+    exact this.comp (hs.mono_right nhdsWithin_le_nhds)
   have b := (a.smul h).add_const (1 : M2)
   rw [zero_smul, zero_add] at b
   refine b.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with s hs
-  have hs' : (s : ℂ) ≠ 0 := by exact_mod_cast (show (0 : ℝ) < s from hs).ne'
+  filter_upwards [hs.eventually self_mem_nhdsWithin] with a ha
+  have hs' : ((s a : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (show (0 : ℝ) < s a from ha).ne'
   rw [smul_smul, Complex.ofReal_inv, mul_inv_cancel₀ hs', one_smul, sub_add_cancel]
 
-lemma Tan.mul {U V : ℝ → su2.carrier} {y z : Fin 3 → ℝ} (hU : Tan U y) (hV : Tan V z) : Tan (fun s => U s * V s) (y + z) := by
-  have a := (Filter.Tendsto.mul hU hV.lim).add hV
+lemma Tan.mul (hs : Tendsto s l (𝓝[>] 0)) {U V : α → su2.carrier} {y z : Fin 3 → ℝ} (hU : Tan l s U y) (hV : Tan l s V z) : Tan l s (fun a => U a * V a) (y + z) := by
+  have a := (Filter.Tendsto.mul hU (hV.lim hs)).add hV
   rw [mul_one, ← im_add] at a
-  refine a.congr fun s => ?_
-  show _ = ((s⁻¹ : ℝ) : ℂ) • ((U s : M2) * (V s : M2) - 1)
+  refine a.congr fun a => ?_
+  show _ = (((s a)⁻¹ : ℝ) : ℂ) • ((U a : M2) * (V a : M2) - 1)
   rw [Matrix.smul_mul, ← smul_add, sub_mul, one_mul]; congr 1; abel
 
-lemma Tan.inv {U : ℝ → su2.carrier} {y : Fin 3 → ℝ} (h : Tan U y) : Tan (fun s => (U s)⁻¹) (-y) := by
-  have st : Tendsto (fun s => star (U s : M2)) (𝓝[>] 0) (𝓝 (star 1)) := (continuous_star.tendsto _).comp h.lim
+lemma Tan.inv (hs : Tendsto s l (𝓝[>] 0)) {U : α → su2.carrier} {y : Fin 3 → ℝ} (h : Tan l s U y) : Tan l s (fun a => (U a)⁻¹) (-y) := by
+  have st : Tendsto (fun a => star (U a : M2)) l (𝓝 (star 1)) := (continuous_star.tendsto _).comp (h.lim hs)
   have a := (Filter.Tendsto.mul st h).neg
   rw [star_one, one_mul, ← im_neg] at a
-  refine a.congr fun s => ?_
-  show _ = ((s⁻¹ : ℝ) : ℂ) • (star (U s : M2) - 1)
+  refine a.congr fun a => ?_
+  show _ = (((s a)⁻¹ : ℝ) : ℂ) • (star (U a : M2) - 1)
   rw [Matrix.mul_smul, mul_sub, su2.star_mul_self, mul_one, ← smul_neg, neg_sub]
 
-lemma Tan.one : Tan (fun _ => 1) 0 := by
+lemma Tan.one : Tan l s (fun _ => 1) 0 := by
   have e : im 0 = 0 := by unfold im mat; ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
   unfold Tan
   rw [e]
-  refine tendsto_const_nhds.congr fun s => ?_
-  show (0 : M2) = ((s⁻¹ : ℝ) : ℂ) • ((1 : M2) - 1)
+  refine tendsto_const_nhds.congr fun a => ?_
+  show (0 : M2) = (((s a)⁻¹ : ℝ) : ℂ) • ((1 : M2) - 1)
   rw [sub_self, smul_zero]
 
 lemma nf_cont : Continuous nf := by
@@ -150,19 +153,20 @@ lemma im_nf (y : Fin 3 → ℝ) : nf (im y) ^ 2 = 2 * ∑ i, y i ^ 2 := by
   simp [im, mat, Fin.sum_univ_three]; ring
 
 /-- The limit of the action of one factor. -/
-theorem Tan.gap {U : ℝ → su2.carrier} {y : Fin 3 → ℝ} (h : Tan U y) : Tendsto (fun s => (s ^ 2)⁻¹ * gap (U s)) (𝓝[>] 0) (𝓝 ((∑ i, y i ^ 2) / 2)) := by
+theorem Tan.gap {U : α → su2.carrier} {y : Fin 3 → ℝ} (h : Tan l s U y) : Tendsto (fun a => (s a ^ 2)⁻¹ * gap (U a)) l (𝓝 ((∑ i, y i ^ 2) / 2)) := by
   have a := (((nf_cont.tendsto _).comp h).pow 2).div_const 4
   rw [im_nf] at a
   have e : 2 * ∑ i, y i ^ 2 = 4 * ((∑ i, y i ^ 2) / 2) := by ring
   rw [e, mul_div_cancel_left₀ _ (by norm_num : (4 : ℝ) ≠ 0)] at a
-  refine a.congr fun s => ?_
-  show nf (((s⁻¹ : ℝ) : ℂ) • ((U s : M2) - 1)) ^ 2 / 4 = _
+  refine a.congr fun a => ?_
+  show nf ((((s a)⁻¹ : ℝ) : ℂ) • ((U a : M2) - 1)) ^ 2 / 4 = _
   rw [gap_far]
   unfold far
-  have q : nf (((s⁻¹ : ℝ) : ℂ) • ((U s : M2) - 1)) ^ 2 = (s ^ 2)⁻¹ * nf ((U s : M2) - 1) ^ 2 := by
+  have q : nf ((((s a)⁻¹ : ℝ) : ℂ) • ((U a : M2) - 1)) ^ 2 = (s a ^ 2)⁻¹ * nf ((U a : M2) - 1) ^ 2 := by
     rw [nf_sq, nf_sq]
     simp only [Matrix.smul_apply, norm_smul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, inv_pow]; ring
   rw [q]; ring
+end Family
 
 /-! ## The family of the ball -/
 
@@ -174,7 +178,7 @@ lemma pt_gap {x : Fin 4 → ℝ} (h : r2 x ≠ 0) : gap (pt x) = 1 - x 0 / √(r
   simp [mat]; ring
 
 /-- In the front half of the ball the direction is `y / x₀`. -/
-theorem pt_tan {x : Fin 4 → ℝ} (h : 0 < x 0) : Tan (fun s => pt (squeeze s x)) ![x 1 / x 0, x 2 / x 0, x 3 / x 0] := by
+theorem pt_tan {x : Fin 4 → ℝ} (h : 0 < x 0) : Tan (𝓝[>] 0) id (fun s => pt (squeeze s x)) ![x 1 / x 0, x 2 / x 0, x 3 / x 0] := by
   set q := x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 with hq
   have q0 : 0 ≤ q := by positivity
   set r : ℝ → ℝ := fun s => √(x 0 ^ 2 + s ^ 2 * q) with hr

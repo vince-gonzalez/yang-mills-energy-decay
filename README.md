@@ -163,13 +163,17 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 60. **`Deep.deep`, `Weak.weak_pass`, `Weak.weak_local`** (in `joint/`) **One frozen block step of SU(2) is local at weak coupling, with no hypothesis.** When `β → ∞` with `γ = g β`, the number of a frozen box of SU(2) tends to the Gaussian number in 59. So for every `g > 0` there are one size `L ≥ 256` and one `β₀` such that the frozen box passes for **all** `β ≥ β₀`, and the bound in 56 holds with this `L` for all of them.
     `L` is large and `β₀` is not explicit. This is about one step at the coarse field 1. It is not the mass gap, and the same should hold for U(1), which has none.
 61. **`Weak.one_gear`** (in `joint/`) The One Gear Theorem. Small `β` is settled by 57 and large `β` by 60, so a closed interval is left. If each `β > 0` has **some** size at which the frozen box of SU(2) is below 0.058, then one size bounds them all, and this step is local with one rate for all `β ≥ 0`. That each `β` in the middle has such a size is **not proved**.
+62. **`Form.en_up`, `Deep.energy`, `Form.aloof`** (in `joint/`) The coarse field may move. At weak coupling a coarse link of a block step moves by about `β^(-1/2)`. For a field `V` of SU(2) that leaves 1 in the direction `v` at this speed, the blocked weight divided by its value at 1 tends to `exp(-E(v)/2)`, with an explicit quadratic form `E`. Two fields whose times differ by more than `k + 1` do **not interact**:
+    their energies add up to an error of at most `const · ρ^k` times the sizes of the fields. The constant and `ρ < 1` are the same for every box.
+63. **`Deep.drift`, `Weak.drift_pass`** (in `joint/`) The Drift Theorem. The limit of the number of a box does not depend on the coarse field, because the energy of a field doubles exactly when the field is repeated. For every `g > 0` there is one size `L ≥ 256` such that for **every** `R` there is a `β₀`: for all `β ≥ β₀` and all coarse fields of SU(2) with `β (1 - Re tr V / 2) ≤ R` on each link, the number of the box is at most 0.058 in absolute value.
+    `L` does not depend on `R`. This is the first step only, for a fixed box. It is not a bound for large coarse fields, and it does not give a mass gap.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, the convergence and the inequalities in 47 to 49, the properties of one step in 52 and 53, and the condition on flat doublings in 54 are not proved at weak coupling. Of 53, a part is proved there: the first step at the coarse field 1, for SU(2), in 60.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, the convergence and the inequalities in 47 to 49, the properties of one step in 52 and 53, and the condition on flat doublings in 54 are not proved at weak coupling. Of 53, a part is proved there, for the first step of SU(2): at the coarse field 1 in 60, and for coarse fields of size `β^(-1/2)` in 62 and 63.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -195,7 +199,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 61, 315 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 63, 317 modules
 
 ## Credit
 

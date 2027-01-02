@@ -177,11 +177,13 @@ theorem front {q : (L × Fin 3 → ℝ) → ℝ} (hq : Continuous q) (hi : Integ
   congr 1
   rw [hI, volume_pi, Measure.restrict_pi_pi, integral_fintype_prod_eq_prod (fun (_ : L) (t : ℝ) => t ^ 3), Finset.prod_const, Finset.card_univ]
 
-/-- **The Laplace Theorem for SU(2).** -/
-theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} (c0 : 0 < c) (low : ∀ U, c * ∑ l, gap (U l) ≤ W U)
+/-- **The Laplace Theorem for SU(2).** The weight may change along the family, and the lower bound may fail by a multiple of `s ^ 2`. -/
+theorem laplace_family {α : Type} {m : Filter α} [m.IsCountablyGenerated] {s : α → ℝ} (ms : Tendsto s m (𝓝[>] 0)) {W : α → (L → su2.carrier) → ℝ} (hW : ∀ a, Continuous (W a)) {c D : ℝ} (c0 : 0 < c)
+    (low : ∀ᶠ a in m, ∀ U, c * ∑ l, gap (U l) ≤ W a U + D * s a ^ 2)
     {q : (L × Fin 3 → ℝ) → ℝ} (hq : Continuous q) (hi : Integrable fun w => Real.exp (-(q w / 2)))
-    (lim : ∀ (U : ℝ → L → su2.carrier) (y : L × Fin 3 → ℝ), (∀ l, Tan (fun s => U s l) fun i => y (l, i)) → Tendsto (fun s => (s ^ 2)⁻¹ * W (U s)) (𝓝[>] 0) (𝓝 (q y / 2))) :
-    Tendsto (fun s => (∫ U, Real.exp (-((s ^ 2)⁻¹ * W U)) ∂(Measure.pi fun _ : L => haarG su2)) / unit s ^ Fintype.card L) (𝓝[>] 0) (𝓝 (∫ w, Real.exp (-(q w / 2)))) := by
+    (lim : ∀ (U : α → L → su2.carrier) (y : L × Fin 3 → ℝ), (∀ l, Tan m s (fun a => U a l) fun i => y (l, i)) → Tendsto (fun a => (s a ^ 2)⁻¹ * W a (U a)) m (𝓝 (q y / 2))) :
+    Tendsto (fun a => (∫ U, Real.exp (-((s a ^ 2)⁻¹ * W a U)) ∂(Measure.pi fun _ : L => haarG su2)) / unit (s a) ^ Fintype.card L) m (𝓝 (∫ w, Real.exp (-(q w / 2)))) := by
+  have mp : ∀ᶠ a in m, 0 < s a := ms.eventually self_mem_nhdsWithin
   set K := ∫ t in Set.Ioo (0 : ℝ) 1, t ^ 3 with hK
   have K0 : 0 < K := quarter_pos
   set Fr : Set (L → Fin 4 → ℝ) := {x | ∀ l, x l 0 ∈ Set.Ioo (0 : ℝ) 1} with hFr
@@ -189,7 +191,7 @@ theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} 
     have : Fr = ⋂ l, (fun x : L → Fin 4 → ℝ => x l 0) ⁻¹' Set.Ioo 0 1 := by ext; simp [hFr]
     rw [this]
     exact MeasurableSet.iInter fun l => ((measurable_pi_apply 0).comp (measurable_pi_apply l)) measurableSet_Ioo
-  set f : ℝ → (L → Fin 4 → ℝ) → ℝ := fun s => (box L s).indicator fun x => Real.exp (-((s ^ 2)⁻¹ * W fun l => pt (squeeze s (x l)))) with hf
+  set f : α → (L → Fin 4 → ℝ) → ℝ := fun a => (box L (s a)).indicator fun x => Real.exp (-((s a ^ 2)⁻¹ * W a fun l => pt (squeeze (s a) (x l)))) with hf
   set f0 : (L → Fin 4 → ℝ) → ℝ := Fr.indicator fun x => Real.exp (-(q (fun p => x p.1 p.2.succ / x p.1 0) / 2)) with hf0
   set h : Fin 4 → ℝ → ℝ := fun i t => if i = 0 then (Set.Icc (-1 : ℝ) 1).indicator (fun _ => 1) t else Real.exp (-(c / 2) * t ^ 2) with hh
   have hint : ∀ i, Integrable (h i) := fun i => by
@@ -207,19 +209,21 @@ theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} 
       have a : ∀ᵐ z : Fin 4 → ℝ, z 0 ≠ r := (Measure.quasiMeasurePreserving_eval (fun _ : Fin 4 => (volume : Measure ℝ)) 0).ae (p := fun t => t ≠ r) (by simp [ae_iff])
       exact (Measure.quasiMeasurePreserving_eval (fun _ : L => (volume : Measure (Fin 4 → ℝ))) l).ae a
     filter_upwards [t 0, t 1] with x h0 h1 using ⟨h0, h1⟩
-  have dom : Tendsto (fun s => ∫ x, f s x) (𝓝[>] 0) (𝓝 (∫ x, f0 x)) := by
-    refine tendsto_integral_filter_of_dominated_convergence (fun x => ∏ l, ∏ i, h i (x l i)) ?_ ?_ bint ?_
-    · refine Eventually.of_forall fun s => ?_
-      exact ((Real.measurable_exp.comp (((hW.measurable.comp (gm s)).const_mul _).neg)).indicator (box_meas s)).aestronglyMeasurable
-    · filter_upwards [self_mem_nhdsWithin] with s hs
-      have s0 : 0 < s := hs
+  have dom : Tendsto (fun a => ∫ x, f a x) m (𝓝 (∫ x, f0 x)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun x => Real.exp D * ∏ l, ∏ i, h i (x l i)) ?_ ?_ (bint.const_mul _) ?_
+    · refine Eventually.of_forall fun a => ?_
+      exact ((Real.measurable_exp.comp ((((hW a).measurable.comp (gm (s a))).const_mul _).neg)).indicator (box_meas (s a))).aestronglyMeasurable
+    · filter_upwards [mp, low] with a ha low
+      obtain ⟨s, hs⟩ : ∃ t, t = s a := ⟨_, rfl⟩
+      have s0 : 0 < s := hs ▸ ha
+      rw [← hs] at low
       filter_upwards [nz] with x hx
       have hnn : ∀ l i, 0 ≤ h i (x l i) := fun l i => by
         simp only [hh]; split_ifs
         · exact Set.indicator_nonneg (fun _ _ => zero_le_one) _
         · exact (Real.exp_pos _).le
       by_cases hb : x ∈ box L s
-      · simp only [hf, Set.indicator_of_mem hb, Real.norm_eq_abs, Real.abs_exp]
+      · simp only [hf, ← hs, Set.indicator_of_mem hb, Real.norm_eq_abs, Real.abs_exp]
         have n : ∀ l, r2 (squeeze s (x l)) ≠ 0 := fun l => by
           rw [squeeze_r2]; have := pow_pos (abs_pos.2 (hx l).1) 2; rw [sq_abs] at this; positivity
         have each : ∀ l, ∏ i, h i (x l i) = Real.exp (-(c / 2 * (x l 1 ^ 2 + x l 2 ^ 2 + x l 3 ^ 2))) := fun l => by
@@ -236,24 +240,27 @@ theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} 
           have h3 : h 3 (x l 3) = Real.exp (-(c / 2) * x l 3 ^ 2) := by simp [hh]
           rw [h0, h1, h2, h3, one_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
         simp only [each]
-        rw [← Real.exp_sum]
+        rw [← Real.exp_sum, ← Real.exp_add]
         refine Real.exp_le_exp.2 ?_
-        rw [Finset.sum_neg_distrib, neg_le_neg_iff]
+        rw [Finset.sum_neg_distrib]
         have a := low fun l => pt (squeeze s (x l))
         have b : ∑ l, s ^ 2 * (x l 1 ^ 2 + x l 2 ^ 2 + x l 3 ^ 2) / 2 ≤ ∑ l, gap (pt (squeeze s (x l))) := Finset.sum_le_sum fun l _ => pt_low (hb l) (n l)
         have e : ∑ l, c / 2 * (x l 1 ^ 2 + x l 2 ^ 2 + x l 3 ^ 2) = (s ^ 2)⁻¹ * (c * ∑ l, s ^ 2 * (x l 1 ^ 2 + x l 2 ^ 2 + x l 3 ^ 2) / 2) := by
           rw [Finset.mul_sum, Finset.mul_sum]
           exact Finset.sum_congr rfl fun l _ => by field_simp
         rw [e]
-        exact mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left b c0.le).trans a) (by positivity)
-      · simp only [hf, Set.indicator_of_notMem hb, norm_zero]
-        exact Finset.prod_nonneg fun l _ => Finset.prod_nonneg fun i _ => hnn l i
+        have k := mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left b c0.le).trans a) (by positivity : 0 ≤ (s ^ 2)⁻¹)
+        have z : (s ^ 2)⁻¹ * (D * s ^ 2) = D := by field_simp
+        rw [mul_add (s ^ 2)⁻¹, z] at k
+        linarith
+      · simp only [hf, ← hs, Set.indicator_of_notMem hb, norm_zero]
+        exact mul_nonneg (Real.exp_pos _).le <| Finset.prod_nonneg fun l _ => Finset.prod_nonneg fun i _ => hnn l i
     · filter_upwards [nz] with x hx
       by_cases back : ∃ l, x l 0 < 0
       · obtain ⟨l, hl⟩ := back
         have z : f0 x = 0 := Set.indicator_of_notMem (fun h : x ∈ Fr => absurd (h l).1 (not_lt.2 hl.le)) _
         rw [z]
-        have up : Tendsto (fun s : ℝ => Real.exp (-((s ^ 2)⁻¹ * c))) (𝓝[>] 0) (𝓝 0) := by
+        have up0 : Tendsto (fun s : ℝ => Real.exp (-((s ^ 2)⁻¹ * c))) (𝓝[>] 0) (𝓝 0) := by
           refine Real.tendsto_exp_neg_atTop_nhds_zero.comp (Tendsto.atTop_mul_const c0 ?_)
           have a : Tendsto (fun s : ℝ => s ^ 2) (𝓝[>] 0) (𝓝[>] 0) := by
             refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
@@ -262,21 +269,27 @@ theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} 
               exact this.mono_left nhdsWithin_le_nhds
             · filter_upwards [self_mem_nhdsWithin] with s hs using pow_pos (show (0 : ℝ) < s from hs) 2
           exact tendsto_inv_nhdsGT_zero.comp a
+        have up := (up0.comp ms).const_mul (Real.exp D)
+        rw [mul_zero] at up
         refine squeeze_zero' (Eventually.of_forall fun s => Set.indicator_nonneg (fun _ _ => (Real.exp_pos _).le) _) ?_ up
-        filter_upwards [self_mem_nhdsWithin] with s hs
-        have s0 : 0 < s := hs
-        refine (Set.indicator_le_self' (fun _ _ => (Real.exp_pos _).le) x).trans (Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left ?_ (by positivity))))
-        refine le_trans ?_ (low _)
-        have := (pt_back hl s).trans (Finset.single_le_sum (f := fun l => gap (pt (squeeze s (x l)))) (fun l _ => gap_nonneg _) (Finset.mem_univ l))
-        nlinarith
+        filter_upwards [mp, low] with a ha low
+        refine (Set.indicator_le_self' (fun _ _ => (Real.exp_pos _).le) x).trans ?_
+        show _ ≤ Real.exp D * Real.exp (-((s a ^ 2)⁻¹ * c))
+        rw [← Real.exp_add]
+        refine Real.exp_le_exp.2 ?_
+        have t := (pt_back hl (s a)).trans (Finset.single_le_sum (f := fun l => gap (pt (squeeze (s a) (x l)))) (fun l _ => gap_nonneg _) (Finset.mem_univ l))
+        have k := mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left t c0.le).trans (low _)) (by positivity : 0 ≤ (s a ^ 2)⁻¹)
+        have z : (s a ^ 2)⁻¹ * (D * s a ^ 2) = D := by field_simp
+        rw [mul_add (s a ^ 2)⁻¹, z, mul_one] at k
+        linarith
       · push Not at back
         have pos : ∀ l, 0 < x l 0 := fun l => lt_of_le_of_ne (back l) (hx l).1.symm
-        have main : Tendsto (fun s => Real.exp (-((s ^ 2)⁻¹ * W fun l => pt (squeeze s (x l))))) (𝓝[>] 0) (𝓝 (Real.exp (-(q (fun p => x p.1 p.2.succ / x p.1 0) / 2)))) := by
-          refine (Real.continuous_exp.tendsto _).comp (Tendsto.neg (lim (fun s l => pt (squeeze s (x l))) _ fun l => ?_))
+        have main : Tendsto (fun a => Real.exp (-((s a ^ 2)⁻¹ * W a fun l => pt (squeeze (s a) (x l))))) m (𝓝 (Real.exp (-(q (fun p => x p.1 p.2.succ / x p.1 0) / 2)))) := by
+          refine (Real.continuous_exp.tendsto _).comp (Tendsto.neg (lim (fun a l => pt (squeeze (s a) (x l))) _ fun l => ?_))
           have t := pt_tan (pos l)
           have e : (fun i : Fin 3 => x l i.succ / x l 0) = ![x l 1 / x l 0, x l 2 / x l 0, x l 3 / x l 0] := by funext i; fin_cases i <;> rfl
-          show Tan (fun s => pt (squeeze s (x l))) fun i : Fin 3 => x l i.succ / x l 0
-          rw [e]; exact t
+          show Tan m s (fun a => pt (squeeze (s a) (x l))) fun i : Fin 3 => x l i.succ / x l 0
+          rw [e]; exact Tendsto.comp t ms
         have con : ∀ l, Tendsto (fun s => r2 (squeeze s (x l))) (𝓝[>] 0) (𝓝 (x l 0 ^ 2)) := fun l => by
           have c1 : Continuous fun s : ℝ => x l 0 ^ 2 + s ^ 2 * (x l 1 ^ 2 + x l 2 ^ 2 + x l 3 ^ 2) := by fun_prop
           have := c1.tendsto 0
@@ -287,31 +300,37 @@ theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} 
           have z : f0 x = 0 := Set.indicator_of_notMem (fun h : x ∈ Fr => absurd (h l).2 (not_lt.2 hl.le)) _
           rw [z]
           refine tendsto_const_nhds.congr' ?_
-          filter_upwards [(con l).eventually (lt_mem_nhds (by nlinarith : (1 : ℝ) < x l 0 ^ 2))] with s hs
-          exact (Set.indicator_of_notMem (fun h : x ∈ box L s => absurd (show r2 (squeeze s (x l)) < 1 from h l) (not_lt.2 hs.le)) _).symm
+          filter_upwards [ms.eventually ((con l).eventually (lt_mem_nhds (by nlinarith : (1 : ℝ) < x l 0 ^ 2)))] with a hs
+          exact (Set.indicator_of_notMem (fun h : x ∈ box L (s a) => absurd (show r2 (squeeze (s a) (x l)) < 1 from h l) (not_lt.2 hs.le)) _).symm
         · push Not at big
           have lt1 : ∀ l, x l 0 < 1 := fun l => lt_of_le_of_ne (big l) (hx l).2
           have z : f0 x = Real.exp (-(q (fun p => x p.1 p.2.succ / x p.1 0) / 2)) := Set.indicator_of_mem (show x ∈ Fr from fun l => ⟨pos l, lt1 l⟩) _
           rw [z]
           refine main.congr' ?_
           have all : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ l, r2 (squeeze s (x l)) < 1 := eventually_all.2 fun l => (con l).eventually (gt_mem_nhds (by nlinarith [pos l, lt1 l] : x l 0 ^ 2 < 1))
-          filter_upwards [all] with s hs
-          have m : x ∈ box L s := hs
-          simp only [hf, Set.indicator_of_mem m]
+          filter_upwards [ms.eventually all] with a hs
+          have mm : x ∈ box L (s a) := hs
+          simp only [hf, Set.indicator_of_mem mm]
   have v0 : ∫ x, f0 x = K ^ Fintype.card L * ∫ w, Real.exp (-(q w / 2)) := by
     rw [hf0, integral_indicator mFr]; exact front hq hi
   rw [v0] at dom
   have fin := dom.div_const (K ^ Fintype.card L)
   rw [mul_div_cancel_left₀ _ (pow_pos K0 _).ne'] at fin
   refine fin.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with s hs
-  have s0 : 0 < s := hs
+  filter_upwards [mp] with a s0
   have V0 : 0 < (volume ball).toReal⁻¹ := inv_pos.2 (ENNReal.toReal_pos ball_pos.ne' ball_fin)
-  rw [haar_box s0 (F := fun U => Real.exp (-((s ^ 2)⁻¹ * W U))) (Real.continuous_exp.comp (continuous_const.mul hW).neg), ← integral_indicator (box_meas s)]
-  show (∫ x, f s x) / K ^ Fintype.card L = (s ^ 3 * (volume ball).toReal⁻¹) ^ Fintype.card L * (∫ x, f s x) / (s ^ 3 * (volume ball).toReal⁻¹ * K) ^ Fintype.card L
+  rw [haar_box s0 (F := fun U => Real.exp (-((s a ^ 2)⁻¹ * W a U))) (Real.continuous_exp.comp (continuous_const.mul (hW a)).neg), ← integral_indicator (box_meas (s a))]
+  show (∫ x, f a x) / K ^ Fintype.card L = (s a ^ 3 * (volume ball).toReal⁻¹) ^ Fintype.card L * (∫ x, f a x) / (s a ^ 3 * (volume ball).toReal⁻¹ * K) ^ Fintype.card L
   rw [mul_pow _ K]
   exact (mul_div_mul_left _ _ (pow_pos (mul_pos (pow_pos s0 3) V0) (Fintype.card L)).ne').symm
 
+/-- The case of one weight. -/
+theorem laplace {W : (L → su2.carrier) → ℝ} (hW : Continuous W) {c : ℝ} (c0 : 0 < c) (low : ∀ U, c * ∑ l, gap (U l) ≤ W U)
+    {q : (L × Fin 3 → ℝ) → ℝ} (hq : Continuous q) (hi : Integrable fun w => Real.exp (-(q w / 2)))
+    (lim : ∀ (U : ℝ → L → su2.carrier) (y : L × Fin 3 → ℝ), (∀ l, Tan (𝓝[>] 0) id (fun s => U s l) fun i => y (l, i)) → Tendsto (fun s => (s ^ 2)⁻¹ * W (U s)) (𝓝[>] 0) (𝓝 (q y / 2))) :
+    Tendsto (fun s => (∫ U, Real.exp (-((s ^ 2)⁻¹ * W U)) ∂(Measure.pi fun _ : L => haarG su2)) / unit s ^ Fintype.card L) (𝓝[>] 0) (𝓝 (∫ w, Real.exp (-(q w / 2)))) :=
+  laplace_family (s := id) (D := 0) tendsto_id (fun _ => hW) c0 (Eventually.of_forall fun _ U => by rw [zero_mul, add_zero]; exact low U) hq hi lim
+
 end YMGap.Ball
 end
-#print axioms YMGap.Ball.laplace
+#print axioms YMGap.Ball.laplace_family
