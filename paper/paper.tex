@@ -969,7 +969,7 @@ Let $n_0<n_1<\dots<n_N$ be whole numbers, $n_0\ge1$, and let $D_M\ge0$ be the di
 For (1) go down from $N$. The steps give $D_M\le e^{\Lambda}\sum_{j\ge M}Ke^{-\kappa Yn_j}\le2Ke^{\Lambda}e^{-\kappa Yn_M}$, and this is at most $\rho$, so the next step is allowed. For (2) use $x^4\le384\,a^{-4}e^{ax/2}$ with $a=\kappa Y$ and sum again.
 \end{proof}
 
-In Corollary~\ref{twocubes} let the two cubes have the same bare coupling. If one block step has a bounded stretch and sees the period only through terms that wrap around the cube, then by (1) the couplings of the cubes at unit mesh differ by $O(e^{-\kappa Y})$, and by (2) $\delta$ can be taken as small as needed for large $Y$. Theorem~\ref{frozen} gives a part of this for the gauge field. In \cite{OpenAI} we found an abstract estimate that gives the stretch and a bound of the second kind for one term of second order, but not for
+In Corollary~\ref{twocubes} let the two cubes have the same bare coupling. If one block step has a bounded stretch and sees the period only through terms that wrap around the cube, then by (1) the couplings of the cubes at unit mesh differ by $O(e^{-\kappa Y})$, and by (2) $\delta$ can be taken as small as needed for large $Y$. Theorems~\ref{frozen} and~\ref{weak} give a part of this for the gauge field. In \cite{OpenAI} we found an abstract estimate that gives the stretch and a bound of the second kind for one term of second order, but not for
 the whole step. In a free field the constants per site behave in this way (\texttt{numerics/seam.py}).
 
 We can prove a part of this for a step of the gauge field. Take the rule of Theorem~\ref{template} in which a coarse link is the product $U_1U_2$ of two fine links in a row, times a noise $v$ with density proportional to $\exp(-\gamma(1-\operatorname{Re}\operatorname{tr}v/d))$. Let $v_n$ be $n^{-4}$ times the logarithm of the blocked weight at the coarse field $1$ on the torus with $n$ coarse sites per side. Up to a constant per link this weight is
@@ -996,8 +996,46 @@ Let $G$ be a closed subgroup of $U(d)$ and let $\beta,\gamma$ be real.
 (3) At $\beta=0$ the kernel is a product $f(a)f(a')$, so $\log Z^{\rm fr}$ is linear in the length and $A=0$. For a fixed torus $A$ is continuous in $\beta$ and $\gamma$.
 \end{proof}
 
-So the whole dependence of this step on the period is controlled by one inequality for an integral of finite dimension. We do not prove this inequality at weak coupling. For $\gamma=g\beta$ and $\beta\to\infty$ the Gaussian integral gives $A=4.13$, $0.244$ and $0.056$ at $4$, $8$ and $10$ coarse sites for $g=1$, and $1.23$, $0.0133$ and $0.0013$ for $g=4$ (\texttt{numerics/frozen\_limit.py}, calculated, not proved).
-Simulations of $SU(2)$ on small tori for $\beta$ between $1$ and $40$ agree with a fast fall, which is slowest at the crossover near $\beta=2.2$ (\texttt{numerics/frozen\_mc.py}). Theorem~\ref{frozen} treats the first step and the coarse field $1$ only. It holds for $U(1)$ too, so it says nothing about the fall of the number of the Wilson cubes.
+So the whole dependence of this step on the period is controlled by one inequality for an integral of finite dimension. For $SU(2)$ we can prove it at weak coupling.
+
+\begin{theorem}[Weak Coupling]\label{weak}
+Let $G=SU(2)$ and $g>0$. There are $L\ge256$ and $\beta_0$ such that for all $\beta\ge\beta_0$ the partition function $Z^{\rm fr}$ with $\gamma=g\beta$ passes the box test for this $L$. So for all $\beta\ge\beta_0$ and all even $n\ge4L$
+\[
+0\le16n^4(v_n-v_{2n})\le30\,e^{-n/(200L)} .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The gauge.} $Z^{\rm fr}$ is invariant under gauge transformations which are $1$ at the coarse sites. In each block of $2^4$ sites we use them to set the links of a tree to $1$; this does not change the integral. For $U\in SU(2)$ let $|U|=2\sqrt{1-\operatorname{Re}\operatorname{tr}U/2}$. Then $|UV|\le|U|+|V|$ and $|U^{-1}|=|U|$. Going through the links of a block in order, each link is bounded by plaquettes, coarse links and links already treated. This gives
+\[
+\sum_{\text{links}}|U|^2\le766\Bigl(\sum_{\mu\ne\nu}|U_{\mu\nu}|^2+\sum_\ell|(U_1U_2)_\ell|^2\Bigr)
+\]
+on every torus. After multiplying by one more factor $e^{-\beta(1-\operatorname{Re}\operatorname{tr}U/2)}$ for each link of a tree, the exponent is $-\beta W$ with $W\ge\kappa^{-1}\sum(1-\operatorname{Re}\operatorname{tr}U/2)$ and $\kappa=1532(1+1/g)$. The new factors and all constants per link cancel in $A$.
+
+\emph{The limit.} Write each link as $(\sqrt{1-|y|^2},y)$ or $(-\sqrt{1-|y|^2},y)$ with $y$ in the unit ball of $\mathbb R^3$, and put $y=\beta^{-1/2}w$. By the lower bound the integrand is dominated by a Gaussian function of $w$ and the second sheet vanishes. So for a fixed torus the integral, divided by a constant per link, tends to $\int e^{-\langle Tw,w\rangle/2}dw$, where $\langle Tw,w\rangle$ is the sum of the squares of the linearized plaquettes, of $g$ times those of the coarse links, and of the links of the trees.
+
+\emph{The Gaussian number.} We have $\kappa^{-1}\le T\le C$ with $C=257+16g$ on every torus, and $T$ moves the support of $w$ by at most two sites. Let $T'$ be the operator on the torus of twice the length. Then
+\[
+2\log\det T-\log\det T'=\sum_{k\ge1}\frac1k\Bigl(\operatorname{tr}(1-T'/C)^k-2\operatorname{tr}(1-T/C)^k\Bigr).
+\]
+For $2k$ below the length the bracket is zero, because a walk of $k$ steps does not close around the torus. With $\rho=1-1/(\kappa C)$ the rest is at most a constant times $L^4\rho^{2L}$. So the Gaussian number is less than $0.05$ for some $L\ge256$. For this $L$ we choose $\beta_0$ so that $A$ differs from its limit by less than $0.008$ for $\beta\ge\beta_0$. The last claim is Theorem~\ref{frozen}(2).
+\end{proof}
+
+\begin{corollary}\label{onegear}
+Let $G=SU(2)$ and $\gamma=g\beta$ with $g>0$. Suppose that for each $\beta>0$ there is some $L\ge256$ with $A<0.058$ for $Z^{\rm fr}$. Then there is an $M$ such that for all $\beta\ge0$ and all even $n\ge4M$
+\[
+0\le16n^4(v_n-v_{2n})\le30\,e^{-n/(200M)} .
+\]
+\end{corollary}
+
+\begin{proof}
+At $\beta=0$ we have $A=0$, and by Theorem~\ref{weak} one $L$ serves all $\beta\ge\beta_0$. On $[0,\beta_0]$ the sets $\{\beta:A<0.058\}$ for the sizes $L$ are open and cover the interval, so finitely many are enough. Let $M$ be the largest size.
+\end{proof}
+
+We do not prove the hypothesis of the corollary for intermediate $\beta$.
+
+The constants in Theorem~\ref{weak} are crude: the proof gives $L$ of the order $10^7$ for $g=1$, and no value for $\beta_0$. For $\gamma=g\beta$ and $\beta\to\infty$ the Gaussian integral gives $A=4.13$, $0.244$ and $0.056$ at $4$, $8$ and $10$ coarse sites for $g=1$, and $1.23$, $0.0133$ and $0.0013$ for $g=4$ (\texttt{numerics/frozen\_limit.py}, calculated, not proved).
+Simulations of $SU(2)$ on small tori for $\beta$ between $1$ and $40$ agree with a fast fall, which is slowest at the crossover near $\beta=2.2$ (\texttt{numerics/frozen\_mc.py}). Theorems~\ref{frozen} and~\ref{weak} treat the first step and the coarse field $1$ only. Theorem~\ref{frozen} holds for $U(1)$ too, and nothing in the proof of Theorem~\ref{weak} looks special to a theory with a gap. So they say nothing about the fall of the number of the Wilson cubes.
 
 \begin{proposition}\label{ratchet}
 Let $\varepsilon>0$. There is a $j\le N(L)/\varepsilon$ with $N(2^{j+1}L)\ge N(2^jL)-\varepsilon$. So if for all $j\le N(L)/\varepsilon$ this inequality implies $N(2^jL)\le0.058$, then a cube with sides at most $2^{N(L)/\varepsilon}L$ passes.
@@ -1087,7 +1125,7 @@ loses nothing against the variance inequality. For the Wilson measure at weak co
 
 The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
 theorems depend on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
-\begin{center}\footnotesize\renewcommand{\arraystretch}{0.92}
+\begin{center}\footnotesize\renewcommand{\arraystretch}{0.89}
 \begin{tabular}{ll}
 \toprule
 Statement & Lean name\\ \midrule
@@ -1147,6 +1185,8 @@ Corollary \ref{twocubes} & \lean{settled_cubes}, \lean{clay_of_cubes}\\
 Proposition \ref{ledger} & \lean{cube_deriv}, \lean{ledger}, \lean{decoy}\\
 Theorem \ref{seam} & \lean{latch}, \lean{toll}\\
 Theorem \ref{frozen} & \lean{symSpec}, \lean{constant_local}, \lean{idle_local}\\
+Theorem \ref{weak} & \lean{frozen_fixed}, \lean{deep}, \lean{weak_pass}, \lean{weak_local}\\
+Corollary \ref{onegear} & \lean{one_gear}\\
 Proposition \ref{ratchet} & \lean{flat_passes}, \lean{rigid_iff}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
