@@ -147,13 +147,18 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 50. **`Cube.cube_deriv`, `Cube.ledger_le`, `Cube.ledger`** (in `joint/`) The number of the cubes is zero at `β = 0`, and its derivative in `β` is the excess: the mean total action of the cube `2L` less 16 times that of the cube `L`, for an equal number of cells. So the number is the integral of the excess, and it can be measured. In a simulation with `L = 2, 3, 4` (`numerics/cubes_mc.py`, evidence, not proof) the number for U(1) above its transition
     is the same for `L = 3` and `L = 4` (81.0 ± 1.2 and 80.8 ± 3.2 at `β = 1.5`). For SU(2) it falls with the size (69.7 ± 0.2, 52.4 ± 0.9 and 40.0 ± 2.4 at `β = 2.4`). All of these are far above 0.058, and the boxes are far below 256.
 51. **`Cube.decoy`** (in `joint/`) What is not enough. The symmetry of the sides and the spectral form in every direction, which are all that the box test uses, are met by a function `Z` whose number never passes, at any size. A proof that the cubes pass must use more about the gauge field, and it must fail for U(1).
+52. **`Seam.latch`, `Seam.clutch`, `Seam.yoked`** (in `joint/`) Two boxes with the same bare coupling stay together. Take the cubes with sides `Y` and `2Y` and go from the finest mesh down to unit mesh, one block step at a time. Suppose that one step stretches distances by at most `1 + l`, where the sum of the `l` is bounded, and that the steps of the two cubes differ by at most `K exp(-κ Y n)` at the mesh `1/n`, because only what wraps around can
+    tell them apart. Then at every mesh the two states, and so the two couplings, differ by at most a constant times `exp(-κ Y n)`. The bounds are only needed near the states of the first cube: the second cannot leave this region. In `yoked` the stretch comes from a contraction estimate of the form that the source of the existence proof has as an abstract module.
+53. **`Seam.seam`, `Seam.toll`** (in `joint/`) Under the same hypotheses the constants per cell, which add up over all meshes with the weight `n^4`, differ so little that the cost `16 Y^4 (c - c')` of 49 is at most a constant times `exp(-κ Y / 2)`, for every number of meshes. So for large `Y` the bound `δ` in 49 can be as small as needed. That one step of the gauge field has these properties is **not proved**. For a free field one step has the
+    exponential law in a numerical test (`numerics/seam.py`).
+54. **`Cube.flat_passes`, `Cube.rigid_iff`** (in `joint/`) The number of the cubes is never negative, so among its first `N(L)/ε` doublings there is a flat one, which lowers it by at most `ε`. If flat doublings only start from passing cubes, a cube passes. For the Clay problem this is equivalent to the cube inequality. So what is open can be said as: **the number has no resting place above 0.058**. In the simulation of 50 the number for U(1) rests near 81.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, and the convergence and the inequalities in 47 to 49 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, the convergence and the inequalities in 47 to 49, the properties of one step in 52 and 53, and the condition on flat doublings in 54 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -179,7 +184,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 51, 300 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 54, 302 modules
 
 ## Credit
 
