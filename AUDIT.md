@@ -215,6 +215,12 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **The constant per cell.** We looked in the existence proof for a statement that its constant `v` is the same for two periods and found none. At each step it is changed by a mean over the sites of the box of logarithms at the identity (`vac` in `AnalyticBridge/VERIFIED_RESET_STEP/Evaluation.lean`), which can differ between boxes. We expect the difference to come only from terms that wrap around the box and from the coupling, but this is not proved. The theorem asks for an upper bound of the difference only.
    **The coupling.** For each period the existence proof has an arc of bare couplings for which the coupling at unit mesh lies in a fixed interval (`finite_coupling_arc` in `FullVolume/Stage/Coup.lean`), and convergence when that coupling converges (`Winter.convergence` in `FullVolume/Glide/Vac.lean`). On a fixed interval a subsequence converges, which is why meshes along a subsequence are allowed here. What is missing is that the bare coupling of a large period lies in the arcs of the two small tori.
    All of this was read at commit c1bb5a5, not checked in Lean by us.
+42. **The surplus: what was tried** (`Cube.excess`, `Cube.cube_deriv`, `Cube.ledger_le`, `Cube.ledger`, `Cube.decoy`). We looked for a bound on the number of the cubes at weak coupling and found none.
+   (a) *General arguments.* `decoy` is the function `Z = 2`, as for two vacua. It is symmetric and a sum of powers in every direction, and its number is `15 log 2` at every size. So these two properties alone give nothing. In `ledger` the excess is assumed integrable, which a continuous function is; continuity is not stated separately.
+   (b) *U(1).* By 32 the box test would give small centre twists and an area law in the boxes there, for U(1) with `z = -1` too. Guth and Fröhlich and Spencer proved that U(1) does not confine at weak coupling in four dimensions (Guth for the Villain action; we know both results from abstracts and citations). So an argument that also works for U(1) at large `β` cannot be right. This comparison is an argument, not a Lean theorem.
+   (c) *Coarser boxes with parameters*, as in 21. Write `log Z` of a cube as the number of cells times `F(α)` plus the logarithm for a coarse cube at strong coupling, with `α` chosen so that equality holds. The coarse part is small, so the number of the cubes is close to `16 L^4 (F(α_L) - F(α_2L))`. One `α` for both sizes is what is needed, and this is the open inequality again. It is the gap that Ito and Seiler describe, for two sizes in place of two twists.
+   (d) *Simulation* (`numerics/cubes_mc.py`). Heat bath and overrelaxation, integrated over `β` by the trapezoidal rule, with finer steps at the crossover of SU(2) and at the transition of U(1). The errors are statistical only, and the errors at different `β` in one column are correlated. For U(1) the cubes with `L = 3` and `L = 4` agree from `β = 1.2` on. For SU(2) the number falls from `L = 3` to `L = 4` by `12.4 ± 2.6` at `β = 2.4`. From `β = 3` on the fall is about two standard errors only.
+   This is what asymptotic freedom predicts: the larger cube has the stronger coupling. What is missing is a proof that the number falls by a definite amount at each doubling until it passes, which is the hypothesis of 11.
 
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
@@ -267,7 +273,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 299 of 299 modules. The first 223 were built from empty; the later 76 were added to the same folder as they were written.
+- the joined proof in `joint/`: 300 of 300 modules. The first 223 were built from empty; the later 77 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

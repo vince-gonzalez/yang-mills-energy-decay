@@ -942,6 +942,21 @@ In Theorem~\ref{settling} the half box can be replaced by the cube with sides $Y
 Also $N(L)\le16\bigl(\log Z(L)-16^{-k}\log Z(2^kL)\bigr)$ for $k\ge1$, because $16^{-k}\log Z(2^kL)$ does not increase with $k$. So it is enough that the finite-size part of the free energy of one torus is at most $0.0036$. This is another form of the open inequality and we have no bound for it at weak coupling. All boxes now have four equal sides, as in \cite{OpenAI}. We found there no statement that compares the constants $v$ of two periods, nor one that the coupling of a large period is admissible on the two small tori.
 In a free field $N$ is about $4.2A$ when $A$ is small (\texttt{numerics/cubes.py}).
 
+\begin{proposition}\label{ledger}
+Let $S$ be the sum of $1-\operatorname{Re}\operatorname{tr}U_p/d$ over the plaquettes and let $\langle S\rangle_{L}$ be its mean in the box with four sides $L\ge2$.
+\begin{enumerate}
+\item For $\beta\ge0$ one has $\partial N/\partial\beta=\langle S\rangle_{2L}-16\langle S\rangle_L$, and $N=0$ at $\beta=0$. So $N(L)=\int_0^\beta(\langle S\rangle_{2L}-16\langle S\rangle_L)\,d\beta'$.
+\item There is a function $Z$ of four sides which is symmetric and of the form $\sum_i\mu_i^t$ with $\mu_i\ge0$ in every direction, such that $A(L)>0.058$ and $N(L)>10$ for all $L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is the derivative of $\log Z$. For (2) take $Z=2$, with two eigenvalues $1$.
+\end{proof}
+
+By (2) the properties of $Z$ which the box test uses cannot prove that a box passes. An argument must also fail for $U(1)$, which does not confine at weak coupling \cite{Guth,FS}. In a simulation of (1) with $L=2,3,4$ (\texttt{numerics/cubes\_mc.py}, statistical errors only) the number for $U(1)$ at $\beta=1.5$ is $81.0\pm1.2$ for $L=3$ and $80.8\pm3.2$ for $L=4$. For $SU(2)$ at $\beta=2.4$ it falls from $69.7\pm0.2$ for $L=2$ to
+$52.4\pm0.9$ and $40.0\pm2.4$. This is what asymptotic freedom predicts. These boxes are far too small for the test, and we have no proof that the number falls at each doubling until a box passes.
+
 Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
 
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
@@ -1020,7 +1035,7 @@ loses nothing against the variance inequality. For the Wilson measure at weak co
 
 The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
 theorems depend on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
-\begin{center}\footnotesize
+\begin{center}\footnotesize\renewcommand{\arraystretch}{0.94}
 \begin{tabular}{ll}
 \toprule
 Statement & Lean name\\ \midrule
@@ -1077,6 +1092,7 @@ Theorem \ref{counterweight} & \lean{counterweight}, \lean{counterweight_local}\\
 Theorem \ref{settling} & \lean{settling}, \lean{settled_box}, \lean{clay_of_settled}\\
 Theorem \ref{squareup} & \lean{square_up}, \lean{cube_decay}, \lean{cube_iff_box}\\
 Corollary \ref{twocubes} & \lean{settled_cubes}, \lean{clay_of_cubes}\\
+Proposition \ref{ledger} & \lean{cube_deriv}, \lean{ledger}, \lean{decoy}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
@@ -1120,6 +1136,8 @@ Nucl.\ Phys.\ B \textbf{359} (1991), 221--243.
 \bibitem{FHK} J.~Fingberg, U.~Heller and F.~Karsch, \emph{Scaling and asymptotic scaling in the SU(2) gauge theory}, Nucl.\ Phys.\ B \textbf{392} (1993), 493--517, arXiv:hep-lat/9208012.
 \bibitem{RRS} T.~Rindlisbacher, K.~Rummukainen and A.~Salami, \emph{Bulk-preventing actions for SU(N) gauge theories}, Phys.\ Rev.\ D \textbf{108} (2023), 114511, arXiv:2306.14319.
 \bibitem{ItoSeiler} K.~R.~Ito and E.~Seiler, \emph{Further discussion of Tomboulis' approach to the confinement problem}, arXiv:0803.3019.
+\bibitem{Guth} A.~H.~Guth, \emph{Existence proof of a nonconfining phase in four-dimensional U(1) lattice gauge theory}, Phys.\ Rev.\ D \textbf{21} (1980), 2291--2307.
+\bibitem{FS} J.~Fr\"ohlich and T.~Spencer, \emph{Massless phases and symmetry restoration in abelian gauge theories and spin systems}, Commun.\ Math.\ Phys.\ \textbf{83} (1982), 411--454.
 \bibitem{Chatterjee} S.~Chatterjee, \emph{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
 \bibitem{BB} R.~Bauerschmidt and T.~Bodineau, \emph{Spectral gap critical exponent for Glauber dynamics of hierarchical spin models}, arXiv:1809.02075.
 \bibitem{SYLforge} SYLforge, \emph{Yang--Mills spectral tests}, \url{https://github.com/SYLforge/yang-mills-spectral-tests}.

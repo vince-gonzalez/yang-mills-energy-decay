@@ -144,6 +144,9 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 48. **`Cube.square_up`, `Cube.cube_decay`, `Cube.cube_iff_box`** (in `joint/`) **The half box is not needed.** Cut the large box in all four directions instead of one. No cut is negative, so the box test number is at most `16 log Z(L) - log Z(2L)`, where both boxes are cubes, with all four sides equal. Nothing is lost: if a box of size `L` passes, the number of the cubes is at most `30 exp(-S/(100 L))` at all sizes `S ≥ 2L`.
     So the box inequality and the same inequality for cubes are equivalent. The number of the cubes is at most 16 times what the logarithm of `Z` of one cube has above that of a larger cube, per equal number of cells (`Cube.surplus`).
 49. **`Cube.settled_cubes`, `Cube.clay_of_cubes`** (in `joint/`) Theorem 47 with two cubes, each on its own: own block rules, own constant per cell `c_N` and `c'_N`, and meshes along a subsequence. The constants need not agree. It is enough that `16 Y^4 (c_N - c'_N) ≤ δ` in the end and that the number of the limits plus `δ` is below 0.058. With existence this gives the Clay problem. The convergence, the bound `δ` and the inequality are open.
+50. **`Cube.cube_deriv`, `Cube.ledger_le`, `Cube.ledger`** (in `joint/`) The number of the cubes is zero at `β = 0`, and its derivative in `β` is the excess: the mean total action of the cube `2L` less 16 times that of the cube `L`, for an equal number of cells. So the number is the integral of the excess, and it can be measured. In a simulation with `L = 2, 3, 4` (`numerics/cubes_mc.py`, evidence, not proof) the number for U(1) above its transition
+    is the same for `L = 3` and `L = 4` (81.0 ± 1.2 and 80.8 ± 3.2 at `β = 1.5`). For SU(2) it falls with the size (69.7 ± 0.2, 52.4 ± 0.9 and 40.0 ± 2.4 at `β = 2.4`). All of these are far above 0.058, and the boxes are far below 256.
+51. **`Cube.decoy`** (in `joint/`) What is not enough. The symmetry of the sides and the spectral form in every direction, which are all that the box test uses, are met by a function `Z` whose number never passes, at any size. A proof that the cubes pass must use more about the gauge field, and it must fail for U(1).
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
@@ -176,7 +179,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 49, 299 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 51, 300 modules
 
 ## Credit
 
