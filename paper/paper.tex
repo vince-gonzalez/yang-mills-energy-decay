@@ -889,6 +889,35 @@ The noise factors have integral $1$ by the invariance of Haar measure, and the p
 
 So in Theorem~\ref{tally} only two things remain open: the mean change of this effective action from one spacing to the next, and one passing box. The theorem gives no estimate of the change.
 
+In Theorem~\ref{averages} the two means belong to different weights. They can be taken at the same point between the old and the new action, and then everything that is the same in both boxes cancels.
+
+\begin{theorem}[Counterweight Theorem]\label{counterweight}
+Let $g-f$ and $H-F$ be bounded, and for $0<s<1$ let $\langle\cdot\rangle_s$ be the mean with the weight $e^{f+s(g-f)}$ in the half box and $e^{F+s(H-F)}$ in the full box. If $2\langle g-f\rangle_s\le\langle H-F\rangle_s+E$ for all these $s$, the number grows by at most $E$.
+\end{theorem}
+
+\begin{proof}
+The derivative of $2\log\int e^{f+s(g-f)}-\log\int e^{F+s(H-F)}$ in $s$ is $2\langle g-f\rangle_s-\langle H-F\rangle_s$. The mean value theorem gives the claim.
+\end{proof}
+
+If one only asks for the box inequality, the size of the change is not needed at all.
+
+\begin{theorem}[Settling Theorem]\label{settling}
+Let a theory as in \cite{OpenAI} exist for every compact simple gauge group. Suppose that for each there is a whole number $Y$ such that, for infinitely many periods, there are block rules with total side $1/a_N$ and constants $c_N$ with the following properties.
+\begin{enumerate}
+\item The blocked weights in the box with sides $Y,2Y,2Y,2Y$, divided by $e^{8Y^4c_N}$, are bounded by one constant and converge at each field when $N\to\infty$. Let $z>0$ be the integral of the limit.
+\item The same holds in the box with four sides $2Y$, with the factor $e^{16Y^4c_N}$ and the same $c_N$. Let $Z>0$ be the integral of the limit.
+\item $2\log z-\log Z<0.058$.
+\end{enumerate}
+Then the Clay problem has a positive solution.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{template} the integrals of the blocked weights are the partition functions. By dominated convergence the partition functions divided by the two factors converge to $z$ and $Z$. The factors cancel in the number of the box, which therefore converges to $2\log z-\log Z$. So it is at most $0.058$ for all small spacings, and the box inequality holds with the size $Y$.
+\end{proof}
+
+All three conditions are open. In \cite{OpenAI} the effective density contains a factor $e^{v|\Lambda|}$, where $|\Lambda|$ is the number of sites, and the total of the density without it is shown to be a Cauchy sequence with a positive lower bound; we read this in the source and did not check it. It concerns boxes with four equal sides that fill the period. We found there neither the half box, nor that $v$ is the same for two boxes, nor a rate. The third condition is about the limit theory, and we
+expect it to be as hard as the mass gap. For a free scalar field in four dimensions the number converges, and for $Y=3$ it is near $0.0495$ with mass $2$ and near $5.17$ with mass $0.01$ (\texttt{numerics/free4d.py}).
+
 Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
 
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
@@ -967,7 +996,7 @@ loses nothing against the variance inequality. For the Wilson measure at weak co
 
 The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
 theorems depend on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
-\begin{center}\small
+\begin{center}\footnotesize
 \begin{tabular}{ll}
 \toprule
 Statement & Lean name\\ \midrule
@@ -1020,6 +1049,8 @@ Proposition \ref{relay} & \lean{relay}\\
 Theorem \ref{averages} & \lean{gibbs}, \lean{averages}\\
 Theorem \ref{tally} & \lean{tally}, \lean{clay_of_tally}\\
 Theorem \ref{template} & \lean{blocked_total}, \lean{weights}, \lean{clay_of_mould}\\
+Theorem \ref{counterweight} & \lean{counterweight}, \lean{counterweight_local}\\
+Theorem \ref{settling} & \lean{settling}, \lean{settled_box}, \lean{clay_of_settled}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
