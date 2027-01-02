@@ -130,13 +130,17 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 40. **`Erosion.matched`, `Erosion.levels`, `Erosion.clay_of_levels`** (in `joint/`) The same step without a derivative. Let `E` be the energies of a box above its vacuum. If those at `b₁` can be matched one to one with those at `b₀` so that none is below `δ` times its partner, the box of length `n` at `b₁` has at most twice the number of the box of length `δ n` at `b₀`. So if this holds with
     `δ = exp(-(R(b₁) - R(b₀)))` in boxes with sides at least `4096/δ`, the box test passes as in 39. The matching contains the statement that the gap of the box itself falls at most at this rate. It is open.
 41. **`Erosion.relay`** (in `joint/`) The comparison of meshes in 38 follows from a comparison of each mesh with the **next** one only, `A_{N+1}(y) ≤ A_N(y) + K a^κ y^q` for infinitely many periods, with `K/(1 - 2^(-κ))` in place of `K`. One refinement is what one step of a block argument treats. It is open.
+42. **`Averages.gibbs`, `Averages.averages`** (in `joint/`) What one refinement needs is a statement about **averages**. Write the box at one mesh and at the next with two positive weights `exp f`, `exp g` on one space, as a block step does, and the same for the half box. If the mean of `g - f` per cell is at most `c + η` in the half box under the new weight, and at least `c - η` in the full box under the old weight, the
+    number grows by at most `4 η` times the number of cells of the half box. The constant `c` has no effect, and no bound at each configuration is asked for. In two dimensions, where a block step is exact, the bound holds in all cases tried, and in the larger boxes `η` falls by about `2^8` when the mesh is halved (`numerics/step2d.py`, calculated).
+43. **`Erosion.tally`, `Erosion.clay_of_tally`** (in `joint/`) The Clay problem without any law for the change of the energies with `β`, and without a power of the mesh. Fix **one** physical size `y`. Suppose that at one mesh, for infinitely many periods, the box of this size has a number of at most 0.008, and that from this mesh on the changes `η_M` of 42 in the box of this one size satisfy `32 y^4 Σ η_M ≤ 0.05`.
+    With existence, for every simple gauge group, this gives the Clay problem. Both conditions are open.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40 and the single refinement in 41 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -162,7 +166,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 41, 291 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 43, 293 modules
 
 ## Credit
 

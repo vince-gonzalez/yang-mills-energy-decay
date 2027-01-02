@@ -844,6 +844,37 @@ Suppose that for infinitely many periods (\ref{compare}) holds for all small spa
 In \cite{OpenAI} each spacing is at most half the one before. So the errors form a geometric series.
 \end{proof}
 
+One refinement is a statement about averages. Let $\mu$ be a measure and $e^f,e^g$ two positive weights on the same space, and write $\langle h\rangle_f=\int he^fd\mu/\int e^fd\mu$. A block step writes the box at one spacing and at the next in this way.
+
+\begin{theorem}[Averages Theorem]\label{averages}
+Let $Z_h=\int e^fd\mu$, $Z_h'=\int e^gd\mu$ and $Z_f=\int e^Fd\nu$, $Z_f'=\int e^Hd\nu$, where the functions used below are integrable. If
+\[\langle g-f\rangle_g\le(c+\eta)v\qquad\text{and}\qquad\langle H-F\rangle_F\ge(c-\eta)\,2v,\]
+then $2\log Z_h'-\log Z_f'\le2\log Z_h-\log Z_f+4\eta v$.
+\end{theorem}
+
+\begin{proof}
+By Jensen's inequality $\log Z_f'\ge\log Z_f+\langle H-F\rangle_F$ and $\log Z_h\ge\log Z_h'+\langle f-g\rangle_g$.
+\end{proof}
+
+Here $h$ stands for the half box with $v$ cells and $f$ for the full box with $2v$ cells. A constant per cell has no effect, and no bound at each configuration is needed. With a fixed physical size the steps can be added.
+
+\begin{theorem}[Tally Theorem]\label{tally}
+Let a theory as in \cite{OpenAI} exist for every compact simple gauge group. Suppose that for each there are one spacing $a_N$ of the theory, a size $L\ge256$ and numbers $\eta_M\ge0$ such that, with $y=a_NL$ and for infinitely many periods,
+\begin{enumerate}
+\item the box of size $L$ at the spacing $a_N$ has a number of at most $0.008$;
+\item for all $M\ge N$ the boxes of physical size $y$ at the spacings $a_M$ and $a_{M+1}$ satisfy the condition of Theorem~\ref{averages} with $\eta=\eta_M$ and $v=8y^4$;
+\item $32y^4\sum_{M\ge N}\eta_M\le0.05$.
+\end{enumerate}
+Then the Clay problem has a positive solution.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{averages} the number at the size $y$ grows by at most $32y^4\eta_M$ from $a_M$ to $a_{M+1}$. So it is at most $0.058$ at all the finer spacings, and the box inequality holds with this $y$.
+\end{proof}
+
+No bound on the change with $\beta$ is used here, and $\eta_M$ need not be a power of $a_M$. Both conditions are open. The second is about a box of fixed physical size when the spacing goes to zero. In \cite{OpenAI} one block step keeps the partition function, but we found there no rate for the difference of two spacings and nothing for the half box. The first is about one lattice, but a fine one, and we cannot prove it for any group at weak coupling. For $SU(2)$ in two dimensions
+block steps are exact, and in the larger boxes $\eta_M$ falls like the eighth power of the spacing (\texttt{numerics/step2d.py}).
+
 Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
 
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
@@ -972,6 +1003,8 @@ Theorem \ref{handoff} & \lean{handoff}, \lean{handoff_one_loop}, \lean{clay_of_h
 Theorem \ref{erosion} & \lean{erosion}, \lean{one_box}, \lean{clay_of_erosion}\\
 Theorem \ref{levels} & \lean{matched}, \lean{levels}, \lean{clay_of_levels}\\
 Proposition \ref{relay} & \lean{relay}\\
+Theorem \ref{averages} & \lean{gibbs}, \lean{averages}\\
+Theorem \ref{tally} & \lean{tally}, \lean{clay_of_tally}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\
