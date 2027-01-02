@@ -969,8 +969,35 @@ Let $n_0<n_1<\dots<n_N$ be whole numbers, $n_0\ge1$, and let $D_M\ge0$ be the di
 For (1) go down from $N$. The steps give $D_M\le e^{\Lambda}\sum_{j\ge M}Ke^{-\kappa Yn_j}\le2Ke^{\Lambda}e^{-\kappa Yn_M}$, and this is at most $\rho$, so the next step is allowed. For (2) use $x^4\le384\,a^{-4}e^{ax/2}$ with $a=\kappa Y$ and sum again.
 \end{proof}
 
-In Corollary~\ref{twocubes} let the two cubes have the same bare coupling. If one block step has a bounded stretch and sees the period only through terms that wrap around the cube, then by (1) the couplings of the cubes at unit mesh differ by $O(e^{-\kappa Y})$, and by (2) $\delta$ can be taken as small as needed for large $Y$. We do not prove this for the gauge field. In \cite{OpenAI} we found an abstract estimate that gives the stretch and a bound of the second kind for one term of second order, but not for
+In Corollary~\ref{twocubes} let the two cubes have the same bare coupling. If one block step has a bounded stretch and sees the period only through terms that wrap around the cube, then by (1) the couplings of the cubes at unit mesh differ by $O(e^{-\kappa Y})$, and by (2) $\delta$ can be taken as small as needed for large $Y$. Theorem~\ref{frozen} gives a part of this for the gauge field. In \cite{OpenAI} we found an abstract estimate that gives the stretch and a bound of the second kind for one term of second order, but not for
 the whole step. In a free field the constants per site behave in this way (\texttt{numerics/seam.py}).
+
+We can prove a part of this for a step of the gauge field. Take the rule of Theorem~\ref{template} in which a coarse link is the product $U_1U_2$ of two fine links in a row, times a noise $v$ with density proportional to $\exp(-\gamma(1-\operatorname{Re}\operatorname{tr}v/d))$. Let $v_n$ be $n^{-4}$ times the logarithm of the blocked weight at the coarse field $1$ on the torus with $n$ coarse sites per side. Up to a constant per link this weight is
+\[
+Z^{\rm fr}=\int\exp\Bigl(-\beta S(U)-\gamma\sum_{\ell}\bigl(1-\operatorname{Re}\operatorname{tr}(U_1U_2)_\ell/d\bigr)\Bigr)dU ,
+\]
+where $\ell$ runs over the coarse links.
+
+\begin{theorem}[One Frozen Step]\label{frozen}
+Let $G$ be a closed subgroup of $U(d)$ and let $\beta,\gamma$ be real.
+\begin{enumerate}
+\item On tori whose sides are multiples of $4$ fine links, $Z^{\rm fr}$ is symmetric in the sides and equals $\sum_i\mu_i^t$ with $\mu_i\ge0$ in every direction, for a side $4t$ with $t\ge2$ and the other sides at least $8$.
+\item Let $Z^{\rm fr}$ pass the box test for one $L\ge256$, in units of $4$ fine links. Then for all even $n\ge4L$
+\[
+0\le16n^4(v_n-v_{2n})\le30\,e^{-n/(200L)} .
+\]
+\item Let $\gamma=w(\beta)$ with $w$ continuous. Then there is a $\delta>0$ such that the hypothesis of (2) holds with $L=256$ for $|\beta|<\delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Cut the torus at the even times and integrate over the fields between two cuts. This gives a kernel $k(a,a')$ which is continuous and positive. The reflection in the odd time exchanges the two temporal links of a coarse link and inverts them, and $\operatorname{Re}\operatorname{tr}g^{-1}=\operatorname{Re}\operatorname{tr}g$, so $k$ is symmetric. Hence its operator $T$ is compact and self-adjoint, $T^2\ge0$, and a side of $4t$ fine links gives $\operatorname{tr}T^{2t}$.
+(2) The factors per link cancel, so $16n^4(v_n-v_{2n})$ is the number $N(n/2)$ of the cubes for $Z^{\rm fr}$. By (1) Theorem~\ref{squareup} applies to it.
+(3) At $\beta=0$ the kernel is a product $f(a)f(a')$, so $\log Z^{\rm fr}$ is linear in the length and $A=0$. For a fixed torus $A$ is continuous in $\beta$ and $\gamma$.
+\end{proof}
+
+So the whole dependence of this step on the period is controlled by one inequality for an integral of finite dimension. We do not prove this inequality at weak coupling. For $\gamma=g\beta$ and $\beta\to\infty$ the Gaussian integral gives $A=4.13$, $0.244$ and $0.056$ at $4$, $8$ and $10$ coarse sites for $g=1$, and $1.23$, $0.0133$ and $0.0013$ for $g=4$ (\texttt{numerics/frozen\_limit.py}, calculated, not proved).
+Simulations of $SU(2)$ on small tori for $\beta$ between $1$ and $40$ agree with a fast fall, which is slowest at the crossover near $\beta=2.2$ (\texttt{numerics/frozen\_mc.py}). Theorem~\ref{frozen} treats the first step and the coarse field $1$ only. It holds for $U(1)$ too, so it says nothing about the fall of the number of the Wilson cubes.
 
 \begin{proposition}\label{ratchet}
 Let $\varepsilon>0$. There is a $j\le N(L)/\varepsilon$ with $N(2^{j+1}L)\ge N(2^jL)-\varepsilon$. So if for all $j\le N(L)/\varepsilon$ this inequality implies $N(2^jL)\le0.058$, then a cube with sides at most $2^{N(L)/\varepsilon}L$ passes.
@@ -1060,7 +1087,7 @@ loses nothing against the variance inequality. For the Wilson measure at weak co
 
 The proofs are checked by Lean 4.33.1 with Mathlib. The definitions of \cite{OpenAI} are included as text, unchanged, under their licence. The
 theorems depend on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
-\begin{center}\footnotesize\renewcommand{\arraystretch}{0.94}
+\begin{center}\footnotesize\renewcommand{\arraystretch}{0.92}
 \begin{tabular}{ll}
 \toprule
 Statement & Lean name\\ \midrule
@@ -1119,6 +1146,7 @@ Theorem \ref{squareup} & \lean{square_up}, \lean{cube_decay}, \lean{cube_iff_box
 Corollary \ref{twocubes} & \lean{settled_cubes}, \lean{clay_of_cubes}\\
 Proposition \ref{ledger} & \lean{cube_deriv}, \lean{ledger}, \lean{decoy}\\
 Theorem \ref{seam} & \lean{latch}, \lean{toll}\\
+Theorem \ref{frozen} & \lean{symSpec}, \lean{constant_local}, \lean{idle_local}\\
 Proposition \ref{ratchet} & \lean{flat_passes}, \lean{rigid_iff}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\

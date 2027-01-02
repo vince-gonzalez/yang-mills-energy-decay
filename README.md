@@ -152,13 +152,19 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
 53. **`Seam.seam`, `Seam.toll`** (in `joint/`) Under the same hypotheses the constants per cell, which add up over all meshes with the weight `n^4`, differ so little that the cost `16 Y^4 (c - c')` of 49 is at most a constant times `exp(-κ Y / 2)`, for every number of meshes. So for large `Y` the bound `δ` in 49 can be as small as needed. That one step of the gauge field has these properties is **not proved**. For a free field one step has the
     exponential law in a numerical test (`numerics/seam.py`).
 54. **`Cube.flat_passes`, `Cube.rigid_iff`** (in `joint/`) The number of the cubes is never negative, so among its first `N(L)/ε` doublings there is a flat one, which lowers it by at most `ε`. If flat doublings only start from passing cubes, a cube passes. For the Clay problem this is equivalent to the cube inequality. So what is open can be said as: **the number has no resting place above 0.058**. In the simulation of 50 the number for U(1) rests near 81.
+55. **`Layers.squares`, `Frozen.symSpec`** (in `joint/`) One real block step of the gauge field. The rule takes the product of two fine links as a coarse link, with a noise of price `γ (1 - Re tr v / d)`. Freeze the coarse field at the identity. The partition function of the fine field that remains is symmetric in the sides and a sum of powers of nonnegative numbers in every direction, for every gauge group, `β` and `γ`. The kernel of two fine time steps is
+    symmetric by a reflection, and two such layers make a square. So all theorems about the Wilson box hold for this step too.
+56. **`Frozen.step_cost`, `Frozen.constant_local`** (in `joint/`) The constant per site `v_n` of this step on `n^4` coarse sites is the logarithm of the blocked weight at the identity, per site. The cost `16 n^4 (v_n - v_2n)` is **exactly** the number of the frozen cubes. If **one** frozen box of finite size passes the box test, with side `L ≥ 256`, then `0 ≤ 16 n^4 (v_n - v_2n) ≤ 30 exp(-n / (200 L))` for all even `n ≥ 4 L`. This is what 53 asks of the constant of a step at
+    equal states, for the first step. The proof works for U(1) too, as it should: one step is local in both theories, and this is not where they differ.
+57. **`Frozen.idle`, `Frozen.idle_local`** (in `joint/`) At strong coupling the frozen box passes without a hypothesis. At `β = 0` its number is zero, and it is continuous. So for every price `γ` that is continuous in `β` the bound in 56 holds with `L = 256` in an interval around `β = 0`. At weak coupling the frozen box is **not proved** to pass. Its limit `β → ∞` with `γ = g β` is a Gaussian integral, and there the number falls exponentially and is below 0.058 from 10 coarse sites on
+    (`numerics/frozen_limit.py`, calculated, not proved). Simulations at `β` from 1 to 40 agree with a fast fall (`numerics/frozen_mc.py`).
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, the convergence and the inequalities in 47 to 49, the properties of one step in 52 and 53, and the condition on flat doublings in 54 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, the convergence and the inequalities in 47 to 49, the properties of one step in 52 and 53, the condition on flat doublings in 54, and the single frozen box in 56 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -184,7 +190,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 54, 302 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 57, 306 modules
 
 ## Credit
 
