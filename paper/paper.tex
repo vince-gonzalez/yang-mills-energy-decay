@@ -872,8 +872,22 @@ Then the Clay problem has a positive solution.
 By Theorem~\ref{averages} the number at the size $y$ grows by at most $32y^4\eta_M$ from $a_M$ to $a_{M+1}$. So it is at most $0.058$ at all the finer spacings, and the box inequality holds with this $y$.
 \end{proof}
 
-No bound on the change with $\beta$ is used here, and $\eta_M$ need not be a power of $a_M$. Both conditions are open. The second is about a box of fixed physical size when the spacing goes to zero. In \cite{OpenAI} one block step keeps the partition function, but we found there no rate for the difference of two spacings and nothing for the half box. The first is about one lattice, but a fine one, and we cannot prove it for any group at weak coupling. For $SU(2)$ in two dimensions
+No bound on the change with $\beta$ is used here, and $\eta_M$ need not be a power of $a_M$. Both conditions are open. The second is about a box of fixed physical size when the spacing goes to zero. In \cite{OpenAI} one block step keeps the partition function, but we found there no rate for the difference of two spacings and no estimates for the half box. The first is about one lattice, but a fine one, and we cannot prove it for any group at weak coupling. For $SU(2)$ in two dimensions
 block steps are exact, and in the larger boxes $\eta_M$ falls like the eighth power of the spacing (\texttt{numerics/step2d.py}).
+
+The weights can always be taken from block steps, also in the half box. A \emph{block rule} with side $\ell$ does the following for a fine field. It lifts the field around each block to $\mathbb Z^4$. At each coarse site, and then at each coarse link, it chooses one of finitely many cases with probabilities that are measurable functions of the lifted field and, for a link, of the cases at its ends. The cases and the lifted field determine a guess $Q$ for the
+coarse link. The coarse link is $V=hQ$, where $h$ is independent noise with a density proportional to $e^{-p(h)}$ and $p$ is continuous. The sides of the box do not occur in the rule. The block step in \cite{OpenAI}, stated there for four equal sides, has this form; we compared the two by reading, not in Lean.
+
+\begin{theorem}[Template Theorem]\label{template}
+Let a list of block rules with total side $k$ be given. For all sides $c_1,\dots,c_4$ it turns the Wilson weight on the box with sides $kc_i$ into a weight on the box with sides $c_i$, whose integral is the partition function of the fine box. It lies between two positive constants. In Theorem~\ref{tally}, if $y$ is a whole number, the weights at the spacings $a_M$ and $a_{M+1}$ can be taken from any two such lists with $k=1/a_M$ and $k=1/a_{M+1}$,
+the same for the half box and the full box.
+\end{theorem}
+
+\begin{proof}
+The noise factors have integral $1$ by the invariance of Haar measure, and the probabilities of the cases add up to $1$. So the density of the coarse field, given the fine one, has integral $1$, and Fubini's theorem gives the first claim. The group is compact, so the density is between two positive constants, and so is the new weight. The steps are then repeated.
+\end{proof}
+
+So in Theorem~\ref{tally} only two things remain open: the mean change of this effective action from one spacing to the next, and one passing box. The theorem gives no estimate of the change.
 
 Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
 
@@ -1005,6 +1019,7 @@ Theorem \ref{levels} & \lean{matched}, \lean{levels}, \lean{clay_of_levels}\\
 Proposition \ref{relay} & \lean{relay}\\
 Theorem \ref{averages} & \lean{gibbs}, \lean{averages}\\
 Theorem \ref{tally} & \lean{tally}, \lean{clay_of_tally}\\
+Theorem \ref{template} & \lean{blocked_total}, \lean{weights}, \lean{clay_of_mould}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

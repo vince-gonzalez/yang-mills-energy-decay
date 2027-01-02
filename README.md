@@ -134,13 +134,16 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     number grows by at most `4 η` times the number of cells of the half box. The constant `c` has no effect, and no bound at each configuration is asked for. In two dimensions, where a block step is exact, the bound holds in all cases tried, and in the larger boxes `η` falls by about `2^8` when the mesh is halved (`numerics/step2d.py`, calculated).
 43. **`Erosion.tally`, `Erosion.clay_of_tally`** (in `joint/`) The Clay problem without any law for the change of the energies with `β`, and without a power of the mesh. Fix **one** physical size `y`. Suppose that at one mesh, for infinitely many periods, the box of this size has a number of at most 0.008, and that from this mesh on the changes `η_M` of 42 in the box of this one size satisfy `32 y^4 Σ η_M ≤ 0.05`.
     With existence, for every simple gauge group, this gives the Clay problem. Both conditions are open.
+44. **`Template.blocked_total`, `Template.weights`, `Template.same_view`** (in `joint/`) A block step works for **every box shape**, so for the half box too. A block rule reads the field around a coarse site on the infinite lattice, chooses among finitely many cases and adds noise. The same list of rules, applied in a box with any four sides, gives a weight on the coarse box. Its integral is exactly the partition function
+    of the fine box, and it lies between two positive constants, so its logarithm exists. If a field of the half box is repeated in the full box, both give the rule the same field to read. OpenAI's existence proof states its block step for four equal sides; its rule has this form (compared by reading, not in Lean).
+45. **`Erosion.refined_of_blocks`, `Erosion.clay_of_mould`** (in `joint/`) The conditions in 43 with block steps. All objects are now explicit: the effective action on the lattice of unit side, in the half box and the full box, at each mesh and at the next. What is open is the size of its mean change, and one passing box.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -166,7 +169,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 43, 293 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 45, 295 modules
 
 ## Credit
 
