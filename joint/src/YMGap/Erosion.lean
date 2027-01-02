@@ -18,9 +18,9 @@ variable {d : ℕ}
 /-- The number of the box with length `t` and three sides `V`. -/
 def cell (G : UGroup d) (V t : ℕ) (β : ℝ) : ℝ := A4 (SylWilson.Zw G β) t V V V
 
-/-- **The length inequality** on `[b₀, b₁]` with the rate `r`. It is open. -/
-def LengthBound (G : UGroup d) (b₀ b₁ : ℝ) (r : ℝ → ℝ) : Prop :=
-  ∀ x, b₀ ≤ x → x ≤ b₁ → ∀ t S : ℕ, 256 ≤ t → t < S →
+/-- **The length inequality** on `[b₀, b₁]` with the rate `r`. It is asked only where the number of the box with length `S` and sides `2 S` is at most `ε`. It is open. -/
+def LengthBound (G : UGroup d) (b₀ b₁ ε : ℝ) (r : ℝ → ℝ) : Prop :=
+  ∀ x, b₀ ≤ x → x ≤ b₁ → ∀ t S : ℕ, 256 ≤ t → t < S → cell G (2 * S) S x ≤ ε →
     deriv (cell G (2 * S) (t + 1)) x ≤ r x * ((t + 1 : ℕ) * (cell G (2 * S) t x - cell G (2 * S) (t + 1) x))
 
 variable {G : UGroup d}
@@ -86,10 +86,10 @@ lemma rest {b E T m S : ℝ} (b0 : 0 ≤ b) (T0 : 0 ≤ T) (m0 : 0 ≤ m) (E0 : 
     _ ≤ 24 * b * m ^ 3 * (384 * Real.exp (-(T / 2))) := mul_le_mul_of_nonneg_left p5 c0
     _ = _ := by ring
 
-/-- **The Erosion Theorem.** If the box test holds at `b₀` and the size `L₀`, and the length inequality holds on `[b₀, b₁]` with the rate `r = R'`, then the test holds at `b₁` at the size `m L₀ k`, for every `m ≥ 8 exp (R b₁ - R b₀)` and every `k` of the order of `log m`. -/
-theorem erosion {b₀ b₁ : ℝ} {R r : ℝ → ℝ} (h0 : 0 ≤ b₀) (hb : b₀ ≤ b₁) (dR : ∀ x, b₀ ≤ x → x ≤ b₁ → HasDerivAt R (r x) x) (r0 : ∀ x, b₀ ≤ x → x ≤ b₁ → 0 ≤ r x)
-    {L₀ : ℕ} (hL : 256 ≤ L₀) (pass : Climb.num G b₀ L₀ ≤ 0.058) (bound : LengthBound G b₀ b₁ r) {m k : ℕ} (hk : 1 ≤ k) (hm : 8 * Real.exp (R b₁ - R b₀) ≤ m)
-    (hs : (16 + 9216 * b₁) * (m : ℝ) ^ 3 * Real.exp (-((k : ℝ) / 50)) ≤ 0.058) : Climb.num G b₁ (m * (L₀ * k)) ≤ 0.058 := by
+/-- As long as the number stays below `ε`, it stays below `ε / 2`. -/
+lemma early {b₀ b₁ : ℝ} {R r : ℝ → ℝ} (h0 : 0 ≤ b₀) (hb : b₀ ≤ b₁) (dR : ∀ x, b₀ ≤ x → x ≤ b₁ → HasDerivAt R (r x) x) (r0 : ∀ x, b₀ ≤ x → x ≤ b₁ → 0 ≤ r x)
+    {L₀ : ℕ} (hL : 256 ≤ L₀) {ε : ℝ} (pass : Climb.num G b₀ L₀ ≤ 0.058) (bound : LengthBound G b₀ b₁ ε r) {m k : ℕ} (so : ∀ x, b₀ ≤ x → x ≤ b₁ → cell G (2 * (m * (L₀ * k))) (m * (L₀ * k)) x ≤ ε) (hk : 1 ≤ k) (hm : 8 * Real.exp (R b₁ - R b₀) ≤ m)
+    (hs : (16 + 9216 * b₁) * (m : ℝ) ^ 3 * Real.exp (-((k : ℝ) / 50)) ≤ ε / 2) : cell G (2 * (m * (L₀ * k))) (m * (L₀ * k)) b₁ ≤ ε / 2 := by
   have g0 := Scale.grows dR r0 le_rfl hb
   have m8 : (8 : ℝ) ≤ m := by
     have := Real.one_le_exp (sub_nonneg.2 g0); linarith
@@ -105,7 +105,7 @@ theorem erosion {b₀ b₁ : ℝ} {R r : ℝ → ℝ} (h0 : 0 ≤ b₀) (hb : b�
   have key := Thin.thin (u := fun t x => cell G (2 * S) t x) (J := fun t x => deriv (cell G (2 * S) t) x) (R := R) (r := r) (τ := T) (L := S)
     (a := 8 * (m : ℝ) ^ 3 * (2 * Real.exp (-((T : ℝ) / (100 * L₀))))) (U := 24 * b₁ * T * (m * T : ℝ) ^ 3) hb TS (by positivity) (by positivity) dR r0
     (fun t ht _ x hx _ => (cell_diff (h0.trans hx) V2 (by omega)).hasDerivAt)
-    (fun t ht hl x hx hx' => bound x hx hx' t S (by omega) hl)
+    (fun t ht hl x hx hx' => bound x hx hx' t S (by omega) hl (so x hx hx'))
     (fun t ht _ => by
       show A4 (SylWilson.Zw G b₀) (t + 1) (2 * S) (2 * S) (2 * S) ≤ _
       rw [eS]
@@ -129,9 +129,9 @@ theorem erosion {b₀ b₁ : ℝ} {R r : ℝ → ℝ} (h0 : 0 ≤ b₀) (hb : b�
     nlinarith only [l1, k0]
   have e3 := mul_le_mul_of_nonneg_left e2 (by positivity : 0 ≤ 9216 * b₁ * (m : ℝ) ^ 3)
   rw [e1] at key
-  have key' : cell G (2 * S) S b₁ ≤ 0.058 := by linarith only [key, q, e3, hs]
+  have key' : cell G (2 * S) S b₁ ≤ ε / 2 := by linarith only [key, q, e3, hs]
   exact key'
 
 end YMGap.Erosion
 end
-#print axioms YMGap.Erosion.erosion
+#print axioms YMGap.Erosion.early

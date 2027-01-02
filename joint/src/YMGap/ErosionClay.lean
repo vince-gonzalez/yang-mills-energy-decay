@@ -1,4 +1,4 @@
-import YMGap.Erosion
+import YMGap.Steady
 import YMGap.Reach
 import YMGap.Handoff
 
@@ -48,30 +48,32 @@ theorem one_box {run : Construction g} (hR : run.Realizes B) {N L : ℕ} {K κ q
   have z : Climb.num (PublicBridge.toUGroup g) (run.family.beta M p) t ≤ 0.058 := by linarith [H (1000 * L) t (by omega) y1 ht, deep (hβ p) hL (pass p)]
   exact z
 
-/-- The length inequality from `b₀` on with rate `r = R'`, and a start at `b₀`. -/
-structure Wear (g : GaugeGroup) (b₀ : ℝ) (R r : ℝ → ℝ) : Prop where
+/-- The length inequality from `b₀` on with rate `r = R'`, in the boxes whose number is at most `ε`, and a start at `b₀`. -/
+structure Wear (g : GaugeGroup) (b₀ ε : ℝ) (R r : ℝ → ℝ) : Prop where
   nonneg : 0 ≤ b₀
+  pos : 0 < ε
+  le : ε ≤ 0.1
   deriv : ∀ x, b₀ ≤ x → HasDerivAt R (r x) x
   rate : ∀ x, b₀ ≤ x → 0 ≤ r x
   start : ∃ L₀ : ℕ, 256 ≤ L₀ ∧ Climb.num (PublicBridge.toUGroup g) b₀ L₀ ≤ 0.058
-  bound : ∀ b₁, LengthBound (PublicBridge.toUGroup g) b₀ b₁ r
+  bound : ∀ b₁, LengthBound (PublicBridge.toUGroup g) b₀ b₁ ε r
 
 /-- **Erosion and comparison give the box inequality.** -/
-theorem erosion_box {run : Construction g} (hR : run.Realizes B) {b₀ x₁ ρ K κ q : ℝ} {R r : ℝ → ℝ} (h : Wear g b₀ R r) (hr : ∀ x, x₁ ≤ x → r x ≤ ρ)
+theorem erosion_box {run : Construction g} (hR : run.Realizes B) {b₀ ε x₁ ρ K κ q : ℝ} {R r : ℝ → ℝ} (h : Wear g b₀ ε R r) (hr : ∀ x, x₁ ≤ x → r x ≤ ρ)
     (K0 : 0 ≤ K) (q0 : 0 ≤ q) (hρ : 1 ≤ ρ * (2 * wilsonOneLoop B)) (hq : q * (ρ * (2 * wilsonOneLoop B) - 1) < κ) (k : Handoff.Comparison run K κ q) : Clay.BoxInequality run := by
   obtain ⟨L₀, hL₀, pass⟩ := h.start
   obtain ⟨N₀, k⟩ := k
-  have S := size hR (x₁ := max b₀ x₁) (b₀ := b₀) L₀ hL₀ (fun x hx => h.deriv x ((le_max_left _ _).trans hx)) (fun x hx => hr x ((le_max_right _ _).trans hx)) hρ K0 q0 hq
+  have S := size hR (half_pos h.pos) (x₁ := max b₀ x₁) (b₀ := b₀) L₀ hL₀ (fun x hx => h.deriv x ((le_max_left _ _).trans hx)) (fun x hx => hr x ((le_max_right _ _).trans hx)) hρ K0 q0 hq
   obtain ⟨N, ⟨m, n, m1, n1, y1, hs, small⟩, hb, hβ, hN⟩ := (S.and ((SpeedLock.beta_large hR b₀).and ((SpeedLock.beta_large hR 1).and (eventually_ge_atTop N₀)))).exists
   have big : 256 ≤ m * (L₀ * n) := hL₀.trans ((Nat.le_mul_of_pos_right _ n1).trans (Nat.le_mul_of_pos_left _ m1))
-  exact one_box hR big y1 (fun p => by linarith [hβ p]) (fun p => erosion h.nonneg (hb p) (fun x hx _ => h.deriv x hx) (fun x hx _ => h.rate x hx) hL₀ pass (h.bound _) n1 (hs p).1 (hs p).2) small (k N hN)
+  exact one_box hR big y1 (fun p => by linarith [hβ p]) (fun p => (erosion h.pos h.nonneg (hb p) (fun x hx _ => h.deriv x hx) (fun x hx _ => h.rate x hx) hL₀ pass (h.bound _) n1 (hs p).1 (hs p).2).trans (by linarith [h.le])) small (k N hN)
 
 /-- **Existence, the length inequality at the one-loop rate and the comparison of meshes give the Clay problem.** None of them is proved here. -/
-theorem clay_of_erosion (h : ∀ g : GaugeGroup, g.IsSimple → ∃ (B : Maxwell.Reference g) (run : Construction g) (b₀ K κ q : ℝ) (R r : ℝ → ℝ), run.Realizes B ∧
-    Wear g b₀ R r ∧ Tendsto r atTop (𝓝 (1 / (2 * wilsonOneLoop B))) ∧ 0 ≤ K ∧ 0 ≤ q ∧ 0 < κ ∧ Handoff.Comparison run K κ q) :
+theorem clay_of_erosion (h : ∀ g : GaugeGroup, g.IsSimple → ∃ (B : Maxwell.Reference g) (run : Construction g) (b₀ ε K κ q : ℝ) (R r : ℝ → ℝ), run.Realizes B ∧
+    Wear g b₀ ε R r ∧ Tendsto r atTop (𝓝 (1 / (2 * wilsonOneLoop B))) ∧ 0 ≤ K ∧ 0 ≤ q ∧ 0 < κ ∧ Handoff.Comparison run K κ q) :
     Clay.YangMillsExistenceAndMassGap :=
   Clay.clay_of_box fun g hg => by
-    obtain ⟨B, run, b₀, K, κ, q, R, r, hR, hw, lim, K0, q0, k0, k⟩ := h g hg
+    obtain ⟨B, run, b₀, ε, K, κ, q, R, r, hR, hw, lim, K0, q0, k0, k⟩ := h g hg
     have b := (SpeedLock.law hR).1
     have b2 : 0 < 2 * wilsonOneLoop B := by positivity
     set δ := κ / (q + 1) with hδ

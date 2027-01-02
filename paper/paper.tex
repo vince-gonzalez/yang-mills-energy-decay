@@ -805,8 +805,9 @@ $A_V(t)=2\log Z(t,V,V,V)-\log Z(2t,V,V,V)$, so that $A(\beta,L)=A_{2L}(L)$.
 
 \begin{theorem}[Erosion Theorem]\label{erosion}
 Let the box test hold at $b_0\ge0$ and $L_0\ge256$. Let $r\ge0$ and $R'=r$ on $[b_0,b_1]$. Suppose that
-\begin{equation}\label{length}\partial_\beta A_{2S}(t+1)\le r(\beta)\,(t+1)\,\bigl(A_{2S}(t)-A_{2S}(t+1)\bigr)\qquad\text{for }256\le t<S,\ \beta\in[b_0,b_1].\end{equation}
-Then the box test holds at $b_1$ at the size $mL_0k$ for all integers $m\ge8e^{R(b_1)-R(b_0)}$ and $k\ge1$ with $(16+9216\,b_1)\,m^3e^{-k/50}\le0.058$.
+\begin{equation}\label{length}\partial_\beta A_{2S}(t+1)\le r(\beta)\,(t+1)\,\bigl(A_{2S}(t)-A_{2S}(t+1)\bigr)\end{equation}
+for $256\le t<S$ and $\beta\in[b_0,b_1]$ whenever $A_{2S}(S)\le\varepsilon$, with one fixed $0<\varepsilon\le0.1$.
+Then $A(b_1,mL_0k)\le\varepsilon/2$ for all integers $m\ge8e^{R(b_1)-R(b_0)}$ and $k\ge1$ with $(16+9216\,b_1)\,m^3e^{-k/50}\le\varepsilon/2$.
 
 If a theory as in \cite{OpenAI} exists for every compact simple gauge group such that (\ref{length}) holds on $[b_0,\infty)$ with a start as above and $r\to\frac1{2b}$, and (\ref{compare}) holds with some $K,q\ge0$ and $\kappa>0$, then a theory with a mass gap exists for every compact simple gauge group.
 \end{theorem}
@@ -814,12 +815,34 @@ If a theory as in \cite{OpenAI} exists for every compact simple gauge group such
 \begin{proof}
 Let $T=2L_0k$ and $S=mL_0k$, so $2S=mT$. The functions $w_t=a+C(1-\frac12e^{-(R(\beta)-R(b_0))})^t$ satisfy $\partial_\beta w_{t+1}=r\,(t+1)(w_t-w_{t+1})$. By induction on $t$, $A_{2S}(t)\le w_t$ for $T\le t\le S$, if this holds at $\beta=b_0$ and at $t=T$. At $b_0$ the spectral representation in each direction gives
 $A_{mT}(t)\le A_{mT}(T)\le8m^3\max A_0$ for $t\ge T$, where $A_0$ runs over the boxes of length $T$ with sides $T$ or $2T$, and $A_0\le2e^{-T/(100L_0)}$ by the decay used in Theorem~\ref{fullwidth}. At $t=T$ the number is at most $24\beta T(mT)^3$, and $C=24b_1T(mT)^32^T$ is enough. At $t=S$ the second term is at most
-$9216\,b_1m^3e^{-T/2}$. The size is of the order $L_0e^{\Delta}(1+\Delta+\log(1+b_1))$ with $\Delta=R(b_1)-R(b_0)$. The logarithm is absorbed by $\kappa>0$ as in Theorem~\ref{handoff}.
+$9216\,b_1m^3e^{-T/2}$. So the number at $S$ is at most $\varepsilon/2$ as long as it was at most $\varepsilon$ before, and by continuity it never reaches $\varepsilon$. The size is of the order $L_0e^{\Delta}(1+\Delta+\log\frac{1+b_1}\varepsilon)$ with $\Delta=R(b_1)-R(b_0)$. The logarithm is absorbed by $\kappa>0$ as in Theorem~\ref{handoff}.
 \end{proof}
 
 In (\ref{length}) the change of the coupling is compared with a change of the length. It is true for free massive particles in any dimension, with $r=|d\log m/d\beta|$ if $m$ falls with $\beta$. There $A=\sum_kf(tw_k)$ with $f(x)=-\log\tanh\frac x2$ and $\cosh w_k=1+\frac12(m^2+\hat k^2)$; $f$ is convex and decreasing, and
 $m\,\partial_mw=m^2/\sinh w\le w$. By exact formulas (\texttt{numerics/length.py}) the rate that (\ref{length}) needs in two dimensions stays below $1/\beta$ for $SU(2)$ at the couplings and sizes tried, and is about $1/(K_c-K)$ for the Ising model below its transition. So (\ref{length}) does not exclude a transition: it fails there for every bounded rate. Simulations with the Wilson action find a first-order
 transition at finite $\beta$ for $SU(N)$ with $N\ge5$, see \cite{RRS} and the references there. For these groups $b_0$ must lie above it, and the start at $b_0$ is then a separate condition. We have not proved (\ref{length}) for any non-abelian group in four dimensions.
+
+The restriction to $A_{2S}(S)\le\varepsilon$ matters. A flux string that wraps around the box has energy $\sigma V$, which falls twice as fast as a mass when $\beta$ grows. An estimate for $SU(2)$ with published masses (\texttt{numerics/length\_gas.py}) needs $r=1.2\,d\log(1/a)/d\beta$ near $A=0.058$ and less than $d\log(1/a)/d\beta$ when $A$ is below about $0.002$. A simulation of $SU(2)$ in boxes $n\times4^3$ with $n\le4$ (\texttt{numerics/length\_mc.py}) needs $r\le2.1\pm0.5$ where $d\log(1/a)/d\beta\approx2.4$. These boxes are very small.
+
+The step can also be made without a derivative. Let $E_i(\beta)$ be the energies of the box with sides $V$ above its vacuum, $e^{-E_i}$ being the ratios of the eigenvalues of the transfer matrix to the largest.
+
+\begin{theorem}[Level Theorem]\label{levels}
+If the energies can be indexed such that $E_i(b_1)\ge\delta E_i(b_0)$ for all $i$, then $A_V(n)$ at $b_1$ is at most twice $A_V(s)$ at $b_0$ for all integers $n,s\ge2$ with $s\le\delta n$. In Theorem~\ref{erosion} the inequality (\ref{length}) can be replaced by this condition for all $b_1\ge b_0$ and $V\ge4096/\delta$, with $\delta=e^{-(R(b_1)-R(b_0))}$.
+\end{theorem}
+
+\begin{proof}
+At $b_1$ the number is at most $2\log\sum_ie^{-nE_i(b_1)}\le2\log\sum_ie^{-sE_i(b_0)}$. Since $\sum_ie^{-2sE_i}\le\sum_ie^{-sE_i}$, $\log\sum_ie^{-sE_i(b_0)}$ is at most the number at $b_0$. The rest is as in Theorem~\ref{erosion}.
+\end{proof}
+
+The condition includes the lowest level. So it contains the statement that the gap of the finite box falls at most at the rate $r$, and it is open.
+
+\begin{proposition}[Relay]\label{relay}
+Suppose that for infinitely many periods (\ref{compare}) holds for all small spacings $a$ of the theory with $a'$ the \emph{next} spacing, and $\kappa>0$. Then it holds for these periods with all smaller spacings $a'$, with $K/(1-2^{-\kappa})$ in place of $K$.
+\end{proposition}
+
+\begin{proof}
+In \cite{OpenAI} each spacing is at most half the one before. So the errors form a geometric series.
+\end{proof}
 
 Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
 
@@ -947,6 +970,8 @@ Theorem \ref{truescale} & \lean{true_scale}, \lean{bounded_size}, \lean{clay_of_
 Theorem \ref{speedlock} & \lean{no_slow_jump}, \lean{no_fast_spacing}, \lean{speed_lock}\\
 Theorem \ref{handoff} & \lean{handoff}, \lean{handoff_one_loop}, \lean{clay_of_handoff}\\
 Theorem \ref{erosion} & \lean{erosion}, \lean{one_box}, \lean{clay_of_erosion}\\
+Theorem \ref{levels} & \lean{matched}, \lean{levels}, \lean{clay_of_levels}\\
+Proposition \ref{relay} & \lean{relay}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

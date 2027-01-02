@@ -63,6 +63,21 @@ theorem thin {u J : ℕ → ℝ → ℝ} {R r : ℝ → ℝ} {b₀ b₁ a U : �
       linarith only [this]
   exact all L hL le_rfl b₁ hb le_rfl
 
+/-- A continuous function that is at most `ε / 2` as long as it is at most `ε` stays at most `ε / 2`. -/
+lemma steady {f : ℝ → ℝ} {b₀ b₁ ε : ℝ} (e0 : 0 < ε) (hb : b₀ ≤ b₁) (c : ∀ x, b₀ ≤ x → x ≤ b₁ → ContinuousAt f x) (init : f b₀ ≤ ε)
+    (h : ∀ x, b₀ ≤ x → x ≤ b₁ → (∀ y, b₀ ≤ y → y ≤ x → f y ≤ ε) → f x ≤ ε / 2) : f b₁ ≤ ε / 2 := by
+  have cl : IsClosed ({x | f x ≤ ε} ∩ Set.Icc b₀ b₁) := by
+    have co : ContinuousOn f (Set.Icc b₀ b₁) := fun x hx => (c x hx.1 hx.2).continuousWithinAt
+    have := co.preimage_isClosed_of_isClosed isClosed_Icc (isClosed_Iic (a := ε))
+    rwa [Set.inter_comm] at this
+  have all : Set.Icc b₀ b₁ ⊆ {x | f x ≤ ε} := by
+    refine cl.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset init fun x hx hs => ?_
+    have l := h x hx.1 hx.2.le fun y h1 h2 => hs ⟨h1, h2⟩
+    have n : ∀ᶠ y in nhds x, f y < ε := (c x hx.1 hx.2.le).eventually_lt_const (by linarith)
+    exact nhdsWithin_le_nhds (n.mono fun y hy => hy.le)
+  exact h b₁ hb le_rfl fun y h1 h2 => all ⟨h1, h2⟩
+
 end YMGap.Thin
 end
 #print axioms YMGap.Thin.thin
+#print axioms YMGap.Thin.steady

@@ -13,11 +13,11 @@ open scoped Topology
 namespace YMGap.Erosion
 
 /-- An exponential of an exponential beats every exponential. -/
-lemma small (C η : ℝ) {ε : ℝ} (e0 : 0 < ε) : ∀ᶠ S : ℝ in atTop, C * Real.exp (η * S) * Real.exp (-(Real.exp (ε * S) / 50)) ≤ 0.058 := by
+lemma small (C η : ℝ) {ε h₁ : ℝ} (e0 : 0 < ε) (h1 : 0 < h₁) : ∀ᶠ S : ℝ in atTop, C * Real.exp (η * S) * Real.exp (-(Real.exp (ε * S) / 50)) ≤ h₁ := by
   have u : Tendsto (fun S : ℝ => Real.exp (ε * S)) atTop atTop := Real.tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop e0)
   have h := ((tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (η / ε) (1 / 50) (by norm_num)).comp u).const_mul C
   rw [mul_zero] at h
-  refine (h.eventually_lt_const (show (0 : ℝ) < 0.058 by norm_num)).mono fun S hS => ?_
+  refine (h.eventually_lt_const h1).mono fun S hS => ?_
   refine le_trans (le_of_eq ?_) hS.le
   simp only [Function.comp_apply]
   rw [← Real.exp_mul, mul_assoc]
@@ -27,10 +27,10 @@ lemma small (C η : ℝ) {ε : ℝ} (e0 : 0 < ε) : ∀ᶠ S : ℝ in atTop, C *
 
 variable {g : GaugeGroup} {B : Maxwell.Reference g}
 
-lemma size {run : Construction g} (hR : run.Realizes B) {b₀ x₁ ρ K κ q : ℝ} {R r : ℝ → ℝ} (L₀ : ℕ) (hL₀ : 256 ≤ L₀) (dR : ∀ x, x₁ ≤ x → HasDerivAt R (r x) x)
+lemma size {run : Construction g} (hR : run.Realizes B) {b₀ x₁ ρ K κ q h₁ : ℝ} (h1 : 0 < h₁) {R r : ℝ → ℝ} (L₀ : ℕ) (hL₀ : 256 ≤ L₀) (dR : ∀ x, x₁ ≤ x → HasDerivAt R (r x) x)
     (hr : ∀ x, x₁ ≤ x → r x ≤ ρ) (hρ : 1 ≤ ρ * (2 * wilsonOneLoop B)) (K0 : 0 ≤ K) (q0 : 0 ≤ q) (hq : q * (ρ * (2 * wilsonOneLoop B) - 1) < κ) :
     ∀ᶠ N in atTop, ∃ m k : ℕ, 1 ≤ m ∧ 1 ≤ k ∧ 1 ≤ run.family.mesh N * (1000 * (m * (L₀ * k)) : ℕ) ∧
-      (∀ p, 8 * Real.exp (R (run.family.beta N p) - R b₀) ≤ m ∧ (16 + 9216 * run.family.beta N p) * (m : ℝ) ^ 3 * Real.exp (-((k : ℝ) / 50)) ≤ 0.058) ∧
+      (∀ p, 8 * Real.exp (R (run.family.beta N p) - R b₀) ≤ m ∧ (16 + 9216 * run.family.beta N p) * (m : ℝ) ^ 3 * Real.exp (-((k : ℝ) / 50)) ≤ h₁) ∧
       K * run.family.mesh N ^ κ * (run.family.mesh N * (1000 * (m * (L₀ * k)) : ℕ)) ^ q ≤ 0.05 := by
   obtain ⟨b, h⟩ := SpeedLock.law hR
   have ρ0 : 0 < ρ := by by_contra hh; nlinarith
@@ -54,7 +54,7 @@ lemma size {run : Construction g} (hR : run.Realizes B) {b₀ x₁ ρ K κ q : �
   set M := 2 * (L₀ : ℝ) * (C + 1) with hM
   have M0 : 0 < M := by positivity
   have ev := (SpeedLock.scale_top run).eventually (Handoff.tail (K * (1000 * (M + 1)) ^ q) (half_pos e0))
-  have ev2 := (SpeedLock.scale_top run).eventually (small ((16 + 9216 * w) * (C + 1) ^ 3) (1 + 3 * θ) ε0)
+  have ev2 := (SpeedLock.scale_top run).eventually (small ((16 + 9216 * w) * (C + 1) ^ 3) (1 + 3 * θ) ε0 h1)
   filter_upwards [h ε ε0, SpeedLock.beta_large hR x₁, SpeedLock.beta_large hR 0, (SpeedLock.scale_top run).eventually_ge_atTop 0, ev, ev2] with N h hx hp0 s0 hv hv2
   set S := SpeedLock.scale run N with hS
   have t1 : 1 ≤ Real.exp (θ * S) := Real.one_le_exp (mul_nonneg (by linarith) s0)
