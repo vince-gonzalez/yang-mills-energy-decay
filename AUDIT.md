@@ -205,7 +205,16 @@ All for theories that satisfy OpenAI's conclusion, with the axioms `propext`, `C
    **What the existence proof has** (read at commit c1bb5a5, not run and not checked in Lean by us). Its effective density is `exp(v · sites - channels - activities) · gas` (`Rep.exponent` in `RG/History.lean`), so the constant it removes has the form needed here. `Flux.lacks` in `FullVolume/Fields/Cement.lean` states that the total of the density without this constant is a Cauchy sequence, under the hypotheses collected in `Flux`, and `lingers` in `FullVolume/Fields/Till.lean` bounds it below by a positive number. No rate is stated there.
    **What is missing.** (a) The half box. The source has four equal sides only. (b) The same constant `v` in both boxes. In the source it is a field of each history and may depend on the period, and we found no statement that it does not. (c) The coupling. In the source the box is the whole period and the coupling `beta N p` belongs to it. Here the box has a fixed size and `p` is large. (d) The inequality for the limit.
    **Where the difficulty is now.** (d) is about the limit theory at a large size. Nothing in this step makes it easier, and we expect it to be as hard as the mass gap itself. What is gained is that no error size in the mesh has to be calculated. We did not bound the error size for SU(2).
+   **Update.** 40 and 41 remove (a) and weaken (b).
    **Is it weaker?** As in 37, a rule with a constant guess turns the convergence into convergence of the two partition functions, each divided by its factor.
+40. **Only cubes** (`Cube.cuts`, `Cube.square_up`, `Cube.cube_nonneg`, `Cube.cube_decay`, `Cube.surplus`, `Cube.cube_iff_box`). `16 log Z(L,L,L,L) - log Z(2L,2L,2L,2L)` is `8 a + 4 b + 2 c + A`, where `a`, `b`, `c` and the box test number `A` are each of the form `2 log Z(t) - log Z(2t)` in one direction. Each is not negative, because `Z(t)` is a sum of `t`-th powers of numbers that are not negative, in every direction. The lattice is the same in all directions, so the sides can be exchanged.
+   **The converse.** The induction behind the box test bounds all boxes of time length `S` with other sides between `2L` and `2S`. For `S ≥ 2L` this contains all four cuts.
+   **Free field test** (`numerics/cubes.py`, calculated). The number of the cubes is about 4.2 times `A` when `A` is small, and about 13 times `A` at mass 0.01.
+   **What it says about the limit.** Per cell, `log Z` of a cube falls with each doubling. The cubes pass if one cube has a surplus of at most `0.058/16 = 0.0036` over its bulk value (`surplus`, stated for larger cubes of sides `2^k L`). In physical terms this is the finite-size part of the free energy of one torus. We have no bound for it at weak coupling. This is the mass gap in another form, not a step towards proving it.
+41. **Two cubes, each on its own** (`Cube.Settled`, `Cube.settled_cubes`, `Cube.clay_of_cubes`). As 39, without the half box.
+   **The constant per cell.** We looked in the existence proof for a statement that its constant `v` is the same for two periods and found none. At each step it is changed by a mean over the sites of the box of logarithms at the identity (`vac` in `AnalyticBridge/VERIFIED_RESET_STEP/Evaluation.lean`), which can differ between boxes. We expect the difference to come only from terms that wrap around the box and from the coupling, but this is not proved. The theorem asks for an upper bound of the difference only.
+   **The coupling.** For each period the existence proof has an arc of bare couplings for which the coupling at unit mesh lies in a fixed interval (`finite_coupling_arc` in `FullVolume/Stage/Coup.lean`), and convergence when that coupling converges (`Winter.convergence` in `FullVolume/Glide/Vac.lean`). On a fixed interval a subsequence converges, which is why meshes along a subsequence are allowed here. What is missing is that the bare coupling of a large period lies in the arcs of the two small tori.
+   All of this was read at commit c1bb5a5, not checked in Lean by us.
 
 **What this costs.** The inequality is asked for on lattices that are long in time, not only on cubes. The constants ask for a minimal box. With 13, for block radius 1 and margin 1, it has about 1.5e14 blocks in the length `n`, whatever the box
 number is; with 14 about 6e3. The physical size of the box may be any fixed length. Two inputs stay open at weak coupling: the patch inequality, for boxes or for rows, and the bound on the box number.
@@ -258,7 +267,7 @@ Both inequalities are open at the couplings that matter, and we have no proof of
 On 1 January 2027, from empty folders, with Lean 4.33.1:
 
 - the package `YMGap`: 31 of 31 modules;
-- the joined proof in `joint/`: 297 of 297 modules. The first 223 were built from empty; the later 74 were added to the same folder as they were written.
+- the joined proof in `joint/`: 299 of 299 modules. The first 223 were built from empty; the later 76 were added to the same folder as they were written.
 
 No `sorry`, no added axiom, no `native_decide`.
 

@@ -918,6 +918,30 @@ By Theorem~\ref{template} the integrals of the blocked weights are the partition
 All three conditions are open. In \cite{OpenAI} the effective density contains a factor $e^{v|\Lambda|}$, where $|\Lambda|$ is the number of sites, and the total of the density without it is shown to be a Cauchy sequence with a positive lower bound; we read this in the source and did not check it. It concerns boxes with four equal sides that fill the period. We found there neither the half box, nor that $v$ is the same for two boxes, nor a rate. The third condition is about the limit theory, and we
 expect it to be as hard as the mass gap. For a free scalar field in four dimensions the number converges, and for $Y=3$ it is near $0.0495$ with mass $2$ and near $5.17$ with mass $0.01$ (\texttt{numerics/free4d.py}).
 
+The half box can be avoided. Let $Z(L)$ be the partition function of the box with four sides $L$, and let
+\[
+  A(L)=2\log Z(L,2L,2L,2L)-\log Z(2L),\qquad N(L)=16\log Z(L)-\log Z(2L).
+\]
+
+\begin{theorem}[Square-Up Theorem]\label{squareup}
+Let $\beta\ge0$ and $L\ge2$. Then $0\le A(L)\le N(L)$. If $L\ge256$ and $A(L)\le0.058$, then $N(S)\le30\,e^{-S/(100L)}$ for all $S\ge2L$. So the box inequality is equivalent to the same inequality for $N$.
+\end{theorem}
+
+\begin{proof}
+For a box with sides $t,b,c,d$ put $a(t;b,c,d)=2\log Z(t,b,c,d)-\log Z(2t,b,c,d)$. Since $Z$ does not change when the sides are exchanged,
+\[
+  N(L)=8a(L;L,L,L)+4a(L;L,L,2L)+2a(L;L,2L,2L)+a(L;2L,2L,2L),
+\]
+and the last term is $A(L)$. By the transfer matrix $Z(t,b,c,d)=\sum_i\mu_i^t$ with $\mu_i\ge0$, so $Z(2t,b,c,d)\le Z(t,b,c,d)^2$ and no term is negative. If $A(L)\le0.058$, the induction behind the box test bounds $a(S;b,c,d)$ by $2e^{-S/(100L)}$ for all $b,c,d$ between $2L$ and $2S$. This covers the four terms when $S\ge2L$. At $S=700L$ the bound is below $0.058$.
+\end{proof}
+
+\begin{corollary}\label{twocubes}
+In Theorem~\ref{settling} the half box can be replaced by the cube with sides $Y$. The two cubes may have different block rules and different constants $c_N$ and $c_N'$ per cell, and $N$ may run through a subsequence. If the blocked weights converge in this sense with integrals $z$ and $Z$ of the limits, if $16Y^4(c_N-c_N')\le\delta$ for all large $N$, and if $16\log z-\log Z+\delta<0.058$, the conclusion holds.
+\end{corollary}
+
+Also $N(L)\le16\bigl(\log Z(L)-16^{-k}\log Z(2^kL)\bigr)$ for $k\ge1$, because $16^{-k}\log Z(2^kL)$ does not increase with $k$. So it is enough that the finite-size part of the free energy of one torus is at most $0.0036$. This is another form of the open inequality and we have no bound for it at weak coupling. All boxes now have four equal sides, as in \cite{OpenAI}. We found there no statement that compares the constants $v$ of two periods, nor one that the coupling of a large period is admissible on the two small tori.
+In a free field $N$ is about $4.2A$ when $A$ is small (\texttt{numerics/cubes.py}).
+
 Theorem~\ref{handoff} also has a version for one spacing. If one size $L$ passes the test at one spacing $a$, at all periods, and the error in (\ref{compare}) for this $a$ and $y=1000aL\ge1$ is at most $0.05$, then a box of bounded physical size passes at all the spacings $a'$.
 
 Neither (\ref{jump}) nor the condition on the spacing is proved. The expected $r$ is $d\log(1/a)/d\beta$. In a dilute gas $A$ is a power of $L$ times $e^{-mL}$, and the term $c\sqrt\ell$ covers the power. With known masses and string tensions for $SU(2)$ we estimate that $c=4.4$ is enough. In \cite{OpenAI} the coupling satisfies $\beta/\log(1/a)\to2b$ with the one-loop coefficient $b$, so $a=e^{-(1+o(1))\beta/(2b)}$. This leaves a factor $a^{\pm\varepsilon}$ for every $\varepsilon>0$. The second condition
@@ -1051,6 +1075,8 @@ Theorem \ref{tally} & \lean{tally}, \lean{clay_of_tally}\\
 Theorem \ref{template} & \lean{blocked_total}, \lean{weights}, \lean{clay_of_mould}\\
 Theorem \ref{counterweight} & \lean{counterweight}, \lean{counterweight_local}\\
 Theorem \ref{settling} & \lean{settling}, \lean{settled_box}, \lean{clay_of_settled}\\
+Theorem \ref{squareup} & \lean{square_up}, \lean{cube_decay}, \lean{cube_iff_box}\\
+Corollary \ref{twocubes} & \lean{settled_cubes}, \lean{clay_of_cubes}\\
 Theorem \ref{slabs} & \lean{clay_of_slabs}, \lean{clay_of_weighted}\\
 Proposition \ref{mirror} & \lean{mirror}\\
 Theorem \ref{strong} & \lean{patch_strong}\\

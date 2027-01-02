@@ -141,13 +141,16 @@ proof here is for OpenAI's construction. Ours is the last step, to the lattice d
     That this difference is small is not proved.
 47. **`Erosion.settling`, `Erosion.settled_box`, `Erosion.clay_of_settled`** (in `joint/`) **No rate is needed.** Suppose that the blocked weights in one box of whole physical size `Y` and in its half converge as the mesh goes to zero, after division by `exp(c_N · cells)` with the same `c_N` in both. Then the box number converges, the constants drop out, and one inequality for the limit is enough: the number of the limit is below 0.058.
     With existence, for every simple gauge group, this gives the Clay problem. Both conditions are open. For a free field in four dimensions the number converges; at `Y = 3` it is near 0.0495 with mass 2 and near 5.17 with mass 0.01 (`numerics/free4d.py`, calculated).
+48. **`Cube.square_up`, `Cube.cube_decay`, `Cube.cube_iff_box`** (in `joint/`) **The half box is not needed.** Cut the large box in all four directions instead of one. No cut is negative, so the box test number is at most `16 log Z(L) - log Z(2L)`, where both boxes are cubes, with all four sides equal. Nothing is lost: if a box of size `L` passes, the number of the cubes is at most `30 exp(-S/(100 L))` at all sizes `S ≥ 2L`.
+    So the box inequality and the same inequality for cubes are equivalent. The number of the cubes is at most 16 times what the logarithm of `Z` of one cube has above that of a larger cube, per equal number of cells (`Cube.surplus`).
+49. **`Cube.settled_cubes`, `Cube.clay_of_cubes`** (in `joint/`) Theorem 47 with two cubes, each on its own: own block rules, own constant per cell `c_N` and `c'_N`, and meshes along a subsequence. The constants need not agree. It is enough that `16 Y^4 (c_N - c'_N) ≤ δ` in the end and that the number of the limits plus `δ` is below 0.058. With existence this gives the Clay problem. The convergence, the bound `δ` and the inequality are open.
 
 The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only. See `YMGap/Check.lean`.
 
 ## Not proved
 
 - The decay itself, for any gauge group. **So the mass gap remains open.** The box test in 10, the step in 11 and the
-  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, and the convergence and the inequality in 47 are not proved at weak coupling.
+  block inequality in 15, the patch inequality in 16, 22 and 23, the slab bound in 18 the bound on the box number in 22 and the bounds on the jump in 34 and 36, the comparison of meshes in 38 the length inequality in 39, the matching in 40, the single refinement in 41 and the two conditions in 43 and 45, and the convergence and the inequalities in 47 to 49 are not proved at weak coupling.
 - The existence of the theory. The theorems take the parts of OpenAI's existence theorem that they need as hypotheses: `Reconstructed`,
   `TraceTest`, `StressWardLaws`, `Phases`, and for the lattice `FixedPointReturns` and `Pointwise`. All are stated in `jointExistence` there.
   That proof is not rebuilt here.
@@ -173,7 +176,7 @@ The theorems use the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
     lake exe cache get
     lake build
-    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 47, 297 modules
+    lake env python joint/build.py OUTPUT_DIR     # theorems 10 to 49, 299 modules
 
 ## Credit
 
